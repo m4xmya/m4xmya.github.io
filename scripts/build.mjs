@@ -139,7 +139,7 @@ function renderLayout({
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css">
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css?v=3">
 ${extraHead}
 ${schemaTags}
 </head>
@@ -238,7 +238,7 @@ ${body}
     </div>
   </div>
 
-  <script src="${prefix}assets/js/app.js" defer></script>
+  <script src="${prefix}assets/js/app.js?v=3" defer></script>
 ${extraScripts}
 </body>
 </html>
@@ -743,8 +743,8 @@ function buildHome() {
     schemas: [softwareSchema, websiteSchema],
     body,
     prefix: "",
-    extraHead: '  <link rel="stylesheet" href="assets/css/playable.css">',
-    extraScripts: '  <script src="assets/js/engage.js" defer></script>\n  <script src="assets/js/playable.js" defer></script>',
+    extraHead: '  <link rel="stylesheet" href="assets/css/playable.css?v=3">',
+    extraScripts: '  <script src="assets/js/engage.js?v=3" defer></script>\n  <script src="assets/js/playable.js?v=3" defer></script>',
   });
 }
 
