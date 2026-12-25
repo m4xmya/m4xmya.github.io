@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Allulator Interactive Handheld Console & Soundboard Engine
-   Mouse, touch swipe, keyboard, and physical USB/Bluetooth controllers.
-   Syncs accent, theme, and sound pack to the page and shareable URL params.
+   Allulator Interactive Handheld Console + "Controller engaged" Engine
+   Unifies the live interactive app carousel, settings, 12-cue soundboard,
+   physical gamepad support, and full clamping "Controller engaged" sequence
+   driven by window.ENGAGE with slow-motion and timeline scrubbing.
    ========================================================================== */
 
 (function () {
@@ -66,6 +67,7 @@
   };
 
   var SOUNDS = [
+    ["engage", "Controller engaged"],
     ["boot", "App boot"],
     ["move", "Move focus"],
     ["edge", "Row edge"],
@@ -79,10 +81,12 @@
     ["error", "Error"]
   ];
 
+  var PARTS = [[0, "Clamp"], [0.42, "Buttons"], [0.84, "Reveal"], [1.78, "Dive in"]];
   var PACK = { wood: "Wood", glass: "Glass", pixel: "Pixel" };
   var KEYS = Object.keys(TH);
   var $ = function (id) { return document.getElementById(id); };
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
   function iconSvg(k, u) {
     var p = TH[k], c = p.c, d = c.bodyMid;
@@ -188,11 +192,13 @@
     if (d) {
       var raw = Uint8Array.from(atob(d), function (ch) { return ch.charCodeAt(0); }).buffer;
       return audioCtx.decodeAudioData(raw.slice(0)).catch(function () {
+        if (n === "engage") return null;
         return fetch("assets/sounds/" + p + "/" + n + ".wav")
           .then(function (r) { return r.arrayBuffer(); })
           .then(function (arr) { return audioCtx.decodeAudioData(arr); });
       });
     }
+    if (n === "engage") return Promise.resolve(null);
     return fetch("assets/sounds/" + p + "/" + n + ".wav")
       .then(function (r) { return r.arrayBuffer(); })
       .then(function (arr) { return audioCtx.decodeAudioData(arr); });
@@ -207,13 +213,19 @@
           SOUNDS.map(function (pair) {
             var n = pair[0];
             return decodeCue(p, n, A).then(function (decoded) {
+              if (!decoded) return;
               if (!BUF[p]) BUF[p] = {};
               BUF[p][n] = decoded;
-            });
+            }).catch(function () {});
           })
         );
       })
-      .then(function () { if (S.pack === p) waves(); })
+      .then(function () {
+        if (S.pack === p) {
+          waves();
+          drawEngageWave();
+        }
+      })
       .catch(function () { delete LOAD[p]; });
     return LOAD[p];
   }
@@ -228,6 +240,15 @@
     }
     out.gain.value = gain();
     if (ctx.state !== "running") ctx.resume().catch(function () {});
+  }
+
+  function audible() {
+    wake();
+    if (!ctx) return Promise.resolve(false);
+    if (ctx.state === "running") return Promise.resolve(true);
+    return Promise.race([ctx.resume().catch(function () {}), wait(150)]).then(function () {
+      return ctx && ctx.state === "running";
+    });
   }
 
   function snd(n, o) {
@@ -297,16 +318,259 @@
     });
   }
 
-  /* ---------- Paint Console + Sync Entire Landing Page ---------- */
+  /* ---------- "Controller engaged" Animation & Timeline Engine ---------- */
+  var ENG = window.ENGAGE;
+  var engStage = ENG ? ENG.make($("pl-scr")) : null;
+  var con = $("pl-con");
+  var gripL = $("pl-grip-l");
+  var gripR = $("pl-grip-r");
+  var engNow = ENG ? ENG.T.END : 2.62;
+  var engRunning = false;
+  var engTurn = 0;
+  var engFrame = 0;
+  var engHeard = null;
+  var engSpeed = 1;
+  var engFar = 44;
+  var engPart = -1;
+
+  function setLaneSvg(id, box, body) {
+    var el = $(id);
+    if (!el) return;
+    var svg = '<svg viewBox="' + box + '" preserveAspectRatio="none" aria-hidden="true">' + body + "</svg>";
+    el.innerHTML = svg + svg;
+  }
+
+  function drawEngageWave() {
+    if (!ENG) return;
+    var b = BUF[S.pack] && BUF[S.pack].engage;
+    if (!b) return;
+    var d = b.getChannelData(0), N = 131, W = Math.floor((ENG.T.END / N) * b.sampleRate);
+    var v = [], topVal = 0;
+    for (var i = 0; i < N; i++) {
+      var m = 0;
+      for (var j = i * W; j < (i + 1) * W && j < d.length; j += 2) {
+        var val = Math.abs(d[j]);
+        if (val > m) m = val;
+      }
+      if (m > topVal) topVal = m;
+      v.push(m);
+    }
+    setLaneSvg(
+      "pl-eng-wave",
+      "0 0 262 46",
+      v.map(function (m, i) {
+        var h = Math.max(1.5, Math.sqrt(m / (topVal || 1)) * 44);
+        return '<rect x="' + (i * 2 + 0.3) + '" y="' + (23 - h / 2).toFixed(1) + '" width="1.3" height="' + h.toFixed(1) + '"/>';
+      }).join("")
+    );
+  }
+
+  function drawEngageRumble() {
+    if (!ENG) return;
+    setLaneSvg(
+      "pl-eng-shakes",
+      "0 0 262 20",
+      ENG.RUMBLE.map(function (r) {
+        return '<rect x="' + (r[0] * 100) + '" y="' + (20 - 20 * r[2]) + '" width="' + (r[1] / 10) + '" height="' + (20 * r[2]) + '"/>';
+      }).join("") + '<rect y="19" width="262" height="1" opacity=".45"/>'
+    );
+  }
+
+  function rumble(ms, power) {
+    var all = pads();
+    var g = all && all.find(function (p) { return p.index === C.i; });
+    try {
+      if (C.on && g && g.vibrationActuator) {
+        var res = g.vibrationActuator.playEffect("dual-rumble", { duration: ms, strongMagnitude: power, weakMagnitude: power * 0.6 });
+        if (res && res.catch) res.catch(function () {});
+      } else if (window.matchMedia("(pointer: coarse)").matches && navigator.vibrate) {
+        navigator.vibrate(ms);
+      }
+    } catch (e) {}
+  }
+
+  function showEngage(t) {
+    if (!ENG || !engStage) return;
+    var T = ENG.T;
+    engNow = t;
+    engStage.draw(t);
+    if (t <= 0 || t >= T.END) engStage.hide();
+
+    var g = ENG.apart(t, engFar, 7);
+    if (gripL) gripL.style.transform = t >= T.END ? "" : "translateX(" + (-g) + "px)";
+    if (gripR) gripR.style.transform = t >= T.END ? "" : "translateX(" + g + "px)";
+    con.style.transform = t <= 0 || t >= T.END ? "" : "translateY(" + (ENG.shake(t) * 0.4).toFixed(2) + "px)";
+
+    if (engRunning || (t > 0 && t < T.END)) {
+      var onBeat = function (b) { return t >= b && t < b + 0.09; };
+      ["up", "down", "left", "right"].forEach(function (k) { lit(k, onBeat(T.PAD)); });
+      ["b", "y", "a"].forEach(function (k, i) { lit(k, onBeat(T.B[i])); });
+    } else if (t >= T.END) {
+      ["up", "down", "left", "right", "b", "y", "a"].forEach(function (k) { lit(k, false); });
+    }
+
+    var pct = Math.max(0, Math.min(1, t / T.END));
+    var timeEl = $("pl-eng-time");
+    if (timeEl) {
+      timeEl.style.setProperty("--p", (pct * 100).toFixed(2) + "%");
+      timeEl.style.setProperty("--p-num", pct.toFixed(4));
+    }
+    var rangeEl = $("pl-eng-at");
+    if (rangeEl) {
+      rangeEl.value = Math.round(t * 1000);
+      rangeEl.setAttribute("aria-valuetext", t.toFixed(2) + " seconds");
+    }
+
+    var partIdx = -1;
+    if (t > 0 && t < T.END) {
+      for (var i = PARTS.length - 1; i >= 0; i--) {
+        if (t >= PARTS[i][0]) { partIdx = i; break; }
+      }
+    }
+    if (partIdx !== engPart) {
+      engPart = partIdx;
+      var partsEl = $("pl-eng-parts");
+      if (partsEl) {
+        Array.from(partsEl.children).forEach(function (btn, idx) {
+          btn.classList.toggle("on", idx === partIdx);
+        });
+      }
+    }
+  }
+
+  function hushEngage() {
+    var h = engHeard;
+    engHeard = null;
+    if (!h) return;
+    try {
+      h.g.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+      h.s.stop(ctx.currentTime + 0.2);
+    } catch (e) {}
+  }
+
+  function haltEngage() {
+    engTurn++;
+    engRunning = false;
+    cancelAnimationFrame(engFrame);
+    hushEngage();
+    con.classList.remove("is-opening");
+  }
+
+  function finishEngage() {
+    if (!ENG) return;
+    haltEngage();
+    showEngage(ENG.T.END);
+  }
+
+  function playEngage(from) {
+    if (!ENG || !engStage) return;
+    from = from || 0;
+    var soundPromise = audible();
+    haltEngage();
+    var mine = engTurn;
+    var still = calm.matches;
+
+    Promise.resolve()
+      .then(function () {
+        var r = $("pl-scr").getBoundingClientRect();
+        if (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) < r.height * 0.75) {
+          con.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+          return wait(still ? 0 : 320);
+        }
+      })
+      .then(function () {
+        if (mine !== engTurn) return;
+        if (from < ENG.T.HIT && engNow >= ENG.T.HIT && !still) {
+          con.classList.add("is-opening");
+          showEngage(0);
+          return wait(220).then(function () {
+            if (mine !== engTurn) return;
+            con.classList.remove("is-opening");
+          });
+        }
+      })
+      .then(function () {
+        if (mine !== engTurn) return;
+        engRunning = true;
+        showEngage(still ? ENG.T.HOLD : from);
+        return soundPromise.then(function (ok) {
+          if (!ok || mine !== engTurn) return 0;
+          return Promise.race([loadPack(S.pack), wait(1500)]).then(function () {
+            if (mine !== engTurn) return 0;
+            var b = BUF[S.pack] && BUF[S.pack].engage;
+            if (!b) return 0;
+            var s = ctx.createBufferSource();
+            var g = ctx.createGain();
+            var startAt = ctx.currentTime + 0.03;
+            s.buffer = b;
+            s.playbackRate.value = engSpeed;
+            if (from) {
+              g.gain.setValueAtTime(0, startAt);
+              g.gain.linearRampToValueAtTime(1, startAt + 0.012);
+            }
+            s.connect(g).connect(out);
+            s.start(startAt, still ? ENG.T.LAND : from);
+            engHeard = { s: s, g: g };
+            return 30 + 1000 * (ctx.outputLatency || ctx.baseLatency || 0);
+          });
+        });
+      })
+      .then(function (late) {
+        if (mine !== engTurn || late === undefined) return;
+        var begin = performance.now() + late;
+        var rate = engSpeed;
+        var was = from - 0.001;
+        function tick() {
+          if (mine !== engTurn) return;
+          var elapsed = Math.max(0, performance.now() - begin) / 1000;
+          if (still ? elapsed >= 0.9 : from + elapsed * rate >= ENG.T.END) {
+            engRunning = false;
+            showEngage(ENG.T.END);
+            return;
+          }
+          if (!still) {
+            var t = from + elapsed * rate;
+            ENG.RUMBLE.forEach(function (r) {
+              if (r[0] > was && r[0] <= t) rumble(r[1] / rate, r[2]);
+            });
+            was = t;
+            showEngage(t);
+          }
+          engFrame = requestAnimationFrame(tick);
+        }
+        tick();
+      });
+  }
+
+  function fitEngage() {
+    if (!ENG || !engStage) return;
+    engFar = parseFloat(getComputedStyle(con).getPropertyValue("--far")) || 44;
+    engStage.size();
+    if (!engRunning) showEngage(engNow);
+  }
+
+  /* ---------- Paint Console + Engage + Entire Landing Page ---------- */
   function paint(updateUrl) {
     var p = TH[S.color], c = p.c, s = p[S.mode];
-    var vars = {
+    var cVars = {
       ground: c.ground, groundEnd: c.groundEnd, body: c.body, bodyMid: c.bodyMid || c.body, bodyEnd: c.bodyEnd,
       edge: c.edge, dpad: c.dpad, btn: c.buttons, btnInk: BTNINK[S.color], ink: INK[S.color],
       bg: s.background, on: s.onBackground, soft: s.onSurfaceVariant, card: s.surfaceContainer,
       high: s.surfaceContainerHighest, pri: s.primary, onPri: s.onPrimary, sec: s.secondaryContainer, err: s.error
     };
-    Object.keys(vars).forEach(function (k) { stage.style.setProperty("--c-" + k, vars[k]); });
+    Object.keys(cVars).forEach(function (k) { stage.style.setProperty("--c-" + k, cVars[k]); });
+
+    // Unprefixed variables scoped to #playable-stage for engage.js
+    stage.style.setProperty("--ground", c.ground);
+    stage.style.setProperty("--groundEnd", c.groundEnd);
+    stage.style.setProperty("--body", c.body);
+    stage.style.setProperty("--bodyMid", c.bodyMid || c.body);
+    stage.style.setProperty("--bodyEnd", c.bodyEnd);
+    stage.style.setProperty("--edge", c.edge);
+    stage.style.setProperty("--lcd", c.screen);
+    stage.style.setProperty("--dpad", c.dpad);
+    stage.style.setProperty("--btn", c.buttons);
+    if (engStage) engStage.paint(S.color);
 
     document.documentElement.setAttribute("data-accent", p.slug);
     document.documentElement.setAttribute("data-theme", S.mode);
@@ -333,6 +597,9 @@
     });
     document.querySelectorAll("#pl-packs button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.p === S.pack ? "true" : "false");
+    });
+    document.querySelectorAll("#pl-eng-speeds button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(engSpeed) === b.dataset.v ? "true" : "false");
     });
 
     $("pl-boot").innerHTML = iconSvg(S.color, "bt");
@@ -442,6 +709,7 @@
 
   function boot() {
     if (busy) return;
+    if (engRunning || (ENG && engNow < ENG.T.END)) finishEngage();
     busy = true;
     show("home");
     zone = "row";
@@ -458,8 +726,9 @@
     var old = S[k];
     S[k] = v;
     paint(true);
-    if (k === "pack") { loadPack(v); waves(); }
+    if (k === "pack") { loadPack(v); waves(); drawEngageWave(); }
     if (top === "set") page();
+    if (!engRunning && ENG && engNow > 0 && engNow < ENG.T.END) showEngage(engNow);
     return old !== v;
   }
 
@@ -485,6 +754,8 @@
   }
 
   function key(k) {
+    if (engRunning) return finishEngage();
+    if (ENG && engNow < ENG.T.END) showEngage(ENG.T.END);
     if (busy) return;
     if (k === "b") {
       if (top === "home") {
@@ -555,10 +826,20 @@
       return '<button type="button" data-s="' + pair[0] + '"><span>' + pair[1] + '</span><svg viewBox="0 0 131 26" preserveAspectRatio="none" aria-hidden="true"></svg></button>';
     }).join("");
   }
+  if ($("pl-eng-parts") && ENG) {
+    $("pl-eng-parts").innerHTML = PARTS.map(function (pair, i) {
+      var next = PARTS[i + 1] ? PARTS[i + 1][0] : ENG.T.END;
+      var w = Math.round((next - pair[0]) * 100);
+      return '<button type="button" data-i="' + i + '" style="--w:' + w + '">' + pair[1] + "</button>";
+    }).join("");
+  }
   if ($("pl-vol")) $("pl-vol").value = S.vol;
 
+  drawEngageRumble();
   paint(false);
   home();
+  fitEngage();
+  if (window.ResizeObserver) new ResizeObserver(fitEngage).observe($("pl-scr"));
 
   var warm = function () {
     loadPack(S.pack).then(function () {
@@ -573,7 +854,6 @@
 
   /* ---------- Keyboard & Physical Controls ---------- */
   var MAP = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Enter: "a", " ": "a", Escape: "b", Backspace: "b", y: "y", Y: "y", a: "a", b: "b" };
-  var con = $("pl-con");
 
   document.addEventListener("keydown", function (e) {
     var k = MAP[e.key];
@@ -583,23 +863,21 @@
       if ((k === "left" || k === "right") && document.activeElement === document.body) {
         var r = con.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
+      } else if (engRunning && (k === "a" || k === "b")) {
+        // Allow skipping running engage animation
       } else {
         return;
       }
     }
     e.preventDefault();
-    if (e.repeat && (k === "a" || k === "b" || k === "y")) return;
-    var btn = con.querySelector('[data-k="' + k + '"]');
-    if (btn) btn.classList.add("down");
+    if (e.repeat && (engRunning || k === "a" || k === "b" || k === "y")) return;
+    lit(k, true);
     key(k);
   });
 
   document.addEventListener("keyup", function (e) {
     var k = MAP[e.key];
-    if (k) {
-      var btn = con.querySelector('[data-k="' + k + '"]');
-      if (btn) btn.classList.remove("down");
-    }
+    if (k) lit(k, false);
   });
 
   con.querySelectorAll("[data-k]").forEach(function (b) {
@@ -610,7 +888,7 @@
       con.focus({ preventScroll: true });
       b.classList.add("down");
       key(b.dataset.k);
-      if (b.closest(".pad")) {
+      if (b.closest(".pad") && !engRunning) {
         t = setTimeout(function () { rep = setInterval(function () { key(b.dataset.k); }, 150); }, 380);
       }
     });
@@ -618,19 +896,25 @@
     b.addEventListener("click", function (e) { if (e.detail === 0) key(b.dataset.k); });
   });
 
-  /* ---------- Gamepad Support ---------- */
+  /* ---------- Gamepad Support (auto-plays "Controller engaged" on connect!) ---------- */
   var PS = /054c|dualsense|dualshock|playstation/i;
   var NIN = /057e|nintendo|pro controller|joy-?con/i;
   function pads() {
     try { return Array.from(navigator.getGamepads()).filter(Boolean); } catch (e) { return null; }
   }
+  function cleanName(id) {
+    return id.replace(/\s*\(.*$/, "").replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, "").trim() || "Controller";
+  }
   function named() {
-    var t = C.id.replace(/\s*\(.*$/, "").replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, "").trim() || "Controller";
     var el = $("pl-pad");
-    if (el) el.textContent = "Connected: " + t;
+    if (el) el.textContent = "Connected: " + cleanName(C.id);
   }
   function hello(g) {
-    C.id = g.id; C.i = g.index; named();
+    var isNew = C.id !== g.id || C.i !== g.index;
+    C.id = g.id; C.i = g.index;
+    var name = cleanName(g.id);
+    named();
+    if (engStage) engStage.name(name);
     if ($("pl-dot")) $("pl-dot").className = "playable-pad-dot on";
     if ($("pl-swap")) {
       $("pl-swap").hidden = false;
@@ -641,6 +925,7 @@
         ? "Cross to select, Circle to go back, Triangle for options, L1 and R1 for colour, Square for sounds."
         : "A to select, B to go back, Y for options, LB and RB for colour, X for sounds.";
     }
+    if (isNew) playEngage(0);
   }
   function held(g) {
     var b = function (i) { var q = g.buttons[i]; return !!q && (q.pressed || q.value > 0.5); };
@@ -684,9 +969,10 @@
     var busyOne = all.find(function (p) { return p !== g && p.buttons.some(function (b) { return b.pressed; }); });
     if (busyOne || !g) g = busyOne || all[0];
     if (!g) {
-      C.on = false; C.was = {};
+      C.on = false; C.was = {}; C.id = ""; C.i = -1;
       if (C.dir) lit(C.dir, false);
       C.dir = "";
+      if (engStage) engStage.name("Xbox Wireless Controller");
       if ($("pl-dot")) $("pl-dot").className = "playable-pad-dot";
       if ($("pl-pad")) $("pl-pad").textContent = "Controller disconnected";
       return;
@@ -696,20 +982,20 @@
     var hit = function (k) { return h[k] && !w[k]; };
     if (["a", "b", "x", "y", "l", "r", "start"].some(hit) || (h.dir && !C.dir)) inView();
     ["a", "b", "y"].forEach(function (k) {
-      if (h[k] !== !!w[k]) lit(k, h[k]);
+      if (!engRunning && h[k] !== !!w[k]) lit(k, h[k]);
       if (hit(k)) key(k);
     });
-    if (!busy) {
+    if (!busy && !engRunning) {
       if (hit("l")) cycle("color", KEYS, -1);
       if (hit("r")) cycle("color", KEYS, 1);
       if (hit("x")) cycle("pack", Object.keys(PACK), 1);
       if (hit("start")) boot();
     }
     if (h.dir !== C.dir) {
-      if (C.dir) lit(C.dir, false);
+      if (C.dir && !engRunning) lit(C.dir, false);
       C.dir = h.dir;
-      if (h.dir) { lit(h.dir, true); key(h.dir); C.next = t + 380; }
-    } else if (h.dir && t >= C.next) {
+      if (h.dir) { if (!engRunning) lit(h.dir, true); key(h.dir); C.next = t + 380; }
+    } else if (h.dir && t >= C.next && !engRunning) {
       key(h.dir); C.next = t + 120;
     }
     C.was = h;
@@ -733,7 +1019,7 @@
     });
   }
 
-  /* ---------- Pointer, Swipe & Direct Control Strip ---------- */
+  /* ---------- Pointer, Swipe, Engage Controls & Soundboard ---------- */
   var px = null, moved = false;
   $("pl-row").addEventListener("pointerdown", function (e) { px = e.clientX; moved = false; con.focus({ preventScroll: true }); });
   $("pl-row").addEventListener("pointermove", function (e) {
@@ -774,6 +1060,36 @@
   });
   $("pl-run").addEventListener("click", function () { key("b"); });
   $("pl-pow").addEventListener("click", boot);
+
+  // Engage triggers & timeline scrubber
+  document.querySelectorAll("[data-engage-play]").forEach(function (btn) {
+    btn.addEventListener("click", function () { playEngage(0); });
+  });
+  if ($("pl-eng")) {
+    $("pl-eng").addEventListener("click", function () { if (engRunning) finishEngage(); });
+  }
+  if ($("pl-eng-at")) {
+    $("pl-eng-at").addEventListener("input", function (e) {
+      var t = +e.target.value / 1000;
+      haltEngage();
+      showEngage(t);
+    });
+  }
+  if ($("pl-eng-parts")) {
+    $("pl-eng-parts").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) playEngage(PARTS[+b.dataset.i][0]);
+    });
+  }
+  if ($("pl-eng-speeds")) {
+    $("pl-eng-speeds").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      engSpeed = +b.dataset.v;
+      paint(false);
+      if (engRunning) playEngage(0);
+    });
+  }
 
   if ($("pl-icons")) {
     $("pl-icons").addEventListener("click", function (e) {

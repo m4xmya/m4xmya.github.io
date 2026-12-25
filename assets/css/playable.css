@@ -1,10 +1,20 @@
 /* ==========================================================================
-   Allulator Playable Handheld Console & Direct Controls
-   Compact enough to fit completely above the fold on a 14-inch laptop,
-   with colour, mode, sound pack, and soundboard controls right beside it.
+   Allulator Playable Handheld Console, "Controller engaged" Animation & Controls
+   Two-half clamping controller shell around the live interactive app screen.
    ========================================================================== */
 
 .playable-stage {
+  --ground: #24262D;
+  --groundEnd: #0C0D10;
+  --body: #FBF8F1;
+  --bodyMid: #F1ECE2;
+  --bodyEnd: #E6E0D3;
+  --edge: #A39C8C;
+  --lcd: #1B2230;
+  --dpad: #15161B;
+  --btn: #FF4B2B;
+  --btnInk: #1A0502;
+
   --c-ground: #24262D;
   --c-groundEnd: #0C0D10;
   --c-body: #FBF8F1;
@@ -31,8 +41,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 16px;
-  min-height: 28px;
+  gap: 8px 16px;
+  min-height: 34px;
   margin-bottom: 10px;
   font-size: 0.86rem;
   color: var(--text-muted);
@@ -64,43 +74,46 @@
   box-shadow: none;
 }
 
-.playable-swap-btn {
-  padding: 4px 10px;
+.playable-inline-btn {
+  padding: 5px 12px;
   border-radius: var(--radius-sm);
   border: 0;
   background: var(--surface);
   color: var(--text);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.playable-swap-btn[aria-pressed="true"] {
+.playable-inline-btn:hover {
+  background: var(--surface-high);
+}
+
+.playable-inline-btn[aria-pressed="true"] {
   background: var(--primary);
   color: var(--on-primary);
 }
 
-/* Sculpted Handheld Shell — authentic unfolded Allulator icon */
+/* Two-Half Clamping Handheld Shell around the Phone */
 .con {
+  --far: 44px;
   position: relative;
   width: 100%;
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
+  padding: 4px 44px 10px;
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr) 128px;
-  gap: 12px;
-  padding: 14px 16px;
-  background: linear-gradient(135deg, var(--c-body), var(--c-bodyMid) 50%, var(--c-bodyEnd));
-  border-radius: 62px;
-  box-shadow: 0 8px 0 var(--c-edge), 0 22px 38px -16px rgba(0, 0, 0, 0.48);
+  grid-template-columns: 132px minmax(0, 1fr) 132px;
+  align-items: center;
+  justify-content: center;
   outline: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: background 260ms ease, box-shadow 260ms ease;
 }
 
-.con:focus-visible {
+.con:focus-visible .pl-phone {
   outline: 3px solid var(--primary);
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
 .con button {
@@ -112,18 +125,48 @@
 }
 
 .grip {
+  position: relative;
+  z-index: 2;
+  height: calc(100% + 4px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
+  padding: 16px 8px;
   color: var(--c-dpad);
+  background: linear-gradient(135deg, var(--c-body), var(--c-bodyMid) 50%, var(--c-bodyEnd));
+  box-shadow: 0 8px 0 var(--c-edge), 0 22px 38px -14px rgba(0, 0, 0, 0.44);
+  transition: background 260ms ease, box-shadow 260ms ease;
+}
+
+#pl-grip-l {
+  border-radius: 62px 14px 14px 62px;
+  margin-right: -6px;
+}
+
+#pl-grip-r {
+  border-radius: 14px 62px 62px 14px;
+  margin-left: -6px;
+}
+
+.con.is-opening .grip {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.pl-phone {
+  position: relative;
+  z-index: 1;
+  background: #08090b;
+  padding: 10px;
+  border-radius: 34px;
+  box-shadow: 0 22px 36px -12px rgba(0, 0, 0, 0.5);
 }
 
 .pad {
   position: relative;
-  width: 114px;
-  height: 114px;
+  width: 112px;
+  height: 112px;
 }
 
 .pad button {
@@ -143,23 +186,23 @@
   opacity: 0.55;
 }
 
-.pad [data-k="up"] { left: 37px; top: 0; border-radius: 10px 10px 0 0; }
-.pad [data-k="down"] { left: 37px; top: 74px; rotate: 180deg; border-radius: 10px 10px 0 0; }
-.pad [data-k="left"] { left: 0; top: 37px; rotate: -90deg; border-radius: 10px 10px 0 0; }
-.pad [data-k="right"] { left: 74px; top: 37px; rotate: 90deg; border-radius: 10px 10px 0 0; }
-.pad i { position: absolute; left: 37px; top: 37px; width: 40px; height: 40px; background: var(--c-dpad); }
+.pad [data-k="up"] { left: 36px; top: 0; border-radius: 10px 10px 0 0; }
+.pad [data-k="down"] { left: 36px; top: 72px; rotate: 180deg; border-radius: 10px 10px 0 0; }
+.pad [data-k="left"] { left: 0; top: 36px; rotate: -90deg; border-radius: 10px 10px 0 0; }
+.pad [data-k="right"] { left: 72px; top: 36px; rotate: 90deg; border-radius: 10px 10px 0 0; }
+.pad i { position: absolute; left: 36px; top: 36px; width: 40px; height: 40px; background: var(--c-dpad); }
 .pad .down::after { opacity: 1; }
 
 .abc {
   position: relative;
-  width: 114px;
-  height: 106px;
+  width: 112px;
+  height: 104px;
 }
 
 .abc button {
   position: absolute;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--c-btn);
   color: var(--c-btnInk);
@@ -178,8 +221,8 @@
 .abc [data-k="a"] { left: 64px; top: 52px; }
 
 .pow {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -202,21 +245,108 @@
   opacity: 0.78;
 }
 
-/* Inner Screen — wide 16:8.6 keeps full handheld above the fold on 14" laptops */
+/* Inner Screen */
 .scr {
   position: relative;
-  aspect-ratio: 16 / 8.8;
+  aspect-ratio: 16 / 8.5;
   border-radius: 24px;
   overflow: hidden;
   overflow: clip;
+  isolation: isolate;
   background: var(--c-bg);
   color: var(--c-on);
   font-family: var(--font-sans);
   container-type: size;
-  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.35), 0 0 0 6px #08090b;
   text-align: left;
 }
 
+/* App clip & inner transform layers for engage.js dive-in */
+.pl-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pl-inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  background: var(--c-bg);
+  overflow: hidden;
+}
+
+/* "Controller engaged" full-screen canvas/SVG animation overlay */
+.eng {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+.eng * {
+  pointer-events: none;
+}
+
+.rig {
+  position: absolute;
+  inset: 0;
+}
+
+.rig > .ground,
+.rig > .hot {
+  position: absolute;
+  inset: -60px;
+}
+
+.rig .ground {
+  background: linear-gradient(135deg, var(--ground) 25%, var(--groundEnd) 75%);
+}
+
+.rig .hot {
+  background: var(--e-hot);
+  opacity: 0;
+}
+
+.rig svg {
+  position: absolute;
+  left: -40px;
+  top: -40px;
+  overflow: hidden;
+}
+
+.rig canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  color: var(--e-text);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.words div {
+  position: absolute;
+}
+
+.words [data-e="name"] {
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Inner App Layers */
 .lay {
   position: absolute;
   inset: 0;
@@ -522,15 +652,15 @@
 }
 
 /* ==========================================================================
-   Direct Console Controls — Right next to the console they change
+   Direct Console Controls — Right beneath the console they change
    ========================================================================== */
 .console-controls {
-  margin-top: 22px;
+  margin-top: 14px;
   background: var(--surface);
   border-radius: var(--radius-card);
-  padding: 18px 22px;
+  padding: 16px 22px;
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 
 .controls-row {
@@ -538,7 +668,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px 28px;
+  gap: 14px 24px;
 }
 
 .control-group {
@@ -564,7 +694,7 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  width: 62px;
+  width: 60px;
   padding: 6px 4px;
   border-radius: 12px;
   border: 0;
@@ -582,9 +712,9 @@
 }
 
 .studio-icons svg {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 
 .studio-icons button[aria-pressed="true"] {
@@ -602,14 +732,14 @@
 }
 
 .studio-seg button {
-  min-width: 72px;
+  min-width: 68px;
   min-height: 34px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 8px;
   border: 0;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   transition: background-color 140ms ease, color 140ms ease;
 }
@@ -626,22 +756,20 @@
 .studio-vol {
   display: flex;
   align-items: center;
-  gap: 10px;
   min-height: 42px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
 }
 
 .studio-vol input {
-  width: 120px;
+  width: 116px;
   accent-color: var(--primary);
 }
 
-/* Collapsible Soundboard directly beneath sound controls */
-.soundboard-drawer {
+/* Collapsible Drawers directly inside console controls */
+.drawer-row {
+  display: grid;
+  gap: 12px;
   border-top: 1px solid var(--divider);
-  padding-top: 14px;
+  padding-top: 12px;
 }
 
 .soundboard-drawer summary {
@@ -670,6 +798,119 @@
   color: var(--primary);
 }
 
+/* Controller Animation Timeline Scrubber */
+.engage-panel {
+  margin-top: 14px;
+  display: grid;
+  gap: 14px;
+}
+
+.engage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.engage-time {
+  --p: 0%;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.engage-lanes {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  display: grid;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--surface-low);
+  padding: 8px 10px;
+}
+
+.engage-lane {
+  position: relative;
+  height: 46px;
+  color: var(--primary);
+}
+
+.engage-lane.low {
+  height: 20px;
+}
+
+.engage-lane svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  opacity: 0.32;
+}
+
+.engage-lane svg + svg {
+  opacity: 1;
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
+}
+
+.engage-playhead {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(10px + (100% - 20px) * var(--p-num, 0));
+  width: 2.5px;
+  margin-left: -1.25px;
+  background: var(--text);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.engage-lanes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.engage-parts {
+  grid-column: 2;
+  display: flex;
+  gap: 4px;
+}
+
+.engage-parts button {
+  min-height: 36px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-low);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  flex: var(--w) 1 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.engage-parts button:hover {
+  background: var(--surface-high);
+  color: var(--text);
+}
+
+.engage-parts button.on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* 12-Cue Soundboard */
 .soundboard-grid {
   margin-top: 14px;
   display: grid;
@@ -678,7 +919,7 @@
 }
 
 .soundboard-grid button {
-  min-height: 74px;
+  min-height: 72px;
   border-radius: 12px;
   padding: 10px 12px;
   text-align: left;
@@ -713,28 +954,48 @@
 }
 
 .playable-footnote {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-size: 0.84rem;
   color: var(--text-subtle);
 }
 
 @media (max-width: 860px) {
   .con {
+    --far: 18px;
     grid-template-columns: 1fr 1fr;
-    border-radius: 34px 34px 68px 68px;
-    padding: 12px 12px 20px;
-    gap: 14px 0;
+    padding: 4px 18px 14px;
+    row-gap: 0;
   }
-  .scr {
+  .pl-phone {
     grid-column: 1 / -1;
     grid-row: 1;
-    aspect-ratio: 1 / 0.9;
+    width: 100%;
   }
-  .grip { gap: 12px; }
+  .scr {
+    aspect-ratio: 1 / 0.86;
+  }
+  .grip {
+    height: auto;
+    padding: 18px 8px 20px;
+    margin-top: -6px;
+    gap: 12px;
+  }
+  #pl-grip-l {
+    border-radius: 26px 6px 6px 68px;
+    margin-right: 0;
+  }
+  #pl-grip-r {
+    border-radius: 6px 26px 68px 6px;
+    margin-left: 0;
+  }
   .key-hint { display: none; }
 }
 
-@media (max-width: 520px) {
-  .console-controls { padding: 16px; }
+@media (max-width: 560px) {
+  .console-controls { padding: 14px; }
+  .engage-time { grid-template-columns: 1fr; }
+  .engage-time > .engage-nm { display: none; }
+  .engage-lanes,
+  .engage-parts { grid-column: 1; }
   .soundboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

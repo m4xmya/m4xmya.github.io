@@ -339,13 +339,14 @@ function buildHome() {
             <p id="pl-how">Interactive preview: swipe, press the D-pad or arrow keys, or plug in a controller.</p>
             <div class="playable-pad-status">
               <span class="playable-pad-dot" id="pl-dot" aria-hidden="true"></span>
-              <span id="pl-pad" role="status">Connect a controller and press any button</span>
-              <button class="playable-swap-btn" id="pl-swap" type="button" hidden>Swap A and B</button>
+              <span id="pl-pad" role="status">Connect a controller or preview it</span>
+              <button class="playable-inline-btn" type="button" data-engage-play>Connect controller</button>
+              <button class="playable-inline-btn" id="pl-swap" type="button" hidden>Swap A and B</button>
             </div>
           </div>
 
           <div class="con" id="pl-con" tabindex="0" role="application" aria-label="Playable Allulator console. Arrow keys move, Enter selects, Escape goes back, Y opens game options.">
-            <div class="grip">
+            <div class="grip" id="pl-grip-l">
               <div class="pad">
                 <i></i>
                 <button type="button" data-k="up" tabindex="-1" aria-label="Up"></button>
@@ -356,30 +357,104 @@ function buildHome() {
               <p class="key-hint">D-pad or arrows</p>
             </div>
 
-            <div class="scr" id="pl-scr">
-              <div class="lay" id="pl-home">
-                <div id="pl-bans"></div>
-                <div class="veil"></div>
-                <div class="pl-row" id="pl-row"></div>
-                <div class="ttl" id="pl-ttl" aria-live="polite"></div>
-                <div class="fab" id="pl-fab">
-                  <button type="button" data-go="gear" tabindex="-1" aria-label="Open settings">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
-                  </button>
-                  <button type="button" data-go="plus" tabindex="-1" aria-label="Add a game">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                  </button>
+            <div class="pl-phone">
+              <div class="scr" id="pl-scr">
+                <div class="pl-clip" data-e="clip">
+                  <div class="pl-inner" data-e="inner">
+                    <div class="lay" id="pl-home">
+                      <div id="pl-bans"></div>
+                      <div class="veil"></div>
+                      <div class="pl-row" id="pl-row"></div>
+                      <div class="ttl" id="pl-ttl" aria-live="polite"></div>
+                      <div class="fab" id="pl-fab">
+                        <button type="button" data-go="gear" tabindex="-1" aria-label="Open settings">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+                        </button>
+                        <button type="button" data-go="plus" tabindex="-1" aria-label="Add a game">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="lay set" id="pl-set"></div>
+                    <div class="shade" id="pl-shade"></div>
+                    <div class="sheet" id="pl-sheet"></div>
+                    <div class="msg" id="pl-msg" role="status"></div>
+                    <div class="lay run" id="pl-run"></div>
+                    <div class="lay boot" id="pl-boot"></div>
+                  </div>
+                </div>
+
+                <!-- Full-screen "Controller engaged" animation driven by engage.js -->
+                <div class="eng" data-e="eng" id="pl-eng" title="Click or press any button to skip">
+                  <div class="rig" data-e="rig">
+                    <div class="ground" data-e="ground"></div>
+                    <div class="hot" data-e="hot"></div>
+                    <svg data-big aria-hidden="true">
+                      <g data-e="echo" fill="none" stroke="var(--e-text)">
+                        <path data-e="echo1" d="M46.12,30.47 L61.88,30.47 A6.84,6.84 0 0 1 68.27,34.86 L80.16,65.68 A9.31,9.31 0 0 1 74.63,77.8 A9.31,9.31 0 0 1 62.39,71.07 L61.8,68.42 A2.85,2.85 0 0 0 59.02,66.19 L48.98,66.19 A2.85,2.85 0 0 0 46.2,68.42 L45.61,71.07 A9.31,9.31 0 0 1 33.37,77.8 A9.31,9.31 0 0 1 27.84,65.68 L39.73,34.86 A6.84,6.84 0 0 1 46.12,30.47 Z" opacity="0"/>
+                        <path data-e="echo2" d="M46.12,30.47 L61.88,30.47 A6.84,6.84 0 0 1 68.27,34.86 L80.16,65.68 A9.31,9.31 0 0 1 74.63,77.8 A9.31,9.31 0 0 1 62.39,71.07 L61.8,68.42 A2.85,2.85 0 0 0 59.02,66.19 L48.98,66.19 A2.85,2.85 0 0 0 46.2,68.42 L45.61,71.07 A9.31,9.31 0 0 1 33.37,77.8 A9.31,9.31 0 0 1 27.84,65.68 L39.73,34.86 A6.84,6.84 0 0 1 46.12,30.47 Z" opacity="0"/>
+                      </g>
+                    </svg>
+                    <div class="words" data-e="words">
+                      <div data-e="word1">Controller</div>
+                      <div data-e="word2">engaged</div>
+                      <div data-e="name">Xbox Wireless Controller</div>
+                    </div>
+                    <svg data-big aria-hidden="true">
+                      <defs>
+                        <linearGradient id="pl-eng-fill" data-e="fill" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="var(--body)"/>
+                          <stop offset=".5" stop-color="var(--e-mid)"/>
+                          <stop offset="1" stop-color="var(--bodyEnd)"/>
+                        </linearGradient>
+                      </defs>
+                      <g data-e="cam1">
+                        <path data-e="bandL" fill="var(--edge)"/>
+                        <path data-e="bandR" fill="var(--edge)"/>
+                        <path data-e="topL" fill="url(#pl-eng-fill)"/>
+                        <path data-e="topR" fill="url(#pl-eng-fill)"/>
+                        <path data-e="seam" fill="none" stroke="var(--edge)" stroke-width=".16"/>
+                        <path data-e="shade" fill="#000" fill-opacity=".22"/>
+                        <path data-e="under" fill="var(--edge)"/>
+                        <path data-e="body" fill="url(#pl-eng-fill)"/>
+                      </g>
+                    </svg>
+                    <canvas data-e="field" aria-hidden="true"></canvas>
+                    <svg data-big aria-hidden="true">
+                      <g data-e="cam2">
+                        <g data-e="lcd">
+                          <path d="M46.4,36.83 L61.6,36.83 A2.47,2.47 0 0 1 64.01,38.79 L65.8,47.15 A2.47,2.47 0 0 1 63.39,50.13 L44.61,50.13 A2.47,2.47 0 0 1 42.2,47.15 L43.99,38.79 A2.47,2.47 0 0 1 46.4,36.83 Z" fill="var(--lcd)"/>
+                          <path d="M53.47,36.83 L46.4,36.83 A2.47,2.47 0 0 0 43.99,38.79 L42.2,47.15 A2.47,2.47 0 0 0 44.61,50.13 L49.12,50.13 Z" fill="#fff" fill-opacity=".12"/>
+                        </g>
+                        <g fill="none">
+                          <circle data-e="ring0" cx="41.27" cy="60.2" stroke="var(--e-lit)"/>
+                          <circle data-e="ring1" cx="63.12" cy="62.96" stroke="var(--e-ring)"/>
+                          <circle data-e="ring2" cx="66.73" cy="56.78" stroke="var(--e-ring)"/>
+                          <circle data-e="ring3" cx="70.34" cy="62.96" stroke="var(--e-ring)"/>
+                        </g>
+                        <g data-e="capsL">
+                          <path data-e="dpadLow" d="M40.32,55.2 L42.22,55.2 A0.8,0.8 0 0 1 43.02,56 L43.02,58.45 L45.47,58.45 A0.8,0.8 0 0 1 46.27,59.25 L46.27,61.15 A0.8,0.8 0 0 1 45.47,61.95 L43.02,61.95 L43.02,64.4 A0.8,0.8 0 0 1 42.22,65.2 L40.32,65.2 A0.8,0.8 0 0 1 39.52,64.4 L39.52,61.95 L37.07,61.95 A0.8,0.8 0 0 1 36.27,61.15 L36.27,59.25 A0.8,0.8 0 0 1 37.07,58.45 L39.52,58.45 L39.52,56 A0.8,0.8 0 0 1 40.32,55.2 Z" transform="translate(0 .62)" fill="var(--e-low)"/>
+                          <g data-e="dpad">
+                            <path d="M40.32,55.2 L42.22,55.2 A0.8,0.8 0 0 1 43.02,56 L43.02,58.45 L45.47,58.45 A0.8,0.8 0 0 1 46.27,59.25 L46.27,61.15 A0.8,0.8 0 0 1 45.47,61.95 L43.02,61.95 L43.02,64.4 A0.8,0.8 0 0 1 42.22,65.2 L40.32,65.2 A0.8,0.8 0 0 1 39.52,64.4 L39.52,61.95 L37.07,61.95 A0.8,0.8 0 0 1 36.27,61.15 L36.27,59.25 A0.8,0.8 0 0 1 37.07,58.45 L39.52,58.45 L39.52,56 A0.8,0.8 0 0 1 40.32,55.2 Z" fill="var(--dpad)"/>
+                            <path data-e="dpadLit" d="M40.32,55.2 L42.22,55.2 A0.8,0.8 0 0 1 43.02,56 L43.02,58.45 L45.47,58.45 A0.8,0.8 0 0 1 46.27,59.25 L46.27,61.15 A0.8,0.8 0 0 1 45.47,61.95 L43.02,61.95 L43.02,64.4 A0.8,0.8 0 0 1 42.22,65.2 L40.32,65.2 A0.8,0.8 0 0 1 39.52,64.4 L39.52,61.95 L37.07,61.95 A0.8,0.8 0 0 1 36.27,61.15 L36.27,59.25 A0.8,0.8 0 0 1 37.07,58.45 L39.52,58.45 L39.52,56 A0.8,0.8 0 0 1 40.32,55.2 Z" fill="var(--e-lit)" opacity="0"/>
+                          </g>
+                        </g>
+                        <g data-e="capsR">
+                          <circle data-e="low0" cx="63.12" cy="63.58" r="2.55" fill="var(--e-low)"/>
+                          <g data-e="b0"><circle cx="63.12" cy="62.96" r="2.55" fill="var(--btn)"/><circle data-e="lit0" cx="63.12" cy="62.96" r="2.55" fill="var(--e-lit2)" opacity="0"/></g>
+                          <circle data-e="low1" cx="66.73" cy="57.40" r="2.55" fill="var(--e-low)"/>
+                          <g data-e="b1"><circle cx="66.73" cy="56.78" r="2.55" fill="var(--btn)"/><circle data-e="lit1" cx="66.73" cy="56.78" r="2.55" fill="var(--e-lit2)" opacity="0"/></g>
+                          <circle data-e="low2" cx="70.34" cy="63.58" r="2.55" fill="var(--e-low)"/>
+                          <g data-e="b2"><circle cx="70.34" cy="62.96" r="2.55" fill="var(--btn)"/><circle data-e="lit2" cx="70.34" cy="62.96" r="2.55" fill="var(--e-lit2)" opacity="0"/></g>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
                 </div>
               </div>
-              <div class="lay set" id="pl-set"></div>
-              <div class="shade" id="pl-shade"></div>
-              <div class="sheet" id="pl-sheet"></div>
-              <div class="msg" id="pl-msg" role="status"></div>
-              <div class="lay run" id="pl-run"></div>
-              <div class="lay boot" id="pl-boot"></div>
             </div>
 
-            <div class="grip">
+            <div class="grip" id="pl-grip-r">
               <button class="pow" id="pl-pow" type="button" aria-label="Replay boot animation" title="Replay boot animation">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
               </button>
@@ -425,10 +500,37 @@ function buildHome() {
               </div>
             </div>
 
-            <details class="soundboard-drawer">
-              <summary>Test all 11 UI sounds</summary>
-              <div class="soundboard-grid" id="pl-snd"></div>
-            </details>
+            <div class="drawer-row">
+              <details class="soundboard-drawer" id="pl-engage-drawer">
+                <summary>Inspect controller connection animation</summary>
+                <div class="engage-panel">
+                  <div class="engage-bar">
+                    <button class="btn btn-secondary btn-sm" type="button" data-engage-play>Play animation</button>
+                    <div class="studio-seg" id="pl-eng-speeds" role="group" aria-label="Playback speed">
+                      <button type="button" data-v="1" aria-pressed="true">1x</button>
+                      <button type="button" data-v="0.5" aria-pressed="false">0.5x</button>
+                      <button type="button" data-v="0.25" aria-pressed="false">0.25x</button>
+                    </div>
+                  </div>
+                  <div class="engage-time" id="pl-eng-time">
+                    <span class="engage-nm">Sound</span>
+                    <span class="engage-nm">Rumble</span>
+                    <div class="engage-lanes">
+                      <div class="engage-lane" id="pl-eng-wave"></div>
+                      <div class="engage-lane low" id="pl-eng-shakes"></div>
+                      <span class="engage-playhead" aria-hidden="true"></span>
+                      <input type="range" id="pl-eng-at" min="0" max="2620" step="10" value="2620" aria-label="Scrub animation timeline">
+                    </div>
+                    <div class="engage-parts" id="pl-eng-parts"></div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="soundboard-drawer">
+                <summary>Test all 12 UI sounds</summary>
+                <div class="soundboard-grid" id="pl-snd"></div>
+              </details>
+            </div>
           </div>
 
           <p class="playable-footnote">The covers in the interactive preview are invented demo titles. Real phone captures are below.</p>
@@ -642,7 +744,7 @@ function buildHome() {
     body,
     prefix: "",
     extraHead: '  <link rel="stylesheet" href="assets/css/playable.css">',
-    extraScripts: '  <script src="assets/js/playable.js" defer></script>',
+    extraScripts: '  <script src="assets/js/engage.js" defer></script>\n  <script src="assets/js/playable.js" defer></script>',
   });
 }
 
