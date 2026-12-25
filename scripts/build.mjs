@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, ACCENTS, PLATFORMS, FAQ_ITEMS } from "./data.mjs";
+import { SITE, PLATFORMS, FAQ_ITEMS } from "./data.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -22,6 +22,21 @@ function glyphSvg(platform, className = "platform-glyph") {
     ? `<path d="${platform.lines}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`
     : "";
   return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:${platform.color}">${solid}${lines}</svg>`;
+}
+
+const CHEVRON_SVG =
+  '<svg class="breadcrumb-sep" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
+
+function renderBreadcrumb(items) {
+  return `<nav class="breadcrumb" aria-label="Breadcrumb">${items
+    .map((item, idx) => {
+      const last = idx === items.length - 1;
+      const node = last
+        ? `<span aria-current="page">${esc(item.name)}</span>`
+        : `<a href="${item.path}">${esc(item.name)}</a>`;
+      return idx === 0 ? node : `${CHEVRON_SVG}${node}`;
+    })
+    .join("")}</nav>`;
 }
 
 function renderBuiltOn(list) {
@@ -63,7 +78,7 @@ function renderLayout({
   const navItems = [
     { href: "/systems/", label: "Systems" },
     { href: "/windows-on-android/", label: "Windows" },
-    { href: "/mac-and-switch-2-on-android/", label: "Mac & Switch 2" },
+    { href: "/mac-and-switch-2-on-android/", label: "Mac and Switch 2" },
     { href: "/retro-consoles/", label: "Retro" },
     { href: "/requirements/", label: "Requirements" },
     { href: "/faq/", label: "FAQ" },
@@ -88,10 +103,9 @@ function renderLayout({
   <meta name="description" content="${esc(description)}">
   ${keywords ? `<meta name="keywords" content="${esc(keywords)}">` : ""}
   <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}">
-  <meta name="theme-color" content="#111216">
+  <meta name="theme-color" content="#0F1014">
   <link rel="canonical" href="${canonical}">
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.name}">
   <meta property="og:title" content="${esc(title)}">
@@ -100,30 +114,27 @@ function renderLayout({
   <meta property="og:image" content="${SITE.ogImage}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Allulator — One app, one library for Windows, Switch 2, Mac, PlayStation and Nintendo games on Android">
+  <meta property="og:image:alt" content="Allulator multi-system Android emulator">
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${SITE.ogImage}">
 
-  <!-- Icons & Manifest -->
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/img/icon-bone.svg">
   <link rel="apple-touch-icon" href="${prefix}assets/img/icon.png">
   <link rel="manifest" href="${prefix}manifest.webmanifest">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Restore saved accent & light/dark preference before paint -->
   <script>
     try {
-      var a = localStorage.getItem("allulator_accent");
+      var p = new URLSearchParams(location.search);
+      var a = p.get("accent") || localStorage.getItem("allulator_accent");
       if (a) document.documentElement.setAttribute("data-accent", a);
-      var t = localStorage.getItem("allulator_theme");
+      var t = p.get("theme") || localStorage.getItem("allulator_theme");
       if (t) document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
   </script>
@@ -137,8 +148,8 @@ ${schemaTags}
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="${prefix || "./"}" aria-label="Allulator Home">
-        <img class="brand-icon" src="${prefix}assets/img/icon-bone.svg" width="34" height="34" alt="Allulator handheld console icon" data-brand-icon data-prefix="${prefix}">
+      <a class="brand" href="${prefix || "./"}" aria-label="Allulator home">
+        <img class="brand-icon" src="${prefix}assets/img/icon-bone.svg" width="30" height="30" alt="" aria-hidden="true" data-brand-icon data-prefix="${prefix}">
         <span>Allulator</span>
       </a>
 
@@ -156,8 +167,8 @@ ${schemaTags}
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm header-cta" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Download APK</a>
-        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle navigation menu">
+        <a class="btn btn-secondary btn-sm header-cta" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer" title="Latest release APK (~700 MB), Android 13+">Download APK</a>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -173,54 +184,54 @@ ${body}
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img class="brand-icon" src="${prefix}assets/img/icon-bone.svg" width="32" height="32" alt="" aria-hidden="true" data-brand-icon data-prefix="${prefix}">
+            <img class="brand-icon" src="${prefix}assets/img/icon-bone.svg" width="28" height="28" alt="" aria-hidden="true" data-brand-icon data-prefix="${prefix}">
             <span>Allulator</span>
           </a>
-          <p style="color:var(--text-muted);font-size:0.9rem;margin:12px 0 0;max-width:300px">
-            Experimental, non-commercial, open-source (GPL-3.0) multi-system game launcher &amp; emulator for Android 13+. Only for games you legally own.
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:10px 0 0;max-width:290px">
+            Open-source multi-system game launcher and emulator for Android 13+. Licensed under GPL-3.0.
           </p>
         </div>
 
         <div class="footer-col">
-          <h3>Platforms</h3>
+          <h3>Systems</h3>
           <ul>
-            <li><a href="/systems/">All 14 Supported Systems</a></li>
-            <li><a href="/windows-on-android/">Windows PC Games on Android</a></li>
-            <li><a href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 on Android</a></li>
-            <li><a href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a></li>
+            <li><a href="/systems/">All 14 systems</a></li>
+            <li><a href="/windows-on-android/">Windows on Android</a></li>
+            <li><a href="/mac-and-switch-2-on-android/">Mac and Switch 2</a></li>
+            <li><a href="/retro-consoles/">PlayStation and Nintendo</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h3>Documentation</h3>
           <ul>
-            <li><a href="/requirements/">Device Requirements &amp; Install</a></li>
-            <li><a href="/faq/">Frequently Asked Questions</a></li>
-            <li><a href="/terms/">Terms of Use &amp; Disclaimer</a></li>
-            <li><a href="${SITE.planUrl}" target="_blank" rel="noopener noreferrer">Project Roadmap</a></li>
+            <li><a href="/requirements/">Requirements and install</a></li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+            <li><a href="/terms/">Terms and disclaimer</a></li>
+            <li><a href="${SITE.planUrl}" target="_blank" rel="noopener noreferrer">Project roadmap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Open Source</h3>
+          <h3>Source</h3>
           <ul>
-            <li><a href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Latest APK Release</a></li>
-            <li><a href="${SITE.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">Report Compatibility Issue</a></li>
-            <li><a href="${SITE.noticeUrl}" target="_blank" rel="noopener noreferrer">Upstream Credits (NOTICE.md)</a></li>
+            <li><a href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Latest release APK</a></li>
+            <li><a href="${SITE.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+            <li><a href="${SITE.noticeUrl}" target="_blank" rel="noopener noreferrer">Upstream credits</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>Allulator · GPL-3.0 Open Source · Contains no games, BIOS, keys, or firmware.</span>
-        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer. All trademarks belong to their respective owners.</span>
+        <span>Contains no games, BIOS, keys, or firmware.</span>
+        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer.</span>
       </div>
     </div>
   </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded screenshot">
-    <button class="lightbox-close" type="button" aria-label="Close expanded image">&times;</button>
+    <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
     <div class="lightbox-content">
       <img src="" alt="">
       <div class="lightbox-caption"></div>
@@ -235,7 +246,7 @@ ${extraScripts}
 }
 
 // ============================================================================
-// Page 1: Home / Landing Page (/)
+// Page 1: Home (/)
 // ============================================================================
 function buildHome() {
   const softwareSchema = {
@@ -252,12 +263,8 @@ function buildHome() {
     downloadUrl: SITE.releasesUrl,
     codeRepository: SITE.repoUrl,
     description:
-      "Free, open-source all-in-one Android emulator and unified game library for Windows, Switch 2, Apple Silicon Mac, PlayStation, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, Game Boy, and Android games.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+      "Free, open-source Android emulator and unified game library for Windows, Switch 2, Apple Silicon Mac, PlayStation, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, Game Boy, and Android games.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     screenshot: [
       `${SITE.baseUrl}/assets/img/home.jpg`,
       `${SITE.baseUrl}/assets/img/stray.jpg`,
@@ -271,7 +278,7 @@ function buildHome() {
       "Unified in-game HUD and overlay menu with live FPS, temperature, pause, controls, cheats, and saves",
       "Thermal management with Keep the phone cooler mode, FPS caps, AMD FSR, Snapdragon GSR, and Lossless Scaling support",
       "Built-in save scanner, backup, and restore tools",
-      "Six customizable accent themes and three tactile sound sets",
+      "Six accent themes and three synthesized UI sound sets",
     ],
   };
 
@@ -282,23 +289,15 @@ function buildHome() {
     url: `${SITE.baseUrl}/`,
   };
 
-  const platformChips = PLATFORMS.map(
+  const platformRows = PLATFORMS.map(
     (p) =>
-      `<a class="platform-chip" href="${p.page}" style="--plat-color:${p.color}">${glyphSvg(p)}<span>${esc(p.name)}</span></a>`
+      `<a class="platform-chip" href="${p.page}"><span class="platform-chip-main">${glyphSvg(p)}<span>${esc(p.name)}</span></span><span class="row-cue" aria-hidden="true">→</span></a>`
   ).join("\n        ");
 
-  const accentButtons = ACCENTS.map(
-    (a, i) => `
-          <button class="accent-btn" type="button" data-accent-choice="${a.id}" aria-pressed="${i === 0 ? "true" : "false"}">
-            <img src="assets/img/${a.icon}" width="52" height="52" alt="${a.label} Allulator app icon" loading="lazy">
-            <span>${a.label}</span>
-          </button>`
-  ).join("");
-
   const engineRows = PLATFORMS.map(
-    (p) => `
-            <tr>
-              <td><a href="${p.page}" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)">${glyphSvg(p)}<span>${esc(p.name)}</span></a></td>
+    (p, idx) => `
+            <tr${idx >= 6 ? ' class="is-extra" hidden' : ""}>
+              <td><a href="${p.page}" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)">${glyphSvg(p)}<span>${esc(p.name)}</span></a></td>
               <td>${esc(p.how)}</td>
               <td>${renderBuiltOn(p.builtOn)}</td>
             </tr>`
@@ -314,54 +313,38 @@ function buildHome() {
     )
     .join("");
 
+  const winPlatform = PLATFORMS.find((p) => p.id === "windows");
+  const macPlatform = PLATFORMS.find((p) => p.id === "mac");
+  const sw2Platform = PLATFORMS.find((p) => p.id === "switch2");
+
   const body = `
-    <!-- Hero -->
+    <!-- Hero + Dominant Playable Handheld Console Above the Fold -->
     <section class="hero">
       <div class="container">
-        <div class="hero-centered">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Open-Source Android 13+ Multi-System Emulator · <span data-latest-release>${SITE.latestKnownVersion}</span></span>
+        <div class="hero-head">
+          <div class="hero-copy">
+            <h1>Play your PC, Mac, Switch 2, and console games on Android</h1>
+            <p class="lead">One open-source library for 14 systems on Android 13+. Bring your own games.</p>
           </div>
-          <h1>One app. One library. Every game you own, on Android.</h1>
-          <p class="lead">
-            Play your Windows, Switch 2, Apple Silicon Mac, PlayStation, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, Game Boy, and Android games side by side — with one controller-first interface and one unified in-game menu.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download Latest APK (~700 MB)
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer" title="Latest release APK (~700 MB), free GPL-3.0, no account required">
+              <span>Download APK (<span data-latest-release>${SITE.latestKnownVersion}</span>)</span>
             </a>
-            <a class="btn btn-secondary" href="${SITE.repoUrl}" target="_blank" rel="noopener noreferrer">
-              View Source on GitHub
-            </a>
-            <a class="btn btn-ghost" href="/systems/">
-              Explore All 14 Systems
-            </a>
-          </div>
-          <div class="hero-meta">
-            <span>Free &amp; GPL-3.0 Open Source</span>
-            <span>·</span>
-            <span>No Account or Sign-In</span>
-            <span>·</span>
-            <span>64-bit ARM · Android 13+</span>
-            <span>·</span>
-            <span>Bring Your Own Games</span>
+            <a class="btn btn-secondary" href="${SITE.repoUrl}" target="_blank" rel="noopener noreferrer">View source</a>
           </div>
         </div>
 
-        <!-- Live Playable Allulator Handheld Console -->
         <div class="playable-stage" id="playable-stage">
           <div class="playable-bar">
-            <p id="pl-how">Interactive demo: swipe, use the D-pad, arrow keys, or plug in a real controller. Every move has sound.</p>
+            <p id="pl-how">Interactive preview: swipe, press the D-pad or arrow keys, or plug in a controller.</p>
             <div class="playable-pad-status">
               <span class="playable-pad-dot" id="pl-dot" aria-hidden="true"></span>
-              <span id="pl-pad" role="status">Controller: connect &amp; press any button</span>
-              <button class="playable-swap-btn" id="pl-swap" type="button" hidden>Swap A / B</button>
+              <span id="pl-pad" role="status">Connect a controller and press any button</span>
+              <button class="playable-swap-btn" id="pl-swap" type="button" hidden>Swap A and B</button>
             </div>
           </div>
 
-          <div class="con" id="pl-con" tabindex="0" role="application" aria-label="Playable Allulator console. Arrow keys move, Enter is A, Escape is B, Y opens game options.">
+          <div class="con" id="pl-con" tabindex="0" role="application" aria-label="Playable Allulator console. Arrow keys move, Enter selects, Escape goes back, Y opens game options.">
             <div class="grip">
               <div class="pad">
                 <i></i>
@@ -370,7 +353,7 @@ function buildHome() {
                 <button type="button" data-k="right" tabindex="-1" aria-label="Right"></button>
                 <button type="button" data-k="down" tabindex="-1" aria-label="Down"></button>
               </div>
-              <p class="key-hint">D-Pad / Arrows</p>
+              <p class="key-hint">D-pad or arrows</p>
             </div>
 
             <div class="scr" id="pl-scr">
@@ -380,11 +363,11 @@ function buildHome() {
                 <div class="pl-row" id="pl-row"></div>
                 <div class="ttl" id="pl-ttl" aria-live="polite"></div>
                 <div class="fab" id="pl-fab">
-                  <button type="button" data-go="gear" tabindex="-1" aria-label="Open Settings">
+                  <button type="button" data-go="gear" tabindex="-1" aria-label="Open settings">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
                   </button>
                   <button type="button" data-go="plus" tabindex="-1" aria-label="Add a game">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                   </button>
                 </div>
               </div>
@@ -397,104 +380,125 @@ function buildHome() {
             </div>
 
             <div class="grip">
-              <button class="pow" id="pl-pow" type="button" aria-label="Replay boot animation">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
+              <button class="pow" id="pl-pow" type="button" aria-label="Replay boot animation" title="Replay boot animation">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
               </button>
               <div class="abc">
                 <button type="button" data-k="y" tabindex="-1" aria-label="Y, game options">Y</button>
                 <button type="button" data-k="b" tabindex="-1" aria-label="B, back">B</button>
                 <button type="button" data-k="a" tabindex="-1" aria-label="A, select">A</button>
               </div>
-              <p class="key-hint">A Select · B Back<br>Y Game options</p>
+              <p class="key-hint">A select<br>B back, Y options</p>
             </div>
           </div>
 
-          <p class="playable-footnote">
-            Try opening Settings (gear icon) or pressing <strong>Y</strong> on any cover. Demo titles above are invented — <a href="#real-hardware" style="color:var(--primary);text-decoration:underline">see real OnePlus 15 captures below</a> or <a href="#look-and-sound" style="color:var(--primary);text-decoration:underline">customize themes &amp; sounds</a>.
-          </p>
+          <!-- Controls directly below the console they change -->
+          <div class="console-controls" id="look-and-sound">
+            <div class="controls-row">
+              <div class="control-group">
+                <span class="control-label">Icon and colour</span>
+                <div class="studio-icons" id="pl-icons" role="group" aria-label="Icon and colour"></div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Theme</span>
+                <div class="studio-seg" id="pl-modes" role="group" aria-label="Theme">
+                  <button type="button" data-m="dark" aria-pressed="true">Dark</button>
+                  <button type="button" data-m="light" aria-pressed="false">Light</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Sound set</span>
+                <div class="studio-seg" id="pl-packs" role="group" aria-label="Sound set">
+                  <button type="button" data-p="wood" aria-pressed="true">Wood</button>
+                  <button type="button" data-p="glass" aria-pressed="false">Glass</button>
+                  <button type="button" data-p="pixel" aria-pressed="false">Pixel</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="pl-vol">Volume</label>
+                <div class="studio-vol">
+                  <input type="range" id="pl-vol" min="0" max="100" value="80">
+                </div>
+              </div>
+            </div>
+
+            <details class="soundboard-drawer">
+              <summary>Test all 11 UI sounds</summary>
+              <div class="soundboard-grid" id="pl-snd"></div>
+            </details>
+          </div>
+
+          <p class="playable-footnote">The covers in the interactive preview are invented demo titles. Real phone captures are below.</p>
         </div>
       </div>
     </section>
 
-    <!-- 14 Supported Systems Strip -->
-    <section class="section-tight section-alt">
-      <div class="container">
-        <div class="section-header" style="margin-bottom:22px">
-          <h2>14 Platforms. Zero App-Switching.</h2>
-          <p class="section-lead">Drop in a game file, folder, or .zip archive and Allulator automatically identifies the platform and pairs it with the right open-source engine.</p>
-        </div>
-        <div class="platform-strip">
-        ${platformChips}
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Features -->
-    <section class="section">
+    <!-- Supported Systems -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Built like a handheld console, not a stack of menus</h2>
-          <p class="section-lead">Written in Kotlin and Jetpack Compose so every screen—from launching a Windows PC game to swapping Nintendo DS screens—feels like one coherent system.</p>
+          <div>
+            <h2>Supported systems</h2>
+            <p class="section-lead">Pick a file, folder, or zip archive and Allulator identifies the system automatically.</p>
+          </div>
+          <a class="proof-link" href="/systems/">Compare all 14 systems →</a>
+        </div>
+        <div class="platform-grid">
+        ${platformRows}
+        </div>
+      </div>
+    </section>
+
+    <!-- What Allulator does (no decorative icon boxes, no nested card borders) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-stack">
+          <h2>What Allulator does</h2>
         </div>
 
         <div class="grid-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            </div>
-            <h3>One Unified Library</h3>
-            <p>Browse Windows, Switch 2, Mac, PlayStation, Nintendo, and Android games side by side as a carousel or cover grid, with optional <a href="/requirements/#covers" style="color:var(--primary);text-decoration:underline">SteamGridDB</a> artwork.</p>
-          </article>
+          <div class="feature-item">
+            <h3>One library</h3>
+            <p>Browse PC, Mac, Switch 2, PlayStation, Nintendo, and Android games as a carousel or cover grid, with optional <a class="inline-link" href="/requirements/#covers">SteamGridDB</a> covers.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.7l-.9-1.2h-7.2l-.9 1.2a3 3 0 0 1-5.5-1.7v-2a5 5 0 0 1 5-5z"/><path d="M7.7 9.4v3.2M6.1 11h3.2"/></svg>
-            </div>
-            <h3>Controller-First Everywhere</h3>
-            <p>Navigate every screen without touching the glass. One unified page configures Xbox, PlayStation, Razer Kishi, and standard Android controllers across all 14 systems, with a live button tester.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Controller navigation everywhere</h3>
+            <p>Use every screen without touching the display. One setup page configures Xbox, PlayStation, Razer Kishi, and standard Android controllers across all engines.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8.5M19.5 7h.5M4 17h.5M11.5 17h8.5"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
-            </div>
-            <h3>One Menu Over Every Game</h3>
-            <p>Swipe from the left or press your controller's guide button to reach pause, aspect ratio, frame caps, touch layout, cheats, and save states in the exact same place across every engine.</p>
-          </article>
+          <div class="feature-item">
+            <h3>One menu over every game</h3>
+            <p>Swipe from the left edge or press the controller guide button for pause, aspect ratio, frame caps, touch layout, cheats, and save states in the same place every time.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 13.8v-8.3a2.5 2.5 0 0 1 5 0v8.3a4 4 0 1 1-5 0z"/></svg>
-            </div>
-            <h3>Cooler Phones &amp; Steadier FPS</h3>
-            <p>Enable <strong>Keep the phone cooler</strong> for Windows games, set per-game frame limits, upscale with AMD FSR or Snapdragon GSR, and add generated frames with your own copy of Lossless Scaling.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Thermal and frame control</h3>
+            <p>Keep the phone cooler on Windows games, lock frame rates, upscale with AMD FSR or Snapdragon GSR, and add frames with your own copy of Lossless Scaling.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            </div>
-            <h3>Your Saves Stay Yours</h3>
-            <p>Scan your phone for existing game saves, export backups anytime, and restore them effortlessly—plus instant save states and dual-screen touch layouts on classic handhelds.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Portable game saves</h3>
+            <p>Scan your phone for game saves, export backups anytime, and restore them cleanly. Classic consoles also support instant save states and dual-screen layouts.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Settings Organized by Purpose</h3>
-            <p>No cryptic emulator ini jargon. Adjust Picture, Performance, Controls, Saves, and Storage globally or per game—with live CPU, GPU, battery, wattage, and frame-time sidebars.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Plain-language settings</h3>
+            <p>Tune picture, performance, controls, saves, and storage globally or per game, alongside live CPU, GPU, wattage, and frame-time sidebars.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Real Hardware Proof -->
+    <!-- Real Hardware Captures -->
     <section class="section section-alt" id="real-hardware">
       <div class="container">
-        <div class="section-header">
-          <h2>Tested on real hardware: One phone, three modern platforms</h2>
-          <p class="section-lead">Captured directly on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM). Click any screenshot to inspect full detail, including Allulator's live frame-time and thermal sidebar.</p>
+        <div class="section-header-stack">
+          <h2>On a phone</h2>
+          <p class="section-lead">Captured on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM). Click any capture to enlarge.</p>
         </div>
 
         <div class="proof-grid">
@@ -502,21 +506,21 @@ function buildHome() {
             <img src="assets/img/stray.jpg" width="1600" height="734" alt="Stray Windows game running at 720p 30 fps on Android in Allulator" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#6CB8FF">Windows</span> Stray</span>
+                <span class="proof-platform">${glyphSvg(winPlatform)}<span>Stray (Windows)</span></span>
                 <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
               </div>
-              <span class="proof-desc">720p, capped to a steady 30 fps with live freedreno thermal and 4.2W power telemetry. <a href="/windows-on-android/" style="color:var(--primary)">How Windows runs →</a></span>
+              <span class="proof-desc">720p locked to 30 fps at 4.2 W with live thermal telemetry. <a class="inline-link" href="/windows-on-android/">Windows details</a></span>
             </figcaption>
           </figure>
 
           <figure class="proof-card">
-            <img src="assets/img/control.jpg" width="1600" height="734" alt="Control Ultimate Edition Mac game running at 1080p 30 fps on Android via Machlator in Allulator" loading="lazy" decoding="async" data-lightbox>
+            <img src="assets/img/control.jpg" width="1600" height="734" alt="Control Ultimate Edition Mac game running at 1080p 30 fps on Android via Machlator" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#CBD0DC">Mac</span> Control Ultimate Edition</span>
+                <span class="proof-platform">${glyphSvg(macPlatform)}<span>Control Ultimate Edition (Mac)</span></span>
                 <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/mac-control.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
               </div>
-              <span class="proof-desc">Apple Silicon binary at 1080p, 27–31 fps via Metal-to-Vulkan translation. <a href="/mac-and-switch-2-on-android/" style="color:var(--primary)">How Mac runs →</a></span>
+              <span class="proof-desc">Apple Silicon binary at 1080p, 27 to 31 fps via Metal-to-Vulkan translation. <a class="inline-link" href="/mac-and-switch-2-on-android/">Mac details</a></span>
             </figcaption>
           </figure>
 
@@ -524,10 +528,10 @@ function buildHome() {
             <img src="assets/img/elden-ring.jpg" width="1600" height="734" alt="Elden Ring Tarnished Edition Switch 2 game running at 1080p 30 fps in Allulator" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#FF6B5E">Switch 2</span> Elden Ring Tarnished Edition</span>
-                <a class="proof-link" href="/mac-and-switch-2-on-android/">Details →</a>
+                <span class="proof-platform">${glyphSvg(sw2Platform)}<span>Elden Ring (Switch 2)</span></span>
+                <span class="badge-warn">Experimental</span>
               </div>
-              <span class="proof-desc">1080p capped to 30 fps (28–31 fps in its first cave) running natively on ARM64 + Vulkan. Heavy thermal load.</span>
+              <span class="proof-desc">1080p at 28 to 31 fps in its first cave on ARM64 and Vulkan. Heavy thermal load.</span>
             </figcaption>
           </figure>
 
@@ -535,91 +539,48 @@ function buildHome() {
             <img src="assets/img/menu.jpg" width="1600" height="734" alt="Allulator unified in-game settings overlay over Stray" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge">Overlay</span> Unified In-Game Menu</span>
-                <a class="proof-link" href="/retro-consoles/">Retro systems →</a>
+                <span>In-game menu</span>
+                <a class="proof-link" href="/retro-consoles/">Retro consoles →</a>
               </div>
-              <span class="proof-desc">Identical layout over Windows, Mac, Switch 2, PlayStation, and Nintendo games—tune aspect ratio, FPS cap, controls, and saves on the fly.</span>
+              <span class="proof-desc">Same overlay over every system for aspect ratio, FPS cap, controls, and saves.</span>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Portrait & UI Gallery -->
         <div class="portrait-grid">
           <figure class="portrait-card">
-            <img src="assets/img/game-page.jpg" width="640" height="1395" alt="Allulator individual game page with play button and settings" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><strong>Per-Game Page</strong>Play time, quick settings, saves, and storage in one clean view.</figcaption>
+            <img src="assets/img/game-page.jpg" width="640" height="1395" alt="Allulator game page with play button and quick settings" loading="lazy" decoding="async" data-lightbox>
+            <figcaption><strong>Game page</strong>Launch, settings, saves, and storage in one screen.</figcaption>
           </figure>
           <figure class="portrait-card">
             <img src="assets/img/performance.png" width="640" height="1395" alt="Allulator performance settings screen with upscaling and thermal controls" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><strong>Performance Tuning</strong>Resolution, frame cap, FSR/GSR upscaling, and thermal toggles per game.</figcaption>
+            <figcaption><strong>Performance</strong>Resolution, frame limit, FSR, GSR, and cooling switches.</figcaption>
           </figure>
           <figure class="portrait-card">
             <img src="assets/img/saves.png" width="640" height="1395" alt="Allulator game saves backup and restore screen" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><strong>Save Management</strong>Detect, back up, and restore your saves across engines.</figcaption>
+            <figcaption><strong>Saves</strong>Find, export, and restore saves across every engine.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Look & Sound Studio -->
-    <section class="section" id="look-and-sound">
+    <!-- Engines Table (capped to 6 rows with Show more) -->
+    <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="badge" style="margin-bottom:12px">Interactive Look &amp; Sound Studio</span>
-          <h2>Six colours, three tactile sound sets.</h2>
-          <p class="section-lead">
-            In Allulator, choosing a colour updates your home screen icon, the app, and the in-game menu together—and every focus move, toggle, and launch has custom-synthesized console audio. Test every colour and sound live below.
-          </p>
-        </div>
-
-        <div class="studio-card">
-          <div class="studio-top">
-            <div>
-              <h3 class="studio-label">Icon &amp; Accent Colour</h3>
-              <div class="studio-icons" id="pl-icons" role="group" aria-label="Choose Allulator accent palette"></div>
-            </div>
-            <div>
-              <h3 class="studio-label">Appearance</h3>
-              <div class="studio-seg" id="pl-modes" role="group" aria-label="Choose Dark or Light mode">
-                <button type="button" data-m="dark" aria-pressed="true">Dark</button>
-                <button type="button" data-m="light" aria-pressed="false">Light</button>
-              </div>
-
-              <h3 class="studio-label" style="margin-top:20px">Sound Pack</h3>
-              <div class="studio-seg" id="pl-packs" role="group" aria-label="Choose UI sound set">
-                <button type="button" data-p="wood" aria-pressed="true">1 · Wood</button>
-                <button type="button" data-p="glass" aria-pressed="false">2 · Glass</button>
-                <button type="button" data-p="pixel" aria-pressed="false">3 · Pixel</button>
-              </div>
-
-              <label class="studio-vol" for="pl-vol">
-                <span>Volume</span>
-                <input type="range" id="pl-vol" min="0" max="100" value="80">
-              </label>
-            </div>
+          <div>
+            <h2>Engines</h2>
+            <p class="section-lead">Allulator pairs a custom Kotlin and Jetpack Compose interface with open-source emulation engines. Full licenses are in <a class="inline-link" href="${SITE.noticeUrl}" target="_blank" rel="noopener noreferrer">NOTICE.md</a>.</p>
           </div>
-
-          <h3 class="studio-label">Soundboard — Click any cue to hear it</h3>
-          <div class="soundboard-grid" id="pl-snd"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engines Architecture Table -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Powered by open-source emulation research</h2>
-          <p class="section-lead">Allulator's UI and library are built from scratch in Kotlin &amp; Jetpack Compose, uniting respected open-source emulation engines behind one clean service interface. Full licenses in <a href="${SITE.noticeUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">NOTICE.md</a>.</p>
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table id="engines-table">
             <thead>
               <tr>
-                <th>Platform</th>
-                <th>How It Runs</th>
-                <th>Built On</th>
+                <th>System</th>
+                <th>How it runs</th>
+                <th>Built on</th>
               </tr>
             </thead>
             <tbody>
@@ -627,15 +588,18 @@ function buildHome() {
             </tbody>
           </table>
         </div>
+        <div class="table-footer">
+          <button class="btn btn-secondary btn-sm" type="button" data-show-more="engines-table" data-more-label="Show all 14 engines" data-less-label="Show fewer" aria-expanded="false">Show all 14 engines</button>
+        </div>
       </div>
     </section>
 
-    <!-- Quick FAQ -->
-    <section class="section">
+    <!-- FAQ -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <h2>Common questions</h2>
-          <p class="section-lead">Straight answers on hardware requirements, BIOS files, and what to expect from an experimental emulator. <a href="/faq/" style="color:var(--primary);text-decoration:underline">Read all 12 FAQs →</a></p>
+          <a class="proof-link" href="/faq/">Read all 12 questions →</a>
         </div>
         <div class="faq-list">
           ${topFaqs}
@@ -643,22 +607,24 @@ function buildHome() {
       </div>
     </section>
 
-    <!-- Disclaimer + Final CTA -->
-    <section class="section-tight" style="padding-bottom:80px">
-      <div class="container" style="display:grid;gap:24px">
+    <!-- Single Legal Notice + Download Band -->
+    <section class="section-tight" style="padding-bottom:72px">
+      <div class="container" style="display:grid;gap:18px">
         <div class="notice">
-          <strong>Experimental &amp; Strictly Only For Games You Own</strong>
+          <strong>Experimental software, only for games you own</strong>
           <p>
-            Allulator is an experimental research tool tested primarily on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB). Some games run smoothly, some run poorly, and many do not run yet. Allulator contains <strong>no games, BIOS, firmware, or encryption keys</strong>, and its <a href="/terms/" style="color:var(--primary);text-decoration:underline">Terms of Use</a> forbid piracy.
+            Some games run well, some run poorly, and many do not run yet. Allulator contains no games, BIOS, keys, or firmware, and piracy is prohibited under the <a class="inline-link" href="/terms/">Terms of Use</a>.
           </p>
         </div>
 
-        <div class="cta-banner">
-          <h2>Ready to try Allulator on your Android phone?</h2>
-          <p>Download the latest signed APK from GitHub Releases. Free, open-source under GPL-3.0, and requires no account.</p>
-          <div class="cta-row" style="margin-bottom:0">
-            <a class="btn btn-primary" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Download Latest APK</a>
-            <a class="btn btn-secondary" href="/requirements/">Check Device Requirements</a>
+        <div class="action-band">
+          <div>
+            <h2 style="margin:0">Download Allulator</h2>
+            <p>Latest release APK (~700 MB) on GitHub Releases. Free under GPL-3.0, no account required.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="/requirements/">Check requirements</a>
+            <a class="btn btn-secondary" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Download APK</a>
           </div>
         </div>
       </div>
@@ -681,7 +647,7 @@ function buildHome() {
 }
 
 // ============================================================================
-// Page 2: Supported Systems Hub (/systems/)
+// Page 2: Supported Systems (/systems/)
 // ============================================================================
 function buildSystems() {
   const itemListSchema = {
@@ -698,38 +664,37 @@ function buildSystems() {
     })),
   };
 
-  const cards = PLATFORMS.map(
-    (p) => `
-          <article class="card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-              <div style="display:inline-flex;align-items:center;gap:10px">
-                ${glyphSvg(p)}
-                <h3 style="margin:0">${esc(p.name)}</h3>
-              </div>
-              <a href="${p.page}" class="proof-link">Guide →</a>
+  const cards = PLATFORMS.map((p) => {
+    const isSelf = p.page === "/systems/";
+    const inner = `
+            <div class="card-head">
+              <span class="proof-platform">${glyphSvg(p)}<h3 style="margin:0">${esc(p.name)}</h3></span>
+              ${isSelf ? "" : '<span class="row-cue" aria-hidden="true">→</span>'}
             </div>
-            <p style="margin-bottom:12px">${esc(p.how)}</p>
-            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
-              <div><strong style="color:var(--text-muted)">Engine:</strong> ${renderBuiltOn(p.builtOn)}</div>
-              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> ${esc(p.bios)}</div>
-            </div>
-          </article>`
-  ).join("");
+            <p>${esc(p.how)}</p>
+            <div class="card-meta">
+              <div><strong>Engine:</strong> ${esc(p.builtOn.length ? p.builtOn.map((b) => b.name).join(", ") : "Native Android launcher")}</div>
+              <div><strong>BIOS:</strong> ${esc(p.bios)}</div>
+            </div>`;
+    return isSelf
+      ? `\n          <article class="card">${inner}\n          </article>`
+      : `\n          <a class="card card-link" href="${p.page}">${inner}\n          </a>`;
+  }).join("");
 
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <span aria-current="page">Supported Systems</span>
-        </nav>
-        <h1>All 14 Supported Systems in Allulator</h1>
-        <p class="lead" style="margin-left:0">
-          From modern Windows PC, Apple Silicon Mac, and Switch 2 binaries to classic Sony and Nintendo consoles—every engine shares one library, one controller map, and one overlay menu.
-        </p>
-        <div class="cta-row" style="justify-content:flex-start;margin-bottom:0">
-          <a class="btn btn-primary btn-sm" href="/windows-on-android/">Windows Guide</a>
-          <a class="btn btn-secondary btn-sm" href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 Guide</a>
-          <a class="btn btn-secondary btn-sm" href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Supported systems", path: "/systems/" },
+        ])}
+        <h1>Supported systems</h1>
+        <p class="lead">All 14 platforms share one library, one controller map, and one in-game menu.</p>
+        <div class="page-actions">
+          <a class="btn btn-primary btn-sm" href="/requirements/">Check requirements</a>
+          <a class="btn btn-secondary btn-sm" href="/windows-on-android/">Windows</a>
+          <a class="btn btn-secondary btn-sm" href="/mac-and-switch-2-on-android/">Mac and Switch 2</a>
+          <a class="btn btn-secondary btn-sm" href="/retro-consoles/">Retro consoles</a>
         </div>
       </div>
     </section>
@@ -744,22 +709,19 @@ function buildSystems() {
 
     <section class="section section-alt">
       <div class="container">
-        <div class="grid-2" style="align-items:center">
+        <div class="grid-2" style="align-items:center;gap:28px">
           <div>
-            <h2>Automatic Game Detection &amp; Grid View</h2>
-            <p class="section-lead" style="margin-bottom:16px">
-              Pick a game file, a folder, or even a single game inside a <code>.zip</code> archive—Allulator inspects the binary header to determine which platform it belongs to automatically.
+            <h2>Automatic detection and grid view</h2>
+            <p class="section-lead" style="margin-bottom:14px">
+              Select a game file, folder, or single game inside a <code>.zip</code> archive and Allulator inspects the file header to detect the platform.
             </p>
-            <p style="color:var(--text-muted)">
-              Also integrated under the hood: Ryujinx's shader translator, SPIRV-Cross, AMD FidelityFX Super Resolution (FSR), Snapdragon Game Super Resolution (GSR), libadrenotools, dav1d, and libvpx.
+            <p style="color:var(--text-muted);margin:0">
+              Shared components include Ryujinx's shader translator, SPIRV-Cross, AMD FidelityFX Super Resolution, Snapdragon Game Super Resolution, libadrenotools, dav1d, and libvpx.
             </p>
-            <div style="margin-top:20px">
-              <a class="btn btn-primary" href="/requirements/">Check Requirements &amp; BIOS Matrix</a>
-            </div>
           </div>
           <figure class="proof-card">
-            <img src="../assets/img/grid.png" width="1371" height="616" alt="Allulator home screen displayed as a clean grid of game covers" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><span class="proof-desc">Switch between the couch-friendly carousel and a dense cover grid anytime.</span></figcaption>
+            <img src="../assets/img/grid.png" width="1371" height="616" alt="Allulator home screen displayed as a grid of game covers" loading="lazy" decoding="async" data-lightbox>
+            <figcaption><span class="proof-desc">Switch between carousel and cover grid views anytime.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -777,7 +739,7 @@ function buildSystems() {
       itemListSchema,
       breadcrumbSchema([
         { name: "Home", path: "/" },
-        { name: "Supported Systems", path: "/systems/" },
+        { name: "Supported systems", path: "/systems/" },
       ]),
     ],
     body,
@@ -792,7 +754,7 @@ function buildWindows() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: "Play Your Windows PC Games on Android with Allulator",
+    headline: "Play Windows PC Games on Android with Allulator",
     description:
       "How Allulator runs Windows PC games on Android using Wine, Box64/FEX, and DXVK with thermal management, FSR/GSR upscaling, and controller support.",
     image: `${SITE.baseUrl}/assets/img/stray.jpg`,
@@ -803,60 +765,60 @@ function buildWindows() {
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/systems/">Systems</a> <span>/</span> <span aria-current="page">Windows on Android</span>
-        </nav>
-        <h1>Play Your Windows PC Games on Android</h1>
-        <p class="lead" style="margin-left:0">
-          Allulator integrates a Wine + Box64/FEX + DXVK engine (built on Winlator-Ludashi and brunodev85's Winlator) directly into a controller-first Android launcher—with per-game thermal limits, upscaling, and one unified menu.
-        </p>
-        <div class="cta-row" style="justify-content:flex-start;margin-bottom:0">
-          <a class="btn btn-primary" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Download Latest APK</a>
-          <a class="btn btn-secondary" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch Stray 30 FPS Video ↗</a>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Systems", path: "/systems/" },
+          { name: "Windows on Android", path: "/windows-on-android/" },
+        ])}
+        <h1>Windows PC games on Android</h1>
+        <p class="lead">Wine with Box64 or FEX and DXVK, integrated from Winlator-Ludashi and Winlator inside Allulator's unified interface.</p>
+        <div class="page-actions">
+          <a class="btn btn-primary btn-sm" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Download APK</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch Stray video ↗</a>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <figure class="proof-card" style="margin-bottom:36px">
+        <figure class="proof-card" style="margin-bottom:32px">
           <img src="../assets/img/stray.jpg" width="1600" height="734" alt="Stray Windows PC game running at 720p 30 fps on Android inside Allulator" fetchpriority="high" decoding="async" data-lightbox>
           <figcaption>
             <div class="proof-title">
-              <span>Stray (Windows) · 720p @ locked 30 fps · 4.2 W total board power</span>
-              <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Gameplay video ↗</a>
+              <span>Stray at 720p, locked to 30 fps (4.2 W)</span>
+              <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
             </div>
-            <span class="proof-desc">Tested on OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM) using Allulator's live frame-time, thermal, and wattage HUD.</span>
+            <span class="proof-desc">Captured on OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM) showing Allulator's thermal and frame-time sidebar.</span>
           </figcaption>
         </figure>
 
         <div class="grid-3">
-          <article class="card">
-            <h3>Wine + Box64 / FEX + DXVK</h3>
-            <p>Translates x86/x64 Windows instructions to 64-bit ARM and converts DirectX calls into native Vulkan via DXVK and Adreno Turnip/freedreno drivers.</p>
-          </article>
-          <article class="card">
-            <h3>Keep the Phone Cooler</h3>
-            <p>Toggle Allulator's thermal-friendly mode, lock frame rates (e.g. 30 fps) for smooth frame pacing, and monitor live CPU, GPU, body, and battery temperatures in the sidebar.</p>
-          </article>
-          <article class="card">
-            <h3>FSR, Snapdragon GSR &amp; Lossless Scaling</h3>
-            <p>Render at a lighter internal resolution and upscale sharply with AMD FidelityFX Super Resolution or Snapdragon GSR—plus frame generation with your own copy of Lossless Scaling.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Wine, Box64 or FEX, and DXVK</h3>
+            <p>Translates x86 and x64 instructions to 64-bit ARM and converts DirectX graphics calls to Vulkan on Adreno GPUs.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Thermal controls</h3>
+            <p>Turn on "Keep the phone cooler", cap frame rates for steady pacing, and watch live CPU, GPU, body, and battery temperatures.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Upscaling and frame generation</h3>
+            <p>Use AMD FSR or Snapdragon GSR to sharpen lower internal resolutions, and optionally add frames with your own copy of Lossless Scaling.</p>
+          </div>
         </div>
 
-        <div class="prose" style="margin-top:44px">
-          <h2>Key advantages over standalone PC emulators</h2>
+        <div class="prose" style="margin-top:40px">
+          <h2>How Allulator handles Windows titles</h2>
           <ul>
-            <li><strong>No container micro-management:</strong> Pick your Windows game folder and configure Picture, Performance, Controls, and Saves using plain-language switches instead of raw environment flags.</li>
-            <li><strong>Controller-ready from launch:</strong> Your Xbox, PlayStation, or Razer Kishi controller works identically across your Windows games and console games without remapping per container.</li>
-            <li><strong>Offline "Start without Steam" option:</strong> For Windows games you legally purchased that fail to launch because the Steam desktop client cannot run inside the container. Off by default, offline only, and strictly prohibited for pirated copies (see <a href="/terms/">Terms of Use</a>).</li>
-            <li><strong>Built-in save backup:</strong> Locate and export Windows game saves on your phone so progress is never trapped inside an emulator container.</li>
+            <li><strong>Plain settings:</strong> Pick a Windows game folder and tune picture, performance, controls, and saves without editing raw container flags.</li>
+            <li><strong>Shared controller map:</strong> Xbox, PlayStation, and Razer Kishi gamepads work identically across Windows and console titles.</li>
+            <li><strong>Offline "Start without Steam":</strong> Off by default, for legally purchased Windows games that fail to launch because the Steam client cannot run here. Piracy is forbidden under the <a href="/terms/">Terms of Use</a>.</li>
+            <li><strong>Save backups:</strong> Scan, export, and restore Windows game saves directly from the game page.</li>
           </ul>
 
-          <h2>Hardware recommendations for Windows games</h2>
+          <h2>Hardware expectations</h2>
           <p>
-            Modern 3D Windows PC titles are the most demanding workload on Android. Allulator is developed on Snapdragon hardware with Adreno GPUs (Android 13+, 64-bit ARM) and high RAM capacity (12–16 GB recommended for large 3D games). See the full <a href="/requirements/">Requirements &amp; Compatibility Guide</a>.
+            Modern 3D Windows titles need a 64-bit ARM phone on Android 13 or newer with a Qualcomm Snapdragon SoC, Adreno GPU, and 12 to 16 GB RAM. Read the full <a href="/requirements/">Requirements guide</a>.
           </p>
         </div>
       </div>
@@ -874,7 +836,7 @@ function buildWindows() {
       articleSchema,
       breadcrumbSchema([
         { name: "Home", path: "/" },
-        { name: "Supported Systems", path: "/systems/" },
+        { name: "Systems", path: "/systems/" },
         { name: "Windows on Android", path: "/windows-on-android/" },
       ]),
     ],
@@ -884,13 +846,13 @@ function buildWindows() {
 }
 
 // ============================================================================
-// Page 4: Mac & Switch 2 on Android (/mac-and-switch-2-on-android/)
+// Page 4: Mac & Switch 2 (/mac-and-switch-2-on-android/)
 // ============================================================================
 function buildMacSwitch2() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: "Run Apple Silicon Mac & Switch 2 Games on Android with Allulator",
+    headline: "Run Apple Silicon Mac and Switch 2 Games on Android with Allulator",
     description:
       "How Allulator runs Apple Silicon Mac binaries via Machlator (Metal to Vulkan) and Switch 2 binaries natively on ARM64 + Vulkan on Android phones.",
     image: `${SITE.baseUrl}/assets/img/control.jpg`,
@@ -898,30 +860,33 @@ function buildMacSwitch2() {
     author: { "@type": "Organization", name: "Allulator" },
   };
 
+  const macPlatform = PLATFORMS.find((p) => p.id === "mac");
+  const sw2Platform = PLATFORMS.find((p) => p.id === "switch2");
+
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/systems/">Systems</a> <span>/</span> <span aria-current="page">Mac &amp; Switch 2 on Android</span>
-        </nav>
-        <h1>Apple Silicon Mac &amp; Switch 2 on Android</h1>
-        <p class="lead" style="margin-left:0">
-          Because modern Android flagships, Apple Silicon Macs, and Switch 2 all share 64-bit ARM architectures, Allulator executes compatible ARM64 binaries natively and translates graphics directly to Vulkan.
-        </p>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Systems", path: "/systems/" },
+          { name: "Mac and Switch 2", path: "/mac-and-switch-2-on-android/" },
+        ])}
+        <h1>Apple Silicon Mac and Switch 2 on Android</h1>
+        <p class="lead">Compatible ARM64 binaries execute natively on your phone's CPU with graphics translated directly to Vulkan.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="proof-grid" style="margin-bottom:40px">
+        <div class="proof-grid" style="margin-bottom:32px">
           <figure class="proof-card">
             <img src="../assets/img/control.jpg" width="1600" height="734" alt="Control Ultimate Edition Mac game running at 1080p 30 fps on Android in Allulator" fetchpriority="high" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#CBD0DC">Mac</span> Control Ultimate Edition</span>
+                <span class="proof-platform">${glyphSvg(macPlatform)}<span>Control Ultimate Edition (Mac)</span></span>
                 <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/mac-control.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
               </div>
-              <span class="proof-desc">1080p capped at 30 fps (27–31 fps in play) using a native Mach-O loader and Metal-to-Vulkan translation.</span>
+              <span class="proof-desc">1080p capped to 30 fps (27 to 31 fps in play) using a native Mach-O loader and Metal-to-Vulkan translation.</span>
             </figcaption>
           </figure>
 
@@ -929,10 +894,10 @@ function buildMacSwitch2() {
             <img src="../assets/img/elden-ring.jpg" width="1600" height="734" alt="Elden Ring Tarnished Edition Switch 2 running at 1080p 30 fps on Android" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#FF6B5E">Switch 2</span> Elden Ring Tarnished Edition</span>
-                <span class="badge">Experimental</span>
+                <span class="proof-platform">${glyphSvg(sw2Platform)}<span>Elden Ring (Switch 2)</span></span>
+                <span class="badge-warn">Experimental</span>
               </div>
-              <span class="proof-desc">1080p capped at 30 fps (28–31 fps in its first cave) on OnePlus 15. Generates significant heat under load.</span>
+              <span class="proof-desc">1080p capped to 30 fps (28 to 31 fps in its first cave) on OnePlus 15. Generates heavy heat under load.</span>
             </figcaption>
           </figure>
         </div>
@@ -940,29 +905,25 @@ function buildMacSwitch2() {
         <div class="grid-2">
           <article class="card">
             <h3>Apple Silicon Mac (Machlator)</h3>
-            <p style="margin-bottom:12px">
-              Powered by <a href="https://github.com/K1rAQu/Machlator" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">Machlator</a>, Allulator loads ARM64 macOS Mach-O executables natively on your Android phone's CPU and translates Apple Metal shaders and draw calls to Vulkan via SPIRV-Cross.
+            <p style="margin-bottom:10px">
+              Powered by <a class="inline-link" href="https://github.com/K1rAQu/Machlator" target="_blank" rel="noopener noreferrer">Machlator</a>, Allulator loads ARM64 macOS Mach-O binaries natively and translates Apple Metal to Vulkan with SPIRV-Cross.
             </p>
-            <p>
-              Because there is no x86 CPU emulation overhead, compatible Apple Silicon titles can reach 1080p at steady frame rates on flagship Snapdragon Adreno GPUs.
-            </p>
+            <p>With no x86 CPU emulation overhead, compatible titles can run at 1080p on Snapdragon Adreno hardware.</p>
           </article>
 
           <article class="card">
-            <h3>Switch 2 Native ARM + Vulkan</h3>
-            <p style="margin-bottom:12px">
-              Built on <a href="https://github.com/0xm3trix/elden-native" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">Elden Native</a>, <a href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">Banana Native</a>, and <a href="https://github.com/seedds/nxnative" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">nxnative</a> with Ryujinx's shader translator.
+            <h3>Switch 2 on ARM64 and Vulkan</h3>
+            <p style="margin-bottom:10px">
+              Built on <a class="inline-link" href="https://github.com/0xm3trix/elden-native" target="_blank" rel="noopener noreferrer">Elden Native</a>, <a class="inline-link" href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative" target="_blank" rel="noopener noreferrer">Banana Native</a>, and <a class="inline-link" href="https://github.com/seedds/nxnative" target="_blank" rel="noopener noreferrer">nxnative</a> using Ryujinx's shader translator.
             </p>
-            <p>
-              Runs ARM64 instructions natively with Vulkan rendering inside the exact same Allulator controller interface, performance overlay, and save backup workflow.
-            </p>
+            <p>Runs ARM64 instructions natively inside the same controller layout, HUD sidebar, and save manager.</p>
           </article>
         </div>
 
-        <div class="notice" style="margin-top:32px">
-          <strong>Honest Experimental Expectations</strong>
+        <div class="notice" style="margin-top:24px">
+          <strong>Experimental compatibility</strong>
           <p>
-            Both Mac and Switch 2 execution on Android are early compatibility research. Only a subset of titles run today, large games require high RAM (12–16 GB) and fast Adreno Vulkan drivers, and sustained 1080p loads will warm your phone significantly. Allulator includes zero copyrighted games, keys, or firmware—use only software you legally own.
+            Only a subset of Mac and Switch 2 titles run today. Expect high RAM usage (12 to 16 GB) and high phone temperatures under 1080p load. Allulator includes no games, keys, or firmware.
           </p>
         </div>
       </div>
@@ -980,8 +941,8 @@ function buildMacSwitch2() {
       articleSchema,
       breadcrumbSchema([
         { name: "Home", path: "/" },
-        { name: "Supported Systems", path: "/systems/" },
-        { name: "Mac & Switch 2 on Android", path: "/mac-and-switch-2-on-android/" },
+        { name: "Systems", path: "/systems/" },
+        { name: "Mac and Switch 2", path: "/mac-and-switch-2-on-android/" },
       ]),
     ],
     body,
@@ -1001,14 +962,13 @@ function buildRetro() {
       .map(
         (p) => `
           <article class="card">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-              ${glyphSvg(p)}
-              <h3 style="margin:0">${esc(p.name)}</h3>
+            <div class="card-head">
+              <span class="proof-platform">${glyphSvg(p)}<h3 style="margin:0">${esc(p.name)}</h3></span>
             </div>
-            <p style="margin-bottom:10px">${esc(p.how)}</p>
-            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
-              <div><strong style="color:var(--text-muted)">Core:</strong> ${renderBuiltOn(p.builtOn)}</div>
-              <div><strong style="color:var(--text-muted)">BIOS / System files:</strong> ${esc(p.bios)}</div>
+            <p>${esc(p.how)}</p>
+            <div class="card-meta">
+              <div><strong>Core:</strong> ${renderBuiltOn(p.builtOn)}</div>
+              <div><strong>BIOS:</strong> ${esc(p.bios)}</div>
             </div>
           </article>`
       )
@@ -1017,7 +977,7 @@ function buildRetro() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: "PlayStation, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS & Game Boy on Android",
+    headline: "PlayStation, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS and Game Boy on Android",
     description:
       "Allulator unifies SwanStation, ARMSX2 (PCSX2), PPSSPP, Vita3K, Mupen64Plus-Next, Dolphin, melonDS DS, Azahar, and mGBA into one Android 13+ app.",
     image: `${SITE.baseUrl}/assets/img/controls.png`,
@@ -1028,21 +988,20 @@ function buildRetro() {
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/systems/">Systems</a> <span>/</span> <span aria-current="page">Retro Consoles</span>
-        </nav>
-        <h1>PlayStation &amp; Nintendo Consoles in One App</h1>
-        <p class="lead" style="margin-left:0">
-          Stop configuring nine separate emulators. Allulator brings PS1, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, and Game Boy (Color &amp; Advance) together with shared save states, cheats, touch controls, and controller mapping.
-        </p>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Systems", path: "/systems/" },
+          { name: "Retro consoles", path: "/retro-consoles/" },
+        ])}
+        <h1>PlayStation and Nintendo consoles</h1>
+        <p class="lead">Nine classic console engines unified under shared save states, cheats, touch buttons, and controller mapping.</p>
       </div>
     </section>
 
     <section class="section" id="sony">
       <div class="container">
-        <div class="section-header">
-          <h2>Sony PlayStation Systems</h2>
-          <p class="section-lead">Vulkan-accelerated emulation across four generations of PlayStation hardware—from PS1 with built-in OpenBIOS to PS2 and PS Vita.</p>
+        <div class="section-header-stack">
+          <h2>Sony PlayStation</h2>
         </div>
         <div class="grid-2">${renderGroup(sony)}</div>
       </div>
@@ -1050,16 +1009,16 @@ function buildRetro() {
 
     <section class="section section-alt" id="nintendo">
       <div class="container">
-        <div class="section-header">
-          <h2>Nintendo Home &amp; Handheld Consoles</h2>
-          <p class="section-lead">None of the Nintendo consoles require a BIOS to start—including side-by-side dual screens, direct touch input, microphone, lid close, and motion support on DS and 3DS.</p>
+        <div class="section-header-stack">
+          <h2>Nintendo consoles and handhelds</h2>
+          <p class="section-lead">No BIOS required to start. DS and 3DS include side-by-side dual screens, direct touch, microphone, lid close, and motion input.</p>
         </div>
         <div class="grid-2">${renderGroup(nintendo)}</div>
 
-        <div class="notice" style="margin-top:28px">
-          <strong>Good to know for Nintendo consoles</strong>
+        <div class="notice" style="margin-top:20px">
+          <strong>Known Nintendo limitations</strong>
           <p>
-            Encrypted 3DS games and <code>.cia</code> installs are not supported (use unencrypted dumps). Wii games are not enabled on Dolphin yet, and DSi/3DS/Game Boy Camera hardware is not emulated. For GameCube, start at 1× native resolution before scaling up.
+            Encrypted 3DS dumps and <code>.cia</code> files cannot be added. Wii games are not supported yet, and DSi, 3DS, and Game Boy Camera hardware are not emulated. Start GameCube games at 1x native resolution.
           </p>
         </div>
       </div>
@@ -1067,19 +1026,19 @@ function buildRetro() {
 
     <section class="section">
       <div class="container">
-        <div class="grid-2" style="align-items:center">
+        <div class="grid-2" style="align-items:center;gap:28px">
           <div>
-            <h2>One Controller Setup &amp; Custom Touch Buttons</h2>
-            <p class="section-lead" style="margin-bottom:14px">
-              Every retro engine shares Allulator's unified controller mapping page—set up an Xbox, PlayStation, or Razer Kishi gamepad once and play every console immediately.
+            <h2>Shared controller setup and touch layout</h2>
+            <p class="section-lead" style="margin-bottom:12px">
+              Configure an Xbox, PlayStation, or Razer Kishi gamepad once for every console.
             </p>
-            <p style="color:var(--text-muted)">
-              Playing without a controller? Touch buttons can be dragged, resized, or hidden on screen, and dual-screen DS/3DS layouts switch orientation with one tap.
+            <p style="color:var(--text-muted);margin:0">
+              On-screen touch controls can be dragged, resized, or hidden, and dual-screen DS and 3DS layouts switch orientation with one tap.
             </p>
           </div>
           <figure class="proof-card">
-            <img src="../assets/img/controls.png" width="1400" height="642" alt="Allulator unified controller configuration and live button tester screen" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><span class="proof-desc">Unified controller setup with live button, trigger, and stick verification across all systems.</span></figcaption>
+            <img src="../assets/img/controls.png" width="1400" height="642" alt="Allulator controller configuration and live button test screen" loading="lazy" decoding="async" data-lightbox>
+            <figcaption><span class="proof-desc">Controller setup with live button, trigger, and stick verification.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -1097,8 +1056,8 @@ function buildRetro() {
       articleSchema,
       breadcrumbSchema([
         { name: "Home", path: "/" },
-        { name: "Supported Systems", path: "/systems/" },
-        { name: "Retro Consoles", path: "/retro-consoles/" },
+        { name: "Systems", path: "/systems/" },
+        { name: "Retro consoles", path: "/retro-consoles/" },
       ]),
     ],
     body,
@@ -1119,17 +1078,17 @@ function buildRequirements() {
       {
         "@type": "HowToStep",
         name: "Download the latest Allulator APK",
-        text: "Open the official GitHub Releases page (github.com/m4xmya/Allulator/releases/latest) and download the latest release APK (~700 MB).",
+        text: "Open GitHub Releases (github.com/m4xmya/Allulator/releases/latest) and download the latest APK (~700 MB).",
       },
       {
         "@type": "HowToStep",
         name: "Install the APK on your Android 13+ phone",
-        text: "Tap the downloaded APK and grant your browser or file manager permission to install unknown apps. No account or sign-in is needed.",
+        text: "Open the APK and allow installation from your browser or file manager. No account or sign-in is needed.",
       },
       {
         "@type": "HowToStep",
         name: "Add your own games and optional BIOS files",
-        text: "Accept the non-piracy Terms of Use, then select a game file, folder, or .zip archive. Allulator detects the platform automatically and prompts for your own console BIOS only if required (PS2 or retail PS Vita).",
+        text: "Accept the Terms of Use, then select a game file, folder, or .zip archive. Allulator detects the platform automatically and prompts for your own console BIOS only when required (PS2 or retail PS Vita).",
       },
     ],
   };
@@ -1137,71 +1096,74 @@ function buildRequirements() {
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <span aria-current="page">Requirements &amp; Install</span>
-        </nav>
-        <h1>Requirements, Installation &amp; Compatibility</h1>
-        <p class="lead" style="margin-left:0">
-          Everything you need to run Allulator on Android 13+, including hardware expectations, BIOS requirements per console, and SteamGridDB artwork setup.
-        </p>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Requirements and install", path: "/requirements/" },
+        ])}
+        <h1>Requirements and installation</h1>
+        <p class="lead">Hardware expectations, BIOS requirements per system, and APK install steps for Android 13+.</p>
+        <div class="page-actions">
+          <a class="btn btn-primary btn-sm" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Download APK</a>
+          <a class="btn btn-secondary btn-sm" href="${SITE.actionsUrl}" target="_blank" rel="noopener noreferrer">View CI builds</a>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>What You Need</h2>
-          <p class="section-lead">Allulator is currently tested primarily on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM). Retro consoles run on a wider range of Android 13+ phones, while Windows, Mac, and Switch 2 demand flagship Snapdragon hardware.</p>
+        <div class="section-header-stack">
+          <h2>What you need</h2>
+          <p class="section-lead">Developed primarily on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM). Retro consoles run on a wider range of Android 13+ devices.</p>
         </div>
 
-        <div class="table-wrap" style="margin-bottom:44px">
+        <div class="table-wrap" style="margin-bottom:36px">
           <table>
             <thead>
               <tr>
+                <th>Item</th>
                 <th>Requirement</th>
-                <th>Details</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Phone &amp; OS</strong></td>
-                <td>64-bit ARM (ARM64-v8a), <strong>Android 13 or newer</strong>. Engines are developed on Qualcomm Snapdragon phones with Adreno GPUs; Mali/Xclipse/PowerVR GPUs may not work on modern engines.</td>
+                <td><strong>Phone and OS</strong></td>
+                <td>64-bit ARM (ARM64-v8a), Android 13 or newer. Built for Qualcomm Snapdragon phones with Adreno GPUs; non-Adreno GPUs may not work on modern engines.</td>
               </tr>
               <tr>
-                <td><strong>RAM &amp; Storage</strong></td>
-                <td>High memory and free storage recommended. The APK is ~700 MB and expands to several GB once initialized; modern PC/Switch 2/Mac games require substantial RAM (12–16 GB ideal) plus each game's own disk footprint.</td>
+                <td><strong>Memory and storage</strong></td>
+                <td>The APK is ~700 MB and takes several GB once set up, plus each game's own size. Large Windows, Mac, and Switch 2 titles benefit from 12 to 16 GB RAM.</td>
               </tr>
               <tr>
                 <td><strong>Games</strong></td>
-                <td>Your own original, legally owned game copies. Allulator includes zero games.</td>
+                <td>Your own original, legally owned copies.</td>
               </tr>
               <tr>
                 <td><strong>PlayStation 2</strong></td>
-                <td>The BIOS file dumped from your own PS2 console. Allulator prompts for it when you launch your first PS2 game.</td>
+                <td>Your own console's BIOS file (requested on first PS2 launch).</td>
               </tr>
               <tr>
                 <td><strong>PS Vita</strong></td>
-                <td>The two system files from your own PS Vita console for retail games (unencrypted only). Homebrew requires no system files.</td>
+                <td>Two system files from your console for retail games (unencrypted only). Homebrew needs none.</td>
               </tr>
               <tr>
                 <td><strong>PlayStation 1</strong></td>
-                <td>No BIOS required to start (bundles free OpenBIOS).</td>
+                <td>No BIOS required (includes free OpenBIOS).</td>
               </tr>
               <tr>
                 <td><strong>Nintendo 3DS</strong></td>
-                <td>No BIOS required. Games must be unencrypted (<code>.cia</code> files are not supported).</td>
+                <td>No BIOS required. Games must be unencrypted (<code>.cia</code> not supported).</td>
               </tr>
               <tr>
                 <td><strong>Nintendo DS</strong></td>
-                <td>No BIOS required for standard DS games. Only DSi-exclusive and encrypted titles need your console's files.</td>
+                <td>No BIOS required except for DSi-only or encrypted dumps.</td>
               </tr>
               <tr>
-                <td><strong>Windows, Mac, PSP, N64, GameCube, GB/GBC/GBA</strong></td>
+                <td><strong>Windows, Mac, PSP, N64, GameCube, Game Boy</strong></td>
                 <td>No console BIOS required.</td>
               </tr>
               <tr>
                 <td><strong>Controller</strong></td>
-                <td>Optional. Xbox, PlayStation DualSense/DualShock, Razer Kishi, Backbone, and standard Android HID gamepads work out of the box.</td>
+                <td>Optional. Xbox, PlayStation, Razer Kishi, Backbone, and standard Android HID gamepads work out of the box.</td>
               </tr>
             </tbody>
           </table>
@@ -1209,30 +1171,28 @@ function buildRequirements() {
 
         <div class="grid-2" id="install">
           <article class="card">
-            <h3>1. Download &amp; Install APK</h3>
-            <p style="margin-bottom:14px">
-              Grab the latest release (~700 MB) directly from GitHub Releases. Installing a newer version updates over your existing installation while preserving your library, saves, and settings.
+            <h3>Install or update the APK</h3>
+            <p>
+              Download the newest release APK from GitHub Releases and install it on your phone. Updating over an older version keeps your library, saves, and settings intact.
             </p>
-            <a class="btn btn-primary btn-sm" href="${SITE.releasesUrl}" target="_blank" rel="noopener noreferrer">Get Newest APK on GitHub</a>
           </article>
 
           <article class="card" id="covers">
-            <h3>2. Optional SteamGridDB Artwork</h3>
-            <p style="margin-bottom:14px">
-              Want crisp vertical box art for every game in your carousel and grid? Paste your own free <a href="https://www.steamgriddb.com" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">SteamGridDB</a> API key inside Allulator settings.
+            <h3>Optional SteamGridDB artwork</h3>
+            <p>
+              To fetch vertical cover art automatically, paste your own free <a class="inline-link" href="https://www.steamgriddb.com" target="_blank" rel="noopener noreferrer">SteamGridDB</a> API key in Allulator settings.
             </p>
-            <a class="btn btn-secondary btn-sm" href="${SITE.actionsUrl}" target="_blank" rel="noopener noreferrer">Nightly CI Builds (GitHub Actions)</a>
           </article>
         </div>
 
-        <div class="prose" style="margin-top:40px">
-          <h2>Building Allulator from Source</h2>
+        <div class="prose" style="margin-top:36px">
+          <h2>Build from source</h2>
           <p>
-            Allulator is open source under GPL-3.0. Every push to <code>main</code> builds via GitHub Actions, or you can compile locally with JDK 17 and the Android SDK/NDK specified in <code>.github/workflows/build.yml</code>:
+            Every push to <code>main</code> builds via GitHub Actions. To compile locally, install JDK 17 and the Android SDK and NDK specified in <code>.github/workflows/build.yml</code>, then run:
           </p>
           <p><code>./gradlew :app:assembleRelease</code></p>
           <p>
-            For signing details, read <a href="${SITE.repoUrl}/blob/main/docs/SIGNING.md" target="_blank" rel="noopener noreferrer">docs/SIGNING.md</a>, and to report how a game runs on your phone, <a href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> with the game name and your device model.
+            Read <a href="${SITE.repoUrl}/blob/main/docs/SIGNING.md" target="_blank" rel="noopener noreferrer">docs/SIGNING.md</a> for release signing, or <a href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">open an issue</a> with your phone model and game name to report compatibility.
           </p>
         </div>
       </div>
@@ -1250,7 +1210,7 @@ function buildRequirements() {
       howToSchema,
       breadcrumbSchema([
         { name: "Home", path: "/" },
-        { name: "Requirements & Install", path: "/requirements/" },
+        { name: "Requirements and install", path: "/requirements/" },
       ]),
     ],
     body,
@@ -1259,7 +1219,7 @@ function buildRequirements() {
 }
 
 // ============================================================================
-// Page 7: FAQ (/faq/) — Full FAQPage JSON-LD for Google Rich Results
+// Page 7: FAQ (/faq/)
 // ============================================================================
 function buildFaq() {
   const faqSchema = {
@@ -1268,10 +1228,7 @@ function buildFaq() {
     mainEntity: FAQ_ITEMS.map((item) => ({
       "@type": "Question",
       name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
+      acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
 
@@ -1286,13 +1243,12 @@ function buildFaq() {
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <span aria-current="page">FAQ</span>
-        </nav>
-        <h1>Frequently Asked Questions</h1>
-        <p class="lead" style="margin-left:0">
-          Answers about Allulator's supported platforms, APK size, BIOS files, hardware compatibility, thermals, and open-source licensing.
-        </p>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "FAQ", path: "/faq/" },
+        ])}
+        <h1>Frequently asked questions</h1>
+        <p class="lead">Supported hardware, BIOS requirements, APK size, controls, and licensing.</p>
       </div>
     </section>
 
@@ -1302,12 +1258,14 @@ function buildFaq() {
           ${faqHtml}
         </div>
 
-        <div class="cta-banner" style="margin-top:44px">
-          <h2>Still have a question or compatibility report?</h2>
-          <p>Check the live engineering roadmap or open an issue on GitHub with your phone model and game details.</p>
-          <div class="cta-row" style="margin-bottom:0">
-            <a class="btn btn-primary" href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">Open GitHub Issue</a>
-            <a class="btn btn-secondary" href="${SITE.planUrl}" target="_blank" rel="noopener noreferrer">View Project Plan</a>
+        <div class="action-band" style="margin-top:32px">
+          <div>
+            <h2 style="margin:0">Report a compatibility issue</h2>
+            <p>Include the game name, phone model, processor, and Android version.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-sm" href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">Open GitHub issue</a>
+            <a class="btn btn-secondary btn-sm" href="${SITE.planUrl}" target="_blank" rel="noopener noreferrer">View roadmap</a>
           </div>
         </div>
       </div>
@@ -1340,7 +1298,7 @@ function buildTerms() {
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Allulator Terms of Use, Legal Disclaimer & Open Source Licenses",
+    name: "Allulator Terms of Use, Legal Disclaimer and Open Source Licenses",
     url: `${SITE.baseUrl}/terms/`,
     dateModified: SITE.lastMod,
   };
@@ -1348,13 +1306,12 @@ function buildTerms() {
   const body = `
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <span aria-current="page">Terms &amp; Disclaimer</span>
-        </nav>
-        <h1>Terms of Use &amp; Legal Disclaimer</h1>
-        <p class="lead" style="margin-left:0">
-          Version 1, 23 December 2026. Allulator is an independent, non-commercial, open-source tool strictly for software you legally own.
-        </p>
+        ${renderBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Terms and disclaimer", path: "/terms/" },
+        ])}
+        <h1>Terms of use and disclaimer</h1>
+        <p class="lead">Version 1, 23 December 2026. For the Allulator app and its published builds.</p>
       </div>
     </section>
 
@@ -1371,7 +1328,7 @@ function buildTerms() {
           <li><strong>No affiliation.</strong> Allulator is not made, approved, or supported by Sony, Nintendo, Apple, Microsoft, Valve, Razer, or any publisher. All names and trademarks belong to their owners.</li>
         </ul>
 
-        <h2>Terms of Use</h2>
+        <h2>Terms of use</h2>
         <h3>1. Your own, original games only</h3>
         <p>You may use Allulator only with games and software that you own as original copies, or that their makers let you use for free. You copy them yourself, from hardware and media that are yours, and only where the law allows it.</p>
 
@@ -1384,15 +1341,15 @@ function buildTerms() {
         <h3>4. You are responsible</h3>
         <p>You decide what you run and where. You are responsible for complying with the laws of your jurisdiction and the terms accepted from the makers of your games, hardware, and accounts.</p>
 
-        <h3>5. No liability &amp; no warranty</h3>
+        <h3>5. No liability and no warranty</h3>
         <p>Allulator is provided "as is", with no warranty of any kind. It may fail to run, lose saves or data, or cause a device to become hot. To the extent permitted by law, authors and contributors are not liable for any damage arising from its use. Keep backups of important saves.</p>
 
-        <h3>6. Source code &amp; open-source licenses</h3>
+        <h3>6. Source code and licenses</h3>
         <p>
           Allulator's source code is licensed under <a href="${SITE.licenseUrl}" target="_blank" rel="noopener noreferrer">GPL-3.0</a>, and every integrated open-source engine keeps its own license as documented in <a href="${SITE.noticeUrl}" target="_blank" rel="noopener noreferrer">NOTICE.md</a>. Nothing in these terms restricts rights granted by those open-source licenses.
         </p>
 
-        <h3>7. Rights holders &amp; contact</h3>
+        <h3>7. Rights holders and contact</h3>
         <p>
           If you hold rights to something and believe it should not be present in the project, please <a href="${SITE.issuesUrl}" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.
         </p>
@@ -1410,7 +1367,7 @@ function buildTerms() {
       webPageSchema,
       breadcrumbSchema([
         { name: "Home", path: "/" },
-        { name: "Terms & Disclaimer", path: "/terms/" },
+        { name: "Terms and disclaimer", path: "/terms/" },
       ]),
     ],
     body,
@@ -1419,19 +1376,18 @@ function buildTerms() {
 }
 
 // ============================================================================
-// 404 Page
+// 404 Page (Plain, literal copy — zero cute slogans)
 // ============================================================================
 function build404() {
   const body = `
-    <section class="hero" style="padding:96px 0">
-      <div class="container hero-centered">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span>404 · Page Not Found</span></div>
-        <h1>This cartridge slot is empty.</h1>
-        <p class="lead">The page you requested doesn't exist or has moved. Head back to Allulator's home page or browse all 14 supported gaming systems.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="/">Go to Home</a>
-          <a class="btn btn-secondary" href="/systems/">Browse All 14 Systems</a>
-          <a class="btn btn-ghost" href="/faq/">Read FAQ</a>
+    <section class="section">
+      <div class="container">
+        <h1>Page not found</h1>
+        <p class="lead" style="margin:8px 0 24px">The page you requested does not exist or has moved.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Go to home</a>
+          <a class="btn btn-secondary" href="/systems/">View supported systems</a>
+          <a class="btn btn-secondary" href="/faq/">Read FAQ</a>
         </div>
       </div>
     </section>
@@ -1469,7 +1425,6 @@ for (const page of PAGES) {
 
 fs.writeFileSync(path.join(ROOT, "404.html"), build404(), "utf8");
 
-// sitemap.xml
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PAGES.map(
@@ -1484,7 +1439,6 @@ ${PAGES.map(
 `;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap, "utf8");
 
-// robots.txt
 const robots = `User-agent: *
 Allow: /
 
@@ -1492,15 +1446,14 @@ Sitemap: ${SITE.baseUrl}/sitemap.xml
 `;
 fs.writeFileSync(path.join(ROOT, "robots.txt"), robots, "utf8");
 
-// manifest.webmanifest
 const manifest = {
   name: "Allulator — Multi-System Android Emulator",
   short_name: "Allulator",
   description: SITE.tagline,
   start_url: "/",
   display: "standalone",
-  background_color: "#111216",
-  theme_color: "#111216",
+  background_color: "#0F1014",
+  theme_color: "#0F1014",
   icons: [
     { src: "/assets/img/icon.png", sizes: "512x512", type: "image/png" },
     { src: "/assets/img/icon-bone.svg", sizes: "any", type: "image/svg+xml" },
@@ -1512,7 +1465,6 @@ fs.writeFileSync(
   "utf8"
 );
 
-// .nojekyll so GitHub Pages serves static files directly
 fs.writeFileSync(path.join(ROOT, ".nojekyll"), "", "utf8");
 
-console.log(`Built ${PAGES.length} SEO pages + 404.html + sitemap.xml + robots.txt + manifest.webmanifest`);
+console.log(`Built ${PAGES.length} deslopped SEO pages + 404.html + sitemap.xml + robots.txt + manifest.webmanifest`);

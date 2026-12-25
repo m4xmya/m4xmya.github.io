@@ -7,10 +7,9 @@
   <meta name="description" content="Run your Windows PC games on Android 13+ with Allulator. Built on Winlator-Ludashi with Box64/FEX, DXVK, FSR/GSR upscaling, thermal caps &amp; controllers.">
   <meta name="keywords" content="play Windows games on Android, Windows emulator Android, Winlator alternative, Box64 FEX DXVK Android, Snapdragon PC gaming Android">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#111216">
+  <meta name="theme-color" content="#0F1014">
   <link rel="canonical" href="https://m4xmya.github.io/windows-on-android/">
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Allulator">
   <meta property="og:title" content="Play Windows PC Games on Android — Allulator (Box64 &amp; DXVK)">
@@ -19,30 +18,27 @@
   <meta property="og:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Allulator — One app, one library for Windows, Switch 2, Mac, PlayStation and Nintendo games on Android">
+  <meta property="og:image:alt" content="Allulator multi-system Android emulator">
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Play Windows PC Games on Android — Allulator (Box64 &amp; DXVK)">
   <meta name="twitter:description" content="Run your Windows PC games on Android 13+ with Allulator. Built on Winlator-Ludashi with Box64/FEX, DXVK, FSR/GSR upscaling, thermal caps &amp; controllers.">
   <meta name="twitter:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
 
-  <!-- Icons & Manifest -->
   <link rel="icon" type="image/svg+xml" href="../assets/img/icon-bone.svg">
   <link rel="apple-touch-icon" href="../assets/img/icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Restore saved accent & light/dark preference before paint -->
   <script>
     try {
-      var a = localStorage.getItem("allulator_accent");
+      var p = new URLSearchParams(location.search);
+      var a = p.get("accent") || localStorage.getItem("allulator_accent");
       if (a) document.documentElement.setAttribute("data-accent", a);
-      var t = localStorage.getItem("allulator_theme");
+      var t = p.get("theme") || localStorage.getItem("allulator_theme");
       if (t) document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
   </script>
@@ -53,7 +49,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Play Your Windows PC Games on Android with Allulator",
+    "headline": "Play Windows PC Games on Android with Allulator",
     "description": "How Allulator runs Windows PC games on Android using Wine, Box64/FEX, and DXVK with thermal management, FSR/GSR upscaling, and controller support.",
     "image": "https://m4xmya.github.io/assets/img/stray.jpg",
     "dateModified": "2026-12-25",
@@ -77,7 +73,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Supported Systems",
+        "name": "Systems",
         "item": "https://m4xmya.github.io/systems/"
       },
       {
@@ -95,15 +91,15 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../" aria-label="Allulator Home">
-        <img class="brand-icon" src="../assets/img/icon-bone.svg" width="34" height="34" alt="Allulator handheld console icon" data-brand-icon data-prefix="../">
+      <a class="brand" href="../" aria-label="Allulator home">
+        <img class="brand-icon" src="../assets/img/icon-bone.svg" width="30" height="30" alt="" aria-hidden="true" data-brand-icon data-prefix="../">
         <span>Allulator</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation" data-nav-links>
         <a href="/systems/">Systems</a>
         <a href="/windows-on-android/" aria-current="page">Windows</a>
-        <a href="/mac-and-switch-2-on-android/">Mac & Switch 2</a>
+        <a href="/mac-and-switch-2-on-android/">Mac and Switch 2</a>
         <a href="/retro-consoles/">Retro</a>
         <a href="/requirements/">Requirements</a>
         <a href="/faq/">FAQ</a>
@@ -114,8 +110,8 @@
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
-        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle navigation menu">
+        <a class="btn btn-secondary btn-sm header-cta" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer" title="Latest release APK (~700 MB), Android 13+">Download APK</a>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -126,60 +122,56 @@
 
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/systems/">Systems</a> <span>/</span> <span aria-current="page">Windows on Android</span>
-        </nav>
-        <h1>Play Your Windows PC Games on Android</h1>
-        <p class="lead" style="margin-left:0">
-          Allulator integrates a Wine + Box64/FEX + DXVK engine (built on Winlator-Ludashi and brunodev85's Winlator) directly into a controller-first Android launcher—with per-game thermal limits, upscaling, and one unified menu.
-        </p>
-        <div class="cta-row" style="justify-content:flex-start;margin-bottom:0">
-          <a class="btn btn-primary" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download Latest APK</a>
-          <a class="btn btn-secondary" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch Stray 30 FPS Video ↗</a>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><svg class="breadcrumb-sep" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><a href="/systems/">Systems</a><svg class="breadcrumb-sep" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><span aria-current="page">Windows on Android</span></nav>
+        <h1>Windows PC games on Android</h1>
+        <p class="lead">Wine with Box64 or FEX and DXVK, integrated from Winlator-Ludashi and Winlator inside Allulator's unified interface.</p>
+        <div class="page-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch Stray video ↗</a>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <figure class="proof-card" style="margin-bottom:36px">
+        <figure class="proof-card" style="margin-bottom:32px">
           <img src="../assets/img/stray.jpg" width="1600" height="734" alt="Stray Windows PC game running at 720p 30 fps on Android inside Allulator" fetchpriority="high" decoding="async" data-lightbox>
           <figcaption>
             <div class="proof-title">
-              <span>Stray (Windows) · 720p @ locked 30 fps · 4.2 W total board power</span>
-              <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Gameplay video ↗</a>
+              <span>Stray at 720p, locked to 30 fps (4.2 W)</span>
+              <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
             </div>
-            <span class="proof-desc">Tested on OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM) using Allulator's live frame-time, thermal, and wattage HUD.</span>
+            <span class="proof-desc">Captured on OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM) showing Allulator's thermal and frame-time sidebar.</span>
           </figcaption>
         </figure>
 
         <div class="grid-3">
-          <article class="card">
-            <h3>Wine + Box64 / FEX + DXVK</h3>
-            <p>Translates x86/x64 Windows instructions to 64-bit ARM and converts DirectX calls into native Vulkan via DXVK and Adreno Turnip/freedreno drivers.</p>
-          </article>
-          <article class="card">
-            <h3>Keep the Phone Cooler</h3>
-            <p>Toggle Allulator's thermal-friendly mode, lock frame rates (e.g. 30 fps) for smooth frame pacing, and monitor live CPU, GPU, body, and battery temperatures in the sidebar.</p>
-          </article>
-          <article class="card">
-            <h3>FSR, Snapdragon GSR &amp; Lossless Scaling</h3>
-            <p>Render at a lighter internal resolution and upscale sharply with AMD FidelityFX Super Resolution or Snapdragon GSR—plus frame generation with your own copy of Lossless Scaling.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Wine, Box64 or FEX, and DXVK</h3>
+            <p>Translates x86 and x64 instructions to 64-bit ARM and converts DirectX graphics calls to Vulkan on Adreno GPUs.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Thermal controls</h3>
+            <p>Turn on "Keep the phone cooler", cap frame rates for steady pacing, and watch live CPU, GPU, body, and battery temperatures.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Upscaling and frame generation</h3>
+            <p>Use AMD FSR or Snapdragon GSR to sharpen lower internal resolutions, and optionally add frames with your own copy of Lossless Scaling.</p>
+          </div>
         </div>
 
-        <div class="prose" style="margin-top:44px">
-          <h2>Key advantages over standalone PC emulators</h2>
+        <div class="prose" style="margin-top:40px">
+          <h2>How Allulator handles Windows titles</h2>
           <ul>
-            <li><strong>No container micro-management:</strong> Pick your Windows game folder and configure Picture, Performance, Controls, and Saves using plain-language switches instead of raw environment flags.</li>
-            <li><strong>Controller-ready from launch:</strong> Your Xbox, PlayStation, or Razer Kishi controller works identically across your Windows games and console games without remapping per container.</li>
-            <li><strong>Offline "Start without Steam" option:</strong> For Windows games you legally purchased that fail to launch because the Steam desktop client cannot run inside the container. Off by default, offline only, and strictly prohibited for pirated copies (see <a href="/terms/">Terms of Use</a>).</li>
-            <li><strong>Built-in save backup:</strong> Locate and export Windows game saves on your phone so progress is never trapped inside an emulator container.</li>
+            <li><strong>Plain settings:</strong> Pick a Windows game folder and tune picture, performance, controls, and saves without editing raw container flags.</li>
+            <li><strong>Shared controller map:</strong> Xbox, PlayStation, and Razer Kishi gamepads work identically across Windows and console titles.</li>
+            <li><strong>Offline "Start without Steam":</strong> Off by default, for legally purchased Windows games that fail to launch because the Steam client cannot run here. Piracy is forbidden under the <a href="/terms/">Terms of Use</a>.</li>
+            <li><strong>Save backups:</strong> Scan, export, and restore Windows game saves directly from the game page.</li>
           </ul>
 
-          <h2>Hardware recommendations for Windows games</h2>
+          <h2>Hardware expectations</h2>
           <p>
-            Modern 3D Windows PC titles are the most demanding workload on Android. Allulator is developed on Snapdragon hardware with Adreno GPUs (Android 13+, 64-bit ARM) and high RAM capacity (12–16 GB recommended for large 3D games). See the full <a href="/requirements/">Requirements &amp; Compatibility Guide</a>.
+            Modern 3D Windows titles need a 64-bit ARM phone on Android 13 or newer with a Qualcomm Snapdragon SoC, Adreno GPU, and 12 to 16 GB RAM. Read the full <a href="/requirements/">Requirements guide</a>.
           </p>
         </div>
       </div>
@@ -192,54 +184,54 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img class="brand-icon" src="../assets/img/icon-bone.svg" width="32" height="32" alt="" aria-hidden="true" data-brand-icon data-prefix="../">
+            <img class="brand-icon" src="../assets/img/icon-bone.svg" width="28" height="28" alt="" aria-hidden="true" data-brand-icon data-prefix="../">
             <span>Allulator</span>
           </a>
-          <p style="color:var(--text-muted);font-size:0.9rem;margin:12px 0 0;max-width:300px">
-            Experimental, non-commercial, open-source (GPL-3.0) multi-system game launcher &amp; emulator for Android 13+. Only for games you legally own.
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:10px 0 0;max-width:290px">
+            Open-source multi-system game launcher and emulator for Android 13+. Licensed under GPL-3.0.
           </p>
         </div>
 
         <div class="footer-col">
-          <h3>Platforms</h3>
+          <h3>Systems</h3>
           <ul>
-            <li><a href="/systems/">All 14 Supported Systems</a></li>
-            <li><a href="/windows-on-android/">Windows PC Games on Android</a></li>
-            <li><a href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 on Android</a></li>
-            <li><a href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a></li>
+            <li><a href="/systems/">All 14 systems</a></li>
+            <li><a href="/windows-on-android/">Windows on Android</a></li>
+            <li><a href="/mac-and-switch-2-on-android/">Mac and Switch 2</a></li>
+            <li><a href="/retro-consoles/">PlayStation and Nintendo</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h3>Documentation</h3>
           <ul>
-            <li><a href="/requirements/">Device Requirements &amp; Install</a></li>
-            <li><a href="/faq/">Frequently Asked Questions</a></li>
-            <li><a href="/terms/">Terms of Use &amp; Disclaimer</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">Project Roadmap</a></li>
+            <li><a href="/requirements/">Requirements and install</a></li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+            <li><a href="/terms/">Terms and disclaimer</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">Project roadmap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Open Source</h3>
+          <h3>Source</h3>
           <ul>
-            <li><a href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Latest APK Release</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Report Compatibility Issue</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Upstream Credits (NOTICE.md)</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Latest release APK</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Upstream credits</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>Allulator · GPL-3.0 Open Source · Contains no games, BIOS, keys, or firmware.</span>
-        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer. All trademarks belong to their respective owners.</span>
+        <span>Contains no games, BIOS, keys, or firmware.</span>
+        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer.</span>
       </div>
     </div>
   </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded screenshot">
-    <button class="lightbox-close" type="button" aria-label="Close expanded image">&times;</button>
+    <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
     <div class="lightbox-content">
       <img src="" alt="">
       <div class="lightbox-caption"></div>

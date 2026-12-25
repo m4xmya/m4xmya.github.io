@@ -7,10 +7,9 @@
   <meta name="description" content="Play your Windows, Switch 2, Mac, PS1, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS &amp; Game Boy games on Android 13+. Free, open-source, controller-first APK.">
   <meta name="keywords" content="Allulator, Android emulator, Windows games on Android, Switch 2 emulator Android, Mac games on Android, PS2 emulator Android, PS Vita emulator Android, 3DS emulator Android, multi-system emulator APK">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#111216">
+  <meta name="theme-color" content="#0F1014">
   <link rel="canonical" href="https://m4xmya.github.io/">
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Allulator">
   <meta property="og:title" content="Allulator — All-in-One Android Emulator for PC, Mac &amp; Retro">
@@ -19,30 +18,27 @@
   <meta property="og:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Allulator — One app, one library for Windows, Switch 2, Mac, PlayStation and Nintendo games on Android">
+  <meta property="og:image:alt" content="Allulator multi-system Android emulator">
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Allulator — All-in-One Android Emulator for PC, Mac &amp; Retro">
   <meta name="twitter:description" content="Play your Windows, Switch 2, Mac, PS1, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS &amp; Game Boy games on Android 13+. Free, open-source, controller-first APK.">
   <meta name="twitter:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
 
-  <!-- Icons & Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/img/icon-bone.svg">
   <link rel="apple-touch-icon" href="assets/img/icon.png">
   <link rel="manifest" href="manifest.webmanifest">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Restore saved accent & light/dark preference before paint -->
   <script>
     try {
-      var a = localStorage.getItem("allulator_accent");
+      var p = new URLSearchParams(location.search);
+      var a = p.get("accent") || localStorage.getItem("allulator_accent");
       if (a) document.documentElement.setAttribute("data-accent", a);
-      var t = localStorage.getItem("allulator_theme");
+      var t = p.get("theme") || localStorage.getItem("allulator_theme");
       if (t) document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
   </script>
@@ -57,13 +53,13 @@
     "alternateName": "Allulator Android Multi-System Emulator",
     "operatingSystem": "Android 13+",
     "applicationCategory": "GameApplication",
-    "softwareVersion": "v0.4.0",
+    "softwareVersion": "v0.5.0",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "isAccessibleForFree": true,
     "url": "https://m4xmya.github.io/",
     "downloadUrl": "https://github.com/m4xmya/Allulator/releases/latest",
     "codeRepository": "https://github.com/m4xmya/Allulator",
-    "description": "Free, open-source all-in-one Android emulator and unified game library for Windows, Switch 2, Apple Silicon Mac, PlayStation, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, Game Boy, and Android games.",
+    "description": "Free, open-source Android emulator and unified game library for Windows, Switch 2, Apple Silicon Mac, PlayStation, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, Game Boy, and Android games.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -82,7 +78,7 @@
       "Unified in-game HUD and overlay menu with live FPS, temperature, pause, controls, cheats, and saves",
       "Thermal management with Keep the phone cooler mode, FPS caps, AMD FSR, Snapdragon GSR, and Lossless Scaling support",
       "Built-in save scanner, backup, and restore tools",
-      "Six customizable accent themes and three tactile sound sets"
+      "Six accent themes and three synthesized UI sound sets"
     ]
   }
   </script>
@@ -100,15 +96,15 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./" aria-label="Allulator Home">
-        <img class="brand-icon" src="assets/img/icon-bone.svg" width="34" height="34" alt="Allulator handheld console icon" data-brand-icon data-prefix="">
+      <a class="brand" href="./" aria-label="Allulator home">
+        <img class="brand-icon" src="assets/img/icon-bone.svg" width="30" height="30" alt="" aria-hidden="true" data-brand-icon data-prefix="">
         <span>Allulator</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation" data-nav-links>
         <a href="/systems/">Systems</a>
         <a href="/windows-on-android/">Windows</a>
-        <a href="/mac-and-switch-2-on-android/">Mac & Switch 2</a>
+        <a href="/mac-and-switch-2-on-android/">Mac and Switch 2</a>
         <a href="/retro-consoles/">Retro</a>
         <a href="/requirements/">Requirements</a>
         <a href="/faq/">FAQ</a>
@@ -119,8 +115,8 @@
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
-        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle navigation menu">
+        <a class="btn btn-secondary btn-sm header-cta" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer" title="Latest release APK (~700 MB), Android 13+">Download APK</a>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -129,53 +125,33 @@
 
   <main id="main-content">
 
-    <!-- Hero -->
+    <!-- Hero + Dominant Playable Handheld Console Above the Fold -->
     <section class="hero">
       <div class="container">
-        <div class="hero-centered">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Open-Source Android 13+ Multi-System Emulator · <span data-latest-release>v0.4.0</span></span>
+        <div class="hero-head">
+          <div class="hero-copy">
+            <h1>Play your PC, Mac, Switch 2, and console games on Android</h1>
+            <p class="lead">One open-source library for 14 systems on Android 13+. Bring your own games.</p>
           </div>
-          <h1>One app. One library. Every game you own, on Android.</h1>
-          <p class="lead">
-            Play your Windows, Switch 2, Apple Silicon Mac, PlayStation, PS2, PSP, PS Vita, Nintendo 64, GameCube, DS, 3DS, Game Boy, and Android games side by side — with one controller-first interface and one unified in-game menu.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download Latest APK (~700 MB)
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer" title="Latest release APK (~700 MB), free GPL-3.0, no account required">
+              <span>Download APK (<span data-latest-release>v0.5.0</span>)</span>
             </a>
-            <a class="btn btn-secondary" href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">
-              View Source on GitHub
-            </a>
-            <a class="btn btn-ghost" href="/systems/">
-              Explore All 14 Systems
-            </a>
-          </div>
-          <div class="hero-meta">
-            <span>Free &amp; GPL-3.0 Open Source</span>
-            <span>·</span>
-            <span>No Account or Sign-In</span>
-            <span>·</span>
-            <span>64-bit ARM · Android 13+</span>
-            <span>·</span>
-            <span>Bring Your Own Games</span>
+            <a class="btn btn-secondary" href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">View source</a>
           </div>
         </div>
 
-        <!-- Live Playable Allulator Handheld Console -->
         <div class="playable-stage" id="playable-stage">
           <div class="playable-bar">
-            <p id="pl-how">Interactive demo: swipe, use the D-pad, arrow keys, or plug in a real controller. Every move has sound.</p>
+            <p id="pl-how">Interactive preview: swipe, press the D-pad or arrow keys, or plug in a controller.</p>
             <div class="playable-pad-status">
               <span class="playable-pad-dot" id="pl-dot" aria-hidden="true"></span>
-              <span id="pl-pad" role="status">Controller: connect &amp; press any button</span>
-              <button class="playable-swap-btn" id="pl-swap" type="button" hidden>Swap A / B</button>
+              <span id="pl-pad" role="status">Connect a controller and press any button</span>
+              <button class="playable-swap-btn" id="pl-swap" type="button" hidden>Swap A and B</button>
             </div>
           </div>
 
-          <div class="con" id="pl-con" tabindex="0" role="application" aria-label="Playable Allulator console. Arrow keys move, Enter is A, Escape is B, Y opens game options.">
+          <div class="con" id="pl-con" tabindex="0" role="application" aria-label="Playable Allulator console. Arrow keys move, Enter selects, Escape goes back, Y opens game options.">
             <div class="grip">
               <div class="pad">
                 <i></i>
@@ -184,7 +160,7 @@
                 <button type="button" data-k="right" tabindex="-1" aria-label="Right"></button>
                 <button type="button" data-k="down" tabindex="-1" aria-label="Down"></button>
               </div>
-              <p class="key-hint">D-Pad / Arrows</p>
+              <p class="key-hint">D-pad or arrows</p>
             </div>
 
             <div class="scr" id="pl-scr">
@@ -194,11 +170,11 @@
                 <div class="pl-row" id="pl-row"></div>
                 <div class="ttl" id="pl-ttl" aria-live="polite"></div>
                 <div class="fab" id="pl-fab">
-                  <button type="button" data-go="gear" tabindex="-1" aria-label="Open Settings">
+                  <button type="button" data-go="gear" tabindex="-1" aria-label="Open settings">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
                   </button>
                   <button type="button" data-go="plus" tabindex="-1" aria-label="Add a game">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                   </button>
                 </div>
               </div>
@@ -211,117 +187,138 @@
             </div>
 
             <div class="grip">
-              <button class="pow" id="pl-pow" type="button" aria-label="Replay boot animation">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
+              <button class="pow" id="pl-pow" type="button" aria-label="Replay boot animation" title="Replay boot animation">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
               </button>
               <div class="abc">
                 <button type="button" data-k="y" tabindex="-1" aria-label="Y, game options">Y</button>
                 <button type="button" data-k="b" tabindex="-1" aria-label="B, back">B</button>
                 <button type="button" data-k="a" tabindex="-1" aria-label="A, select">A</button>
               </div>
-              <p class="key-hint">A Select · B Back<br>Y Game options</p>
+              <p class="key-hint">A select<br>B back, Y options</p>
             </div>
           </div>
 
-          <p class="playable-footnote">
-            Try opening Settings (gear icon) or pressing <strong>Y</strong> on any cover. Demo titles above are invented — <a href="#real-hardware" style="color:var(--primary);text-decoration:underline">see real OnePlus 15 captures below</a> or <a href="#look-and-sound" style="color:var(--primary);text-decoration:underline">customize themes &amp; sounds</a>.
-          </p>
+          <!-- Controls directly below the console they change -->
+          <div class="console-controls" id="look-and-sound">
+            <div class="controls-row">
+              <div class="control-group">
+                <span class="control-label">Icon and colour</span>
+                <div class="studio-icons" id="pl-icons" role="group" aria-label="Icon and colour"></div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Theme</span>
+                <div class="studio-seg" id="pl-modes" role="group" aria-label="Theme">
+                  <button type="button" data-m="dark" aria-pressed="true">Dark</button>
+                  <button type="button" data-m="light" aria-pressed="false">Light</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Sound set</span>
+                <div class="studio-seg" id="pl-packs" role="group" aria-label="Sound set">
+                  <button type="button" data-p="wood" aria-pressed="true">Wood</button>
+                  <button type="button" data-p="glass" aria-pressed="false">Glass</button>
+                  <button type="button" data-p="pixel" aria-pressed="false">Pixel</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="pl-vol">Volume</label>
+                <div class="studio-vol">
+                  <input type="range" id="pl-vol" min="0" max="100" value="80">
+                </div>
+              </div>
+            </div>
+
+            <details class="soundboard-drawer">
+              <summary>Test all 11 UI sounds</summary>
+              <div class="soundboard-grid" id="pl-snd"></div>
+            </details>
+          </div>
+
+          <p class="playable-footnote">The covers in the interactive preview are invented demo titles. Real phone captures are below.</p>
         </div>
       </div>
     </section>
 
-    <!-- 14 Supported Systems Strip -->
-    <section class="section-tight section-alt">
-      <div class="container">
-        <div class="section-header" style="margin-bottom:22px">
-          <h2>14 Platforms. Zero App-Switching.</h2>
-          <p class="section-lead">Drop in a game file, folder, or .zip archive and Allulator automatically identifies the platform and pairs it with the right open-source engine.</p>
-        </div>
-        <div class="platform-strip">
-        <a class="platform-chip" href="/windows-on-android/" style="--plat-color:#6CB8FF"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#6CB8FF"><path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 8.6h18M12 8.6v11.4M3 14.3h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Windows</span></a>
-        <a class="platform-chip" href="/mac-and-switch-2-on-android/" style="--plat-color:#FF6B5E"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF6B5E"><path d="M3.7 9.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.1 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7.4 5h-1.4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h1.4zM16.6 5h1.4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.4zM10 6h4M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Switch 2</span></a>
-        <a class="platform-chip" href="/mac-and-switch-2-on-android/" style="--plat-color:#CBD0DC"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#CBD0DC"><path d="M6.5 5h11a2 2 0 0 1 2 2v8.2h-15v-8.2a2 2 0 0 1 2-2zM2.5 19h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Mac</span></a>
-        <a class="platform-chip" href="/retro-consoles/#sony" style="--plat-color:#B9A6FF"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#B9A6FF"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M6.4 12a5.6 5.6 0 0 1 5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation</span></a>
-        <a class="platform-chip" href="/retro-consoles/#sony" style="--plat-color:#5C8DFF"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#5C8DFF"><path d="M9.4 17.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M8.5 3h7a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM7 9h10M7 12.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation 2</span></a>
-        <a class="platform-chip" href="/retro-consoles/#sony" style="--plat-color:#F2B84B"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#F2B84B"><path d="M3.6 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18.4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M6 6.5h12a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4zM7 6.5v11M17 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PSP</span></a>
-        <a class="platform-chip" href="/retro-consoles/#sony" style="--plat-color:#45CBD6"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#45CBD6"><path d="M3.6 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.2 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7 6h10a5.5 5.5 0 0 1 0 12h-10a5.5 5.5 0 0 1 0-12zM7.6 8.8h8.8v6.4h-8.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PS Vita</span></a>
-        <a class="platform-chip" href="/retro-consoles/#nintendo" style="--plat-color:#C9DB55"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#C9DB55"><path d="M4.5 7h15a2 2 0 0 1 2 2v7.5a1.7 1.7 0 0 1-3.4 0v-3.5h-4.2v5.5a1.9 1.9 0 0 1-3.8 0v-5.5h-4.2v3.5a1.7 1.7 0 0 1-3.4 0v-7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 64</span></a>
-        <a class="platform-chip" href="/retro-consoles/#nintendo" style="--plat-color:#9A6BFF"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#9A6BFF"><path d="M12 3l8 4.4v9.2l-8 4.4l-8-4.4v-9.2zM4 7.4l8 4.4l8-4.4M12 11.8v9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>GameCube</span></a>
-        <a class="platform-chip" href="/retro-consoles/#nintendo" style="--plat-color:#E3A587"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#E3A587"><path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v6.5h-14v-6.5a1.5 1.5 0 0 1 1.5-1.5zM5 13.5h14v6a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo DS</span></a>
-        <a class="platform-chip" href="/retro-consoles/#nintendo" style="--plat-color:#FF8F3F"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF8F3F"><path d="M2.2 17a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v6h-19v-6a1.5 1.5 0 0 1 1.5-1.5zM6.5 14h11v5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 3DS</span></a>
-        <a class="platform-chip" href="/retro-consoles/#nintendo" style="--plat-color:#FF7AC6"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF7AC6"><path d="M8.2 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0M13.8 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M7.5 3h9a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-8a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM9.2 6.2h5.6v5h-5.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy &amp; Color</span></a>
-        <a class="platform-chip" href="/retro-consoles/#nintendo" style="--plat-color:#2FD0A5"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#2FD0A5"><path d="M4.2 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.8 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M5 6.5h14a3 3 0 0 1 3 3v3.5a4.5 4.5 0 0 1-4.5 4.5h-11a4.5 4.5 0 0 1-4.5-4.5v-3.5a3 3 0 0 1 3-3zM8.3 9.4h7.4v5h-7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy Advance</span></a>
-        <a class="platform-chip" href="/systems/" style="--plat-color:#7ADB95"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#7ADB95"><path d="M8.5 3h7a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5v-13a2.5 2.5 0 0 1 2.5-2.5zM10.8 17.8h2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Android</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Features -->
-    <section class="section">
+    <!-- Supported Systems -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Built like a handheld console, not a stack of menus</h2>
-          <p class="section-lead">Written in Kotlin and Jetpack Compose so every screen—from launching a Windows PC game to swapping Nintendo DS screens—feels like one coherent system.</p>
+          <div>
+            <h2>Supported systems</h2>
+            <p class="section-lead">Pick a file, folder, or zip archive and Allulator identifies the system automatically.</p>
+          </div>
+          <a class="proof-link" href="/systems/">Compare all 14 systems →</a>
+        </div>
+        <div class="platform-grid">
+        <a class="platform-chip" href="/windows-on-android/"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#6CB8FF"><path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 8.6h18M12 8.6v11.4M3 14.3h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Windows</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/mac-and-switch-2-on-android/"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF6B5E"><path d="M3.7 9.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.1 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7.4 5h-1.4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h1.4zM16.6 5h1.4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.4zM10 6h4M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Switch 2</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/mac-and-switch-2-on-android/"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#CBD0DC"><path d="M6.5 5h11a2 2 0 0 1 2 2v8.2h-15v-8.2a2 2 0 0 1 2-2zM2.5 19h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Mac</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#sony"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#B9A6FF"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M6.4 12a5.6 5.6 0 0 1 5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#sony"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#5C8DFF"><path d="M9.4 17.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M8.5 3h7a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM7 9h10M7 12.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation 2</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#sony"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#F2B84B"><path d="M3.6 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18.4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M6 6.5h12a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4zM7 6.5v11M17 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PSP</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#sony"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#45CBD6"><path d="M3.6 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.2 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7 6h10a5.5 5.5 0 0 1 0 12h-10a5.5 5.5 0 0 1 0-12zM7.6 8.8h8.8v6.4h-8.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PS Vita</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#nintendo"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#C9DB55"><path d="M4.5 7h15a2 2 0 0 1 2 2v7.5a1.7 1.7 0 0 1-3.4 0v-3.5h-4.2v5.5a1.9 1.9 0 0 1-3.8 0v-5.5h-4.2v3.5a1.7 1.7 0 0 1-3.4 0v-7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 64</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#nintendo"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#9A6BFF"><path d="M12 3l8 4.4v9.2l-8 4.4l-8-4.4v-9.2zM4 7.4l8 4.4l8-4.4M12 11.8v9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>GameCube</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#nintendo"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#E3A587"><path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v6.5h-14v-6.5a1.5 1.5 0 0 1 1.5-1.5zM5 13.5h14v6a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo DS</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#nintendo"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF8F3F"><path d="M2.2 17a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v6h-19v-6a1.5 1.5 0 0 1 1.5-1.5zM6.5 14h11v5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 3DS</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#nintendo"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF7AC6"><path d="M8.2 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0M13.8 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M7.5 3h9a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-8a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM9.2 6.2h5.6v5h-5.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy &amp; Color</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/retro-consoles/#nintendo"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#2FD0A5"><path d="M4.2 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.8 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M5 6.5h14a3 3 0 0 1 3 3v3.5a4.5 4.5 0 0 1-4.5 4.5h-11a4.5 4.5 0 0 1-4.5-4.5v-3.5a3 3 0 0 1 3-3zM8.3 9.4h7.4v5h-7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy Advance</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        <a class="platform-chip" href="/systems/"><span class="platform-chip-main"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#7ADB95"><path d="M8.5 3h7a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5v-13a2.5 2.5 0 0 1 2.5-2.5zM10.8 17.8h2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Android</span></span><span class="row-cue" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Allulator does (no decorative icon boxes, no nested card borders) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-stack">
+          <h2>What Allulator does</h2>
         </div>
 
         <div class="grid-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            </div>
-            <h3>One Unified Library</h3>
-            <p>Browse Windows, Switch 2, Mac, PlayStation, Nintendo, and Android games side by side as a carousel or cover grid, with optional <a href="/requirements/#covers" style="color:var(--primary);text-decoration:underline">SteamGridDB</a> artwork.</p>
-          </article>
+          <div class="feature-item">
+            <h3>One library</h3>
+            <p>Browse PC, Mac, Switch 2, PlayStation, Nintendo, and Android games as a carousel or cover grid, with optional <a class="inline-link" href="/requirements/#covers">SteamGridDB</a> covers.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.7l-.9-1.2h-7.2l-.9 1.2a3 3 0 0 1-5.5-1.7v-2a5 5 0 0 1 5-5z"/><path d="M7.7 9.4v3.2M6.1 11h3.2"/></svg>
-            </div>
-            <h3>Controller-First Everywhere</h3>
-            <p>Navigate every screen without touching the glass. One unified page configures Xbox, PlayStation, Razer Kishi, and standard Android controllers across all 14 systems, with a live button tester.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Controller navigation everywhere</h3>
+            <p>Use every screen without touching the display. One setup page configures Xbox, PlayStation, Razer Kishi, and standard Android controllers across all engines.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8.5M19.5 7h.5M4 17h.5M11.5 17h8.5"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
-            </div>
-            <h3>One Menu Over Every Game</h3>
-            <p>Swipe from the left or press your controller's guide button to reach pause, aspect ratio, frame caps, touch layout, cheats, and save states in the exact same place across every engine.</p>
-          </article>
+          <div class="feature-item">
+            <h3>One menu over every game</h3>
+            <p>Swipe from the left edge or press the controller guide button for pause, aspect ratio, frame caps, touch layout, cheats, and save states in the same place every time.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 13.8v-8.3a2.5 2.5 0 0 1 5 0v8.3a4 4 0 1 1-5 0z"/></svg>
-            </div>
-            <h3>Cooler Phones &amp; Steadier FPS</h3>
-            <p>Enable <strong>Keep the phone cooler</strong> for Windows games, set per-game frame limits, upscale with AMD FSR or Snapdragon GSR, and add generated frames with your own copy of Lossless Scaling.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Thermal and frame control</h3>
+            <p>Keep the phone cooler on Windows games, lock frame rates, upscale with AMD FSR or Snapdragon GSR, and add frames with your own copy of Lossless Scaling.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            </div>
-            <h3>Your Saves Stay Yours</h3>
-            <p>Scan your phone for existing game saves, export backups anytime, and restore them effortlessly—plus instant save states and dual-screen touch layouts on classic handhelds.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Portable game saves</h3>
+            <p>Scan your phone for game saves, export backups anytime, and restore them cleanly. Classic consoles also support instant save states and dual-screen layouts.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Settings Organized by Purpose</h3>
-            <p>No cryptic emulator ini jargon. Adjust Picture, Performance, Controls, Saves, and Storage globally or per game—with live CPU, GPU, battery, wattage, and frame-time sidebars.</p>
-          </article>
+          <div class="feature-item">
+            <h3>Plain-language settings</h3>
+            <p>Tune picture, performance, controls, saves, and storage globally or per game, alongside live CPU, GPU, wattage, and frame-time sidebars.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Real Hardware Proof -->
+    <!-- Real Hardware Captures -->
     <section class="section section-alt" id="real-hardware">
       <div class="container">
-        <div class="section-header">
-          <h2>Tested on real hardware: One phone, three modern platforms</h2>
-          <p class="section-lead">Captured directly on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM). Click any screenshot to inspect full detail, including Allulator's live frame-time and thermal sidebar.</p>
+        <div class="section-header-stack">
+          <h2>On a phone</h2>
+          <p class="section-lead">Captured on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB RAM). Click any capture to enlarge.</p>
         </div>
 
         <div class="proof-grid">
@@ -329,21 +326,21 @@
             <img src="assets/img/stray.jpg" width="1600" height="734" alt="Stray Windows game running at 720p 30 fps on Android in Allulator" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#6CB8FF">Windows</span> Stray</span>
+                <span class="proof-platform"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#6CB8FF"><path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 8.6h18M12 8.6v11.4M3 14.3h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Stray (Windows)</span></span>
                 <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
               </div>
-              <span class="proof-desc">720p, capped to a steady 30 fps with live freedreno thermal and 4.2W power telemetry. <a href="/windows-on-android/" style="color:var(--primary)">How Windows runs →</a></span>
+              <span class="proof-desc">720p locked to 30 fps at 4.2 W with live thermal telemetry. <a class="inline-link" href="/windows-on-android/">Windows details</a></span>
             </figcaption>
           </figure>
 
           <figure class="proof-card">
-            <img src="assets/img/control.jpg" width="1600" height="734" alt="Control Ultimate Edition Mac game running at 1080p 30 fps on Android via Machlator in Allulator" loading="lazy" decoding="async" data-lightbox>
+            <img src="assets/img/control.jpg" width="1600" height="734" alt="Control Ultimate Edition Mac game running at 1080p 30 fps on Android via Machlator" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#CBD0DC">Mac</span> Control Ultimate Edition</span>
+                <span class="proof-platform"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#CBD0DC"><path d="M6.5 5h11a2 2 0 0 1 2 2v8.2h-15v-8.2a2 2 0 0 1 2-2zM2.5 19h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Control Ultimate Edition (Mac)</span></span>
                 <a class="proof-link" href="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/mac-control.mp4" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
               </div>
-              <span class="proof-desc">Apple Silicon binary at 1080p, 27–31 fps via Metal-to-Vulkan translation. <a href="/mac-and-switch-2-on-android/" style="color:var(--primary)">How Mac runs →</a></span>
+              <span class="proof-desc">Apple Silicon binary at 1080p, 27 to 31 fps via Metal-to-Vulkan translation. <a class="inline-link" href="/mac-and-switch-2-on-android/">Mac details</a></span>
             </figcaption>
           </figure>
 
@@ -351,10 +348,10 @@
             <img src="assets/img/elden-ring.jpg" width="1600" height="734" alt="Elden Ring Tarnished Edition Switch 2 game running at 1080p 30 fps in Allulator" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge" style="color:#FF6B5E">Switch 2</span> Elden Ring Tarnished Edition</span>
-                <a class="proof-link" href="/mac-and-switch-2-on-android/">Details →</a>
+                <span class="proof-platform"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF6B5E"><path d="M3.7 9.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.1 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7.4 5h-1.4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h1.4zM16.6 5h1.4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.4zM10 6h4M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Elden Ring (Switch 2)</span></span>
+                <span class="badge-warn">Experimental</span>
               </div>
-              <span class="proof-desc">1080p capped to 30 fps (28–31 fps in its first cave) running natively on ARM64 + Vulkan. Heavy thermal load.</span>
+              <span class="proof-desc">1080p at 28 to 31 fps in its first cave on ARM64 and Vulkan. Heavy thermal load.</span>
             </figcaption>
           </figure>
 
@@ -362,177 +359,137 @@
             <img src="assets/img/menu.jpg" width="1600" height="734" alt="Allulator unified in-game settings overlay over Stray" loading="lazy" decoding="async" data-lightbox>
             <figcaption>
               <div class="proof-title">
-                <span><span class="badge">Overlay</span> Unified In-Game Menu</span>
-                <a class="proof-link" href="/retro-consoles/">Retro systems →</a>
+                <span>In-game menu</span>
+                <a class="proof-link" href="/retro-consoles/">Retro consoles →</a>
               </div>
-              <span class="proof-desc">Identical layout over Windows, Mac, Switch 2, PlayStation, and Nintendo games—tune aspect ratio, FPS cap, controls, and saves on the fly.</span>
+              <span class="proof-desc">Same overlay over every system for aspect ratio, FPS cap, controls, and saves.</span>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Portrait & UI Gallery -->
         <div class="portrait-grid">
           <figure class="portrait-card">
-            <img src="assets/img/game-page.jpg" width="640" height="1395" alt="Allulator individual game page with play button and settings" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><strong>Per-Game Page</strong>Play time, quick settings, saves, and storage in one clean view.</figcaption>
+            <img src="assets/img/game-page.jpg" width="640" height="1395" alt="Allulator game page with play button and quick settings" loading="lazy" decoding="async" data-lightbox>
+            <figcaption><strong>Game page</strong>Launch, settings, saves, and storage in one screen.</figcaption>
           </figure>
           <figure class="portrait-card">
             <img src="assets/img/performance.png" width="640" height="1395" alt="Allulator performance settings screen with upscaling and thermal controls" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><strong>Performance Tuning</strong>Resolution, frame cap, FSR/GSR upscaling, and thermal toggles per game.</figcaption>
+            <figcaption><strong>Performance</strong>Resolution, frame limit, FSR, GSR, and cooling switches.</figcaption>
           </figure>
           <figure class="portrait-card">
             <img src="assets/img/saves.png" width="640" height="1395" alt="Allulator game saves backup and restore screen" loading="lazy" decoding="async" data-lightbox>
-            <figcaption><strong>Save Management</strong>Detect, back up, and restore your saves across engines.</figcaption>
+            <figcaption><strong>Saves</strong>Find, export, and restore saves across every engine.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Look & Sound Studio -->
-    <section class="section" id="look-and-sound">
+    <!-- Engines Table (capped to 6 rows with Show more) -->
+    <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="badge" style="margin-bottom:12px">Interactive Look &amp; Sound Studio</span>
-          <h2>Six colours, three tactile sound sets.</h2>
-          <p class="section-lead">
-            In Allulator, choosing a colour updates your home screen icon, the app, and the in-game menu together—and every focus move, toggle, and launch has custom-synthesized console audio. Test every colour and sound live below.
-          </p>
-        </div>
-
-        <div class="studio-card">
-          <div class="studio-top">
-            <div>
-              <h3 class="studio-label">Icon &amp; Accent Colour</h3>
-              <div class="studio-icons" id="pl-icons" role="group" aria-label="Choose Allulator accent palette"></div>
-            </div>
-            <div>
-              <h3 class="studio-label">Appearance</h3>
-              <div class="studio-seg" id="pl-modes" role="group" aria-label="Choose Dark or Light mode">
-                <button type="button" data-m="dark" aria-pressed="true">Dark</button>
-                <button type="button" data-m="light" aria-pressed="false">Light</button>
-              </div>
-
-              <h3 class="studio-label" style="margin-top:20px">Sound Pack</h3>
-              <div class="studio-seg" id="pl-packs" role="group" aria-label="Choose UI sound set">
-                <button type="button" data-p="wood" aria-pressed="true">1 · Wood</button>
-                <button type="button" data-p="glass" aria-pressed="false">2 · Glass</button>
-                <button type="button" data-p="pixel" aria-pressed="false">3 · Pixel</button>
-              </div>
-
-              <label class="studio-vol" for="pl-vol">
-                <span>Volume</span>
-                <input type="range" id="pl-vol" min="0" max="100" value="80">
-              </label>
-            </div>
+          <div>
+            <h2>Engines</h2>
+            <p class="section-lead">Allulator pairs a custom Kotlin and Jetpack Compose interface with open-source emulation engines. Full licenses are in <a class="inline-link" href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">NOTICE.md</a>.</p>
           </div>
-
-          <h3 class="studio-label">Soundboard — Click any cue to hear it</h3>
-          <div class="soundboard-grid" id="pl-snd"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engines Architecture Table -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Powered by open-source emulation research</h2>
-          <p class="section-lead">Allulator's UI and library are built from scratch in Kotlin &amp; Jetpack Compose, uniting respected open-source emulation engines behind one clean service interface. Full licenses in <a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">NOTICE.md</a>.</p>
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table id="engines-table">
             <thead>
               <tr>
-                <th>Platform</th>
-                <th>How It Runs</th>
-                <th>Built On</th>
+                <th>System</th>
+                <th>How it runs</th>
+                <th>Built on</th>
               </tr>
             </thead>
             <tbody>
               
             <tr>
-              <td><a href="/windows-on-android/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#6CB8FF"><path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 8.6h18M12 8.6v11.4M3 14.3h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Windows</span></a></td>
+              <td><a href="/windows-on-android/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#6CB8FF"><path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 8.6h18M12 8.6v11.4M3 14.3h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Windows</span></a></td>
               <td>Wine with Box64 or FEX for x86/x64 translation and DXVK for DirectX-to-Vulkan graphics.</td>
               <td><a href="https://github.com/StevenMXZ/Winlator-Ludashi" target="_blank" rel="noopener noreferrer">Winlator-Ludashi</a>, <a href="https://github.com/brunodev85/winlator" target="_blank" rel="noopener noreferrer">Winlator</a></td>
             </tr>
             <tr>
-              <td><a href="/mac-and-switch-2-on-android/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF6B5E"><path d="M3.7 9.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.1 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7.4 5h-1.4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h1.4zM16.6 5h1.4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.4zM10 6h4M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Switch 2</span></a></td>
+              <td><a href="/mac-and-switch-2-on-android/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF6B5E"><path d="M3.7 9.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.1 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7.4 5h-1.4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h1.4zM16.6 5h1.4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.4zM10 6h4M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Switch 2</span></a></td>
               <td>Runs natively on the phone's 64-bit ARM processor with graphics rendered on Vulkan.</td>
               <td><a href="https://github.com/0xm3trix/elden-native" target="_blank" rel="noopener noreferrer">Elden Native</a>, <a href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative" target="_blank" rel="noopener noreferrer">Banana Native</a>, <a href="https://github.com/seedds/nxnative" target="_blank" rel="noopener noreferrer">nxnative</a></td>
             </tr>
             <tr>
-              <td><a href="/mac-and-switch-2-on-android/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#CBD0DC"><path d="M6.5 5h11a2 2 0 0 1 2 2v8.2h-15v-8.2a2 2 0 0 1 2-2zM2.5 19h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Mac</span></a></td>
+              <td><a href="/mac-and-switch-2-on-android/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#CBD0DC"><path d="M6.5 5h11a2 2 0 0 1 2 2v8.2h-15v-8.2a2 2 0 0 1 2-2zM2.5 19h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Mac</span></a></td>
               <td>Native Apple Silicon Mach-O loader on ARM64 with Metal translated to Vulkan.</td>
               <td><a href="https://github.com/K1rAQu/Machlator" target="_blank" rel="noopener noreferrer">Machlator</a></td>
             </tr>
             <tr>
-              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#B9A6FF"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M6.4 12a5.6 5.6 0 0 1 5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation</span></a></td>
+              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#B9A6FF"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M6.4 12a5.6 5.6 0 0 1 5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation</span></a></td>
               <td>Sony's MIPS processor recompiled for ARM with Vulkan rendering. Starts out of the box with OpenBIOS.</td>
               <td><a href="https://github.com/libretro/swanstation" target="_blank" rel="noopener noreferrer">SwanStation</a></td>
             </tr>
             <tr>
-              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#5C8DFF"><path d="M9.4 17.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M8.5 3h7a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM7 9h10M7 12.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation 2</span></a></td>
+              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#5C8DFF"><path d="M9.4 17.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M8.5 3h7a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM7 9h10M7 12.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PlayStation 2</span></a></td>
               <td>ARM64 recompilation and Vulkan graphics powered by ARMSX2, built on PCSX2.</td>
               <td><a href="https://github.com/ARMSX2/ARMSX2" target="_blank" rel="noopener noreferrer">ARMSX2</a>, <a href="https://github.com/PCSX2/pcsx2" target="_blank" rel="noopener noreferrer">PCSX2</a></td>
             </tr>
             <tr>
-              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#F2B84B"><path d="M3.6 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18.4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M6 6.5h12a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4zM7 6.5v11M17 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PSP</span></a></td>
+              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#F2B84B"><path d="M3.6 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18.4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M6 6.5h12a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4zM7 6.5v11M17 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PSP</span></a></td>
               <td>Fast ARM64 JIT and Vulkan rendering via PPSSPP with unified Allulator controls and save states.</td>
               <td><a href="https://github.com/hrydgard/ppsspp" target="_blank" rel="noopener noreferrer">PPSSPP</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#45CBD6"><path d="M3.6 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.2 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7 6h10a5.5 5.5 0 0 1 0 12h-10a5.5 5.5 0 0 1 0-12zM7.6 8.8h8.8v6.4h-8.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PS Vita</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#sony" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#45CBD6"><path d="M3.6 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.2 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7 6h10a5.5 5.5 0 0 1 0 12h-10a5.5 5.5 0 0 1 0-12zM7.6 8.8h8.8v6.4h-8.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>PS Vita</span></a></td>
               <td>ARM-to-ARM translation and Vulkan graphics via Vita3K. Experimental; homebrew runs with no firmware.</td>
               <td><a href="https://github.com/Vita3K/Vita3K" target="_blank" rel="noopener noreferrer">Vita3K</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#C9DB55"><path d="M4.5 7h15a2 2 0 0 1 2 2v7.5a1.7 1.7 0 0 1-3.4 0v-3.5h-4.2v5.5a1.9 1.9 0 0 1-3.8 0v-5.5h-4.2v3.5a1.7 1.7 0 0 1-3.4 0v-7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 64</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#C9DB55"><path d="M4.5 7h15a2 2 0 0 1 2 2v7.5a1.7 1.7 0 0 1-3.4 0v-3.5h-4.2v5.5a1.9 1.9 0 0 1-3.8 0v-5.5h-4.2v3.5a1.7 1.7 0 0 1-3.4 0v-7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 64</span></a></td>
               <td>ARM64 recompilation with two renderer choices: sharp &amp; fast GLideN64 or cycle-accurate Vulkan paraLLEl-RDP.</td>
               <td><a href="https://github.com/libretro/mupen64plus-libretro-nx" target="_blank" rel="noopener noreferrer">Mupen64Plus-Next</a>, <a href="https://github.com/gonetz/GLideN64" target="_blank" rel="noopener noreferrer">GLideN64</a>, <a href="https://github.com/Themaister/parallel-rdp-standalone" target="_blank" rel="noopener noreferrer">paraLLEl-RDP</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#9A6BFF"><path d="M12 3l8 4.4v9.2l-8 4.4l-8-4.4v-9.2zM4 7.4l8 4.4l8-4.4M12 11.8v9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>GameCube</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#9A6BFF"><path d="M12 3l8 4.4v9.2l-8 4.4l-8-4.4v-9.2zM4 7.4l8 4.4l8-4.4M12 11.8v9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>GameCube</span></a></td>
               <td>PowerPC recompiled for ARM64 with Vulkan rendering via Dolphin (libretro core).</td>
               <td><a href="https://github.com/dolphin-emu/dolphin" target="_blank" rel="noopener noreferrer">Dolphin</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#E3A587"><path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v6.5h-14v-6.5a1.5 1.5 0 0 1 1.5-1.5zM5 13.5h14v6a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo DS</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#E3A587"><path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v6.5h-14v-6.5a1.5 1.5 0 0 1 1.5-1.5zM5 13.5h14v6a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo DS</span></a></td>
               <td>Dual-CPU ARM recompilation with side-by-side dual screens, direct touch, microphone, and lid support.</td>
               <td><a href="https://github.com/JesseTG/melonds-ds" target="_blank" rel="noopener noreferrer">melonDS DS</a>, <a href="https://github.com/melonDS-emu/melonDS" target="_blank" rel="noopener noreferrer">melonDS</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF8F3F"><path d="M2.2 17a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v6h-19v-6a1.5 1.5 0 0 1 1.5-1.5zM6.5 14h11v5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 3DS</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF8F3F"><path d="M2.2 17a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v6h-19v-6a1.5 1.5 0 0 1 1.5-1.5zM6.5 14h11v5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Nintendo 3DS</span></a></td>
               <td>Vulkan graphics, dual-screen switching, direct touch and motion controls powered by Azahar.</td>
               <td><a href="https://github.com/azahar-emu/azahar" target="_blank" rel="noopener noreferrer">Azahar</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF7AC6"><path d="M8.2 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0M13.8 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M7.5 3h9a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-8a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM9.2 6.2h5.6v5h-5.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy &amp; Color</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF7AC6"><path d="M8.2 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0M13.8 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M7.5 3h9a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-8a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM9.2 6.2h5.6v5h-5.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy &amp; Color</span></a></td>
               <td>Accurate Game Boy and Game Boy Color emulation via mGBA with save states, cheats, and custom touch controls.</td>
               <td><a href="https://github.com/mgba-emu/mgba" target="_blank" rel="noopener noreferrer">mGBA</a></td>
             </tr>
-            <tr>
-              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#2FD0A5"><path d="M4.2 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.8 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M5 6.5h14a3 3 0 0 1 3 3v3.5a4.5 4.5 0 0 1-4.5 4.5h-11a4.5 4.5 0 0 1-4.5-4.5v-3.5a3 3 0 0 1 3-3zM8.3 9.4h7.4v5h-7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy Advance</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/retro-consoles/#nintendo" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#2FD0A5"><path d="M4.2 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.8 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M5 6.5h14a3 3 0 0 1 3 3v3.5a4.5 4.5 0 0 1-4.5 4.5h-11a4.5 4.5 0 0 1-4.5-4.5v-3.5a3 3 0 0 1 3-3zM8.3 9.4h7.4v5h-7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Game Boy Advance</span></a></td>
               <td>Low-latency Game Boy Advance emulation via mGBA inside the exact same library and overlay menu.</td>
               <td><a href="https://github.com/mgba-emu/mgba" target="_blank" rel="noopener noreferrer">mGBA</a></td>
             </tr>
-            <tr>
-              <td><a href="/systems/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#7ADB95"><path d="M8.5 3h7a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5v-13a2.5 2.5 0 0 1 2.5-2.5zM10.8 17.8h2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Android</span></a></td>
+            <tr class="is-extra" hidden>
+              <td><a href="/systems/" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--text)"><svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#7ADB95"><path d="M8.5 3h7a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5v-13a2.5 2.5 0 0 1 2.5-2.5zM10.8 17.8h2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Android</span></a></td>
               <td>Your native Android games sit beside your emulated library — Allulator launches them and gets out of the way.</td>
               <td>Native Android launcher</td>
             </tr>
             </tbody>
           </table>
         </div>
+        <div class="table-footer">
+          <button class="btn btn-secondary btn-sm" type="button" data-show-more="engines-table" data-more-label="Show all 14 engines" data-less-label="Show fewer" aria-expanded="false">Show all 14 engines</button>
+        </div>
       </div>
     </section>
 
-    <!-- Quick FAQ -->
-    <section class="section">
+    <!-- FAQ -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <h2>Common questions</h2>
-          <p class="section-lead">Straight answers on hardware requirements, BIOS files, and what to expect from an experimental emulator. <a href="/faq/" style="color:var(--primary);text-decoration:underline">Read all 12 FAQs →</a></p>
+          <a class="proof-link" href="/faq/">Read all 12 questions →</a>
         </div>
         <div class="faq-list">
           
@@ -560,22 +517,24 @@
       </div>
     </section>
 
-    <!-- Disclaimer + Final CTA -->
-    <section class="section-tight" style="padding-bottom:80px">
-      <div class="container" style="display:grid;gap:24px">
+    <!-- Single Legal Notice + Download Band -->
+    <section class="section-tight" style="padding-bottom:72px">
+      <div class="container" style="display:grid;gap:18px">
         <div class="notice">
-          <strong>Experimental &amp; Strictly Only For Games You Own</strong>
+          <strong>Experimental software, only for games you own</strong>
           <p>
-            Allulator is an experimental research tool tested primarily on a OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB). Some games run smoothly, some run poorly, and many do not run yet. Allulator contains <strong>no games, BIOS, firmware, or encryption keys</strong>, and its <a href="/terms/" style="color:var(--primary);text-decoration:underline">Terms of Use</a> forbid piracy.
+            Some games run well, some run poorly, and many do not run yet. Allulator contains no games, BIOS, keys, or firmware, and piracy is prohibited under the <a class="inline-link" href="/terms/">Terms of Use</a>.
           </p>
         </div>
 
-        <div class="cta-banner">
-          <h2>Ready to try Allulator on your Android phone?</h2>
-          <p>Download the latest signed APK from GitHub Releases. Free, open-source under GPL-3.0, and requires no account.</p>
-          <div class="cta-row" style="margin-bottom:0">
-            <a class="btn btn-primary" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download Latest APK</a>
-            <a class="btn btn-secondary" href="/requirements/">Check Device Requirements</a>
+        <div class="action-band">
+          <div>
+            <h2 style="margin:0">Download Allulator</h2>
+            <p>Latest release APK (~700 MB) on GitHub Releases. Free under GPL-3.0, no account required.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="/requirements/">Check requirements</a>
+            <a class="btn btn-secondary" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
           </div>
         </div>
       </div>
@@ -588,54 +547,54 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img class="brand-icon" src="assets/img/icon-bone.svg" width="32" height="32" alt="" aria-hidden="true" data-brand-icon data-prefix="">
+            <img class="brand-icon" src="assets/img/icon-bone.svg" width="28" height="28" alt="" aria-hidden="true" data-brand-icon data-prefix="">
             <span>Allulator</span>
           </a>
-          <p style="color:var(--text-muted);font-size:0.9rem;margin:12px 0 0;max-width:300px">
-            Experimental, non-commercial, open-source (GPL-3.0) multi-system game launcher &amp; emulator for Android 13+. Only for games you legally own.
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:10px 0 0;max-width:290px">
+            Open-source multi-system game launcher and emulator for Android 13+. Licensed under GPL-3.0.
           </p>
         </div>
 
         <div class="footer-col">
-          <h3>Platforms</h3>
+          <h3>Systems</h3>
           <ul>
-            <li><a href="/systems/">All 14 Supported Systems</a></li>
-            <li><a href="/windows-on-android/">Windows PC Games on Android</a></li>
-            <li><a href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 on Android</a></li>
-            <li><a href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a></li>
+            <li><a href="/systems/">All 14 systems</a></li>
+            <li><a href="/windows-on-android/">Windows on Android</a></li>
+            <li><a href="/mac-and-switch-2-on-android/">Mac and Switch 2</a></li>
+            <li><a href="/retro-consoles/">PlayStation and Nintendo</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h3>Documentation</h3>
           <ul>
-            <li><a href="/requirements/">Device Requirements &amp; Install</a></li>
-            <li><a href="/faq/">Frequently Asked Questions</a></li>
-            <li><a href="/terms/">Terms of Use &amp; Disclaimer</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">Project Roadmap</a></li>
+            <li><a href="/requirements/">Requirements and install</a></li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+            <li><a href="/terms/">Terms and disclaimer</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">Project roadmap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Open Source</h3>
+          <h3>Source</h3>
           <ul>
-            <li><a href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Latest APK Release</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Report Compatibility Issue</a></li>
-            <li><a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Upstream Credits (NOTICE.md)</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Latest release APK</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Upstream credits</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>Allulator · GPL-3.0 Open Source · Contains no games, BIOS, keys, or firmware.</span>
-        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer. All trademarks belong to their respective owners.</span>
+        <span>Contains no games, BIOS, keys, or firmware.</span>
+        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer.</span>
       </div>
     </div>
   </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded screenshot">
-    <button class="lightbox-close" type="button" aria-label="Close expanded image">&times;</button>
+    <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
     <div class="lightbox-content">
       <img src="" alt="">
       <div class="lightbox-caption"></div>

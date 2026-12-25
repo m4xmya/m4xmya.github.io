@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Allulator Landing Site — Progressive Enhancement Script
-   Handles: 6-accent theme switcher, Dark/Light toggle, interactive hero
-   showcase tabs, screenshot lightbox, mobile nav, & live GitHub release tag.
+   Allulator — Shared Site Script (Zero dead code)
+   Theme toggle, mobile nav, screenshot lightbox, show-more tables, release tag.
    ========================================================================== */
 
 (function () {
@@ -10,19 +9,12 @@
   var root = document.documentElement;
   var ACCENTS = ["bone", "orange", "lime", "sunset", "ice", "red"];
 
-  function applyAccent(accent) {
+  function syncIcons(accent) {
     if (ACCENTS.indexOf(accent) === -1) accent = "bone";
     root.setAttribute("data-accent", accent);
-    try { localStorage.setItem("allulator_accent", accent); } catch (e) {}
-
-    document.querySelectorAll("[data-brand-icon]").forEach(function (brandIcon) {
-      var prefix = brandIcon.getAttribute("data-prefix") || "";
-      brandIcon.setAttribute("src", prefix + "assets/img/icon-" + accent + ".svg");
-    });
-
-    document.querySelectorAll("[data-accent-choice]").forEach(function (btn) {
-      var active = btn.getAttribute("data-accent-choice") === accent;
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    document.querySelectorAll("[data-brand-icon]").forEach(function (img) {
+      var prefix = img.getAttribute("data-prefix") || "";
+      img.setAttribute("src", prefix + "assets/img/icon-" + accent + ".svg");
     });
   }
 
@@ -33,8 +25,9 @@
 
     var toggle = document.querySelector("[data-theme-toggle]");
     if (toggle) {
-      toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-      toggle.setAttribute("title", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      var label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
       var sun = toggle.querySelector("[data-icon-sun]");
       var moon = toggle.querySelector("[data-icon-moon]");
       if (sun && moon) {
@@ -45,22 +38,17 @@
     window.dispatchEvent(new CustomEvent("allulator:themechange", { detail: { theme: theme } }));
   }
 
-  // Restore persisted preferences
+  // Restore saved preferences (and honour shareable URL query params if present)
   try {
-    var savedAccent = localStorage.getItem("allulator_accent");
-    if (savedAccent) applyAccent(savedAccent);
-    var savedTheme = localStorage.getItem("allulator_theme");
+    var params = new URLSearchParams(window.location.search);
+    var qAccent = params.get("accent");
+    var qTheme = params.get("theme");
+    var savedAccent = (qAccent && ACCENTS.indexOf(qAccent) !== -1) ? qAccent : localStorage.getItem("allulator_accent");
+    if (savedAccent) syncIcons(savedAccent);
+    var savedTheme = (qTheme === "light" || qTheme === "dark") ? qTheme : localStorage.getItem("allulator_theme");
     if (savedTheme) applyTheme(savedTheme);
   } catch (e) {}
 
-  // Bind accent picker buttons
-  document.querySelectorAll("[data-accent-choice]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      applyAccent(btn.getAttribute("data-accent-choice"));
-    });
-  });
-
-  // Bind dark/light theme toggle
   var themeBtn = document.querySelector("[data-theme-toggle]");
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
@@ -69,7 +57,6 @@
     });
   }
 
-  // Mobile navigation drawer
   var menuBtn = document.querySelector("[data-mobile-menu]");
   var navLinks = document.querySelector("[data-nav-links]");
   if (menuBtn && navLinks) {
@@ -79,45 +66,24 @@
     });
   }
 
-  // Interactive Hero Phone Showcase Tabs
-  var stageImg = document.querySelector("[data-stage-img]");
-  var stageCaption = document.querySelector("[data-stage-caption]");
-  var stageTabs = document.querySelectorAll("[data-stage-tab]");
-  if (stageImg && stageTabs.length) {
-    stageTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        stageTabs.forEach(function (t) {
-          t.classList.remove("is-active");
-          t.setAttribute("aria-selected", "false");
-        });
-        tab.classList.add("is-active");
-        tab.setAttribute("aria-selected", "true");
-
-        var src = tab.getAttribute("data-src");
-        var alt = tab.getAttribute("data-alt");
-        var caption = tab.getAttribute("data-caption");
-        var video = tab.getAttribute("data-video");
-
-        stageImg.setAttribute("src", src);
-        stageImg.setAttribute("alt", alt);
-        if (stageCaption) {
-          stageCaption.textContent = caption;
-          if (video) {
-            var sep = document.createTextNode(" · ");
-            var link = document.createElement("a");
-            link.href = video;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = "Watch gameplay video";
-            stageCaption.appendChild(sep);
-            stageCaption.appendChild(link);
-          }
-        }
+  // Show more / Show fewer for capped tables
+  document.querySelectorAll("[data-show-more]").forEach(function (btn) {
+    var targetId = btn.getAttribute("data-show-more");
+    var moreLabel = btn.getAttribute("data-more-label") || "Show more";
+    var lessLabel = btn.getAttribute("data-less-label") || "Show fewer";
+    btn.addEventListener("click", function () {
+      var table = document.getElementById(targetId);
+      if (!table) return;
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      table.querySelectorAll("tr.is-extra").forEach(function (row) {
+        row.hidden = expanded;
       });
+      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      btn.textContent = expanded ? moreLabel : lessLabel;
     });
-  }
+  });
 
-  // Lightbox modal for screenshots
+  // Lightbox modal for hardware screenshots
   var lightbox = document.getElementById("lightbox");
   if (lightbox) {
     var lbImg = lightbox.querySelector("img");
@@ -149,7 +115,7 @@
     });
   }
 
-  // Non-blocking latest GitHub release tag enhancement
+  // Non-blocking latest GitHub release tag for tooltips / download label
   var releaseTargets = document.querySelectorAll("[data-latest-release]");
   if (releaseTargets.length && window.fetch) {
     fetch("https://api.github.com/repos/m4xmya/Allulator/releases/latest", {
@@ -158,9 +124,7 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !data.tag_name) return;
-        releaseTargets.forEach(function (el) {
-          el.textContent = data.tag_name;
-        });
+        releaseTargets.forEach(function (el) { el.textContent = data.tag_name; });
       })
       .catch(function () {});
   }

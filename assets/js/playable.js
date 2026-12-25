@@ -1,7 +1,7 @@
 /* ==========================================================================
    Allulator Interactive Handheld Console & Soundboard Engine
-   Supports mouse, touch swipe, keyboard, and physical USB/Bluetooth gamepads
-   with lazy-loaded authentic Allulator UI audio (Ogg + automatic WAV fallback).
+   Mouse, touch swipe, keyboard, and physical USB/Bluetooth controllers.
+   Syncs accent, theme, and sound pack to the page and shareable URL params.
    ========================================================================== */
 
 (function () {
@@ -66,17 +66,17 @@
   };
 
   var SOUNDS = [
-    ["boot", "App Boot"],
-    ["move", "Move Focus"],
-    ["edge", "Row Edge"],
+    ["boot", "App boot"],
+    ["move", "Move focus"],
+    ["edge", "Row edge"],
     ["select", "Select"],
     ["back", "Back"],
-    ["sheet", "Game Sheet"],
-    ["on", "Toggle On"],
-    ["off", "Toggle Off"],
-    ["launch", "Launch Game"],
-    ["done", "Game Added"],
-    ["error", "Action Error"]
+    ["sheet", "Game sheet"],
+    ["on", "Toggle on"],
+    ["off", "Toggle off"],
+    ["launch", "Launch game"],
+    ["done", "Game added"],
+    ["error", "Error"]
   ];
 
   var PACK = { wood: "Wood", glass: "Glass", pixel: "Pixel" };
@@ -124,7 +124,7 @@
     );
   }
 
-  /* ---------- Persistent State (synced with site accent & theme) ---------- */
+  /* ---------- Persistent State (localStorage + shareable URL params) ---------- */
   var S = { color: "BONE", mode: "dark", pack: "wood", vol: 80, swap: false };
   try {
     var saved = JSON.parse(localStorage.getItem("allulator_playable") || "{}");
@@ -133,21 +133,36 @@
     if (siteAccent && TH[siteAccent.toUpperCase()]) S.color = siteAccent.toUpperCase();
     var siteTheme = localStorage.getItem("allulator_theme");
     if (siteTheme === "light" || siteTheme === "dark") S.mode = siteTheme;
+
+    var params = new URLSearchParams(window.location.search);
+    var qAccent = params.get("accent");
+    if (qAccent && TH[qAccent.toUpperCase()]) S.color = qAccent.toUpperCase();
+    var qTheme = params.get("theme");
+    if (qTheme === "light" || qTheme === "dark") S.mode = qTheme;
+    var qPack = params.get("pack");
+    if (qPack && PACK[qPack]) S.pack = qPack;
   } catch (e) {}
 
   if (!TH[S.color]) S.color = "BONE";
   if (!PACK[S.pack]) S.pack = "wood";
   if (S.mode !== "light") S.mode = "dark";
 
-  function keep() {
+  function keep(updateUrl) {
     try {
       localStorage.setItem("allulator_playable", JSON.stringify(S));
       localStorage.setItem("allulator_accent", TH[S.color].slug);
       localStorage.setItem("allulator_theme", S.mode);
+      if (updateUrl && window.history && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set("accent", TH[S.color].slug);
+        url.searchParams.set("theme", S.mode);
+        url.searchParams.set("pack", S.pack);
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
     } catch (e) {}
   }
 
-  /* ---------- Audio Engine (lazy-loaded Ogg + automatic WAV fallback) ---------- */
+  /* ---------- Audio Engine ---------- */
   var ctx, out, scriptPromise;
   var BUF = {}, LOAD = {};
   var C = { on: false, mute: false, was: {}, dir: "", next: 0, id: "", i: -1 };
@@ -221,7 +236,7 @@
     if (!ctx) return;
     if (ctx.state !== "running" && navigator.userActivation && !navigator.userActivation.hasBeenActive) {
       var padEl = $("pl-pad");
-      if (padEl) padEl.textContent = "Click anywhere on the console once to enable audio";
+      if (padEl) padEl.textContent = "Click console once to enable audio";
       C.mute = true;
       return;
     }
@@ -275,15 +290,15 @@
       }
       el.innerHTML = vals
         .map(function (m, i) {
-          var h = Math.max(1.5, Math.sqrt(m / (mx || 1)) * 26);
-          return '<rect x="' + (i * 3) + '" y="' + (14 - h / 2) + '" width="1.8" height="' + h + '" rx=".9" fill="currentColor"/>';
+          var h = Math.max(1.5, Math.sqrt(m / (mx || 1)) * 24);
+          return '<rect x="' + (i * 3) + '" y="' + (13 - h / 2) + '" width="1.8" height="' + h + '" rx=".9" fill="currentColor"/>';
         })
         .join("");
     });
   }
 
   /* ---------- Paint Console + Sync Entire Landing Page ---------- */
-  function paint() {
+  function paint(updateUrl) {
     var p = TH[S.color], c = p.c, s = p[S.mode];
     var vars = {
       ground: c.ground, groundEnd: c.groundEnd, body: c.body, bodyMid: c.bodyMid || c.body, bodyEnd: c.bodyEnd,
@@ -293,7 +308,6 @@
     };
     Object.keys(vars).forEach(function (k) { stage.style.setProperty("--c-" + k, vars[k]); });
 
-    // Sync whole landing page accent, theme, and brand icons!
     document.documentElement.setAttribute("data-accent", p.slug);
     document.documentElement.setAttribute("data-theme", S.mode);
     document.querySelectorAll("[data-brand-icon]").forEach(function (img) {
@@ -322,7 +336,7 @@
     });
 
     $("pl-boot").innerHTML = iconSvg(S.color, "bt");
-    keep();
+    keep(updateUrl);
   }
 
   /* ---------- Interactive App State Machine ---------- */
@@ -443,7 +457,7 @@
   function look(k, v) {
     var old = S[k];
     S[k] = v;
-    paint();
+    paint(true);
     if (k === "pack") { loadPack(v); waves(); }
     if (top === "set") page();
     return old !== v;
@@ -511,7 +525,7 @@
         if (l === "play") play();
         else if (l === "gs") { fi = 0; snd("select"); show("set"); page(); }
         else if (l === "art") { snd("error"); show("home"); say("That picture could not be read."); }
-        else { snd("error"); show("home"); say("This is an interactive demo — the game stays."); }
+        else { snd("error"); show("home"); say("Demo game stays in library."); }
       }
     } else if (top === "set") {
       if (k === "up" || k === "down") {
@@ -538,15 +552,14 @@
   }
   if ($("pl-snd")) {
     $("pl-snd").innerHTML = SOUNDS.map(function (pair) {
-      return '<button type="button" data-s="' + pair[0] + '"><span>' + pair[1] + '</span><svg viewBox="0 0 131 28" preserveAspectRatio="none" aria-hidden="true"></svg></button>';
+      return '<button type="button" data-s="' + pair[0] + '"><span>' + pair[1] + '</span><svg viewBox="0 0 131 26" preserveAspectRatio="none" aria-hidden="true"></svg></button>';
     }).join("");
   }
   if ($("pl-vol")) $("pl-vol").value = S.vol;
 
-  paint();
+  paint(false);
   home();
 
-  // Warm up active sound pack lazily after initial paint so Lighthouse LCP stays instant
   var warm = function () {
     loadPack(S.pack).then(function () {
       Object.keys(PACK).forEach(function (p) { if (p !== S.pack) loadPack(p); });
@@ -558,7 +571,7 @@
     setTimeout(warm, 1200);
   }
 
-  /* ---------- Keyboard & Physical D-pad / Buttons ---------- */
+  /* ---------- Keyboard & Physical Controls ---------- */
   var MAP = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Enter: "a", " ": "a", Escape: "b", Backspace: "b", y: "y", Y: "y", a: "a", b: "b" };
   var con = $("pl-con");
 
@@ -566,10 +579,8 @@
     var k = MAP[e.key];
     if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
     var focused = document.activeElement === con || con.contains(document.activeElement);
-    // Do not hijack vertical page scrolling unless the console is focused
     if (!focused) {
       if ((k === "left" || k === "right") && document.activeElement === document.body) {
-        // Allow left/right carousel browsing when console is visible in viewport
         var r = con.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
       } else {
@@ -607,7 +618,7 @@
     b.addEventListener("click", function (e) { if (e.detail === 0) key(b.dataset.k); });
   });
 
-  /* ---------- Real USB / Bluetooth Gamepad Support ---------- */
+  /* ---------- Gamepad Support ---------- */
   var PS = /054c|dualsense|dualshock|playstation/i;
   var NIN = /057e|nintendo|pro controller|joy-?con/i;
   function pads() {
@@ -627,8 +638,8 @@
     }
     if ($("pl-how")) {
       $("pl-how").textContent = PS.test(g.id)
-        ? "✕ Select · ◯ Back · △ Game sheet · L1/R1 Accent · ▢ Sounds · Options Reboot"
-        : "A Select · B Back · Y Game sheet · LB/RB Accent · X Sounds · Start Reboot";
+        ? "Cross to select, Circle to go back, Triangle for options, L1 and R1 for colour, Square for sounds."
+        : "A to select, B to go back, Y for options, LB and RB for colour, X for sounds.";
     }
   }
   function held(g) {
@@ -718,11 +729,11 @@
     $("pl-swap").addEventListener("click", function () {
       S.swap = !S.swap;
       $("pl-swap").setAttribute("aria-pressed", S.swap ? "true" : "false");
-      keep();
+      keep(false);
     });
   }
 
-  /* ---------- Pointer, Touch Swipe & Studio Controls ---------- */
+  /* ---------- Pointer, Swipe & Direct Control Strip ---------- */
   var px = null, moved = false;
   $("pl-row").addEventListener("pointerdown", function (e) { px = e.clientX; moved = false; con.focus({ preventScroll: true }); });
   $("pl-row").addEventListener("pointermove", function (e) {
@@ -792,12 +803,11 @@
     $("pl-vol").addEventListener("input", function (e) {
       S.vol = +e.target.value;
       if (out) out.gain.value = gain();
-      keep();
+      keep(false);
     });
     $("pl-vol").addEventListener("change", function () { snd("move"); });
   }
 
-  // Listen to navbar dark/light toggle so console screen stays in sync
   window.addEventListener("allulator:themechange", function (e) {
     if (e.detail && (e.detail.theme === "dark" || e.detail.theme === "light") && S.mode !== e.detail.theme) {
       look("mode", e.detail.theme);

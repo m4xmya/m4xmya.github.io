@@ -13,18 +13,9 @@ export const SITE = {
   actionsUrl: "https://github.com/m4xmya/Allulator/actions/workflows/build.yml",
   tagline: "One app. One library. Every game you own, on Android.",
   ogImage: "https://m4xmya.github.io/assets/img/og-image.jpg",
-  latestKnownVersion: "v0.4.0",
+  latestKnownVersion: "v0.5.0",
   lastMod: "2026-12-25",
 };
-
-export const ACCENTS = [
-  { id: "bone", label: "Bone", icon: "icon-bone.svg" },
-  { id: "orange", label: "Orange", icon: "icon-orange.svg" },
-  { id: "lime", label: "Lime", icon: "icon-lime.svg" },
-  { id: "sunset", label: "Sunset", icon: "icon-sunset.svg" },
-  { id: "ice", label: "Ice", icon: "icon-ice.svg" },
-  { id: "red", label: "Red", icon: "icon-red.svg" },
-];
 
 export const PLATFORMS = [
   {
