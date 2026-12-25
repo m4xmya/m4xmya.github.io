@@ -42,6 +42,7 @@
         moon.style.display = theme === "dark" ? "none" : "block";
       }
     }
+    window.dispatchEvent(new CustomEvent("allulator:themechange", { detail: { theme: theme } }));
   }
 
   // Restore persisted preferences

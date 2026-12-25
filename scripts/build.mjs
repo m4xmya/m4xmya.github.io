@@ -56,6 +56,8 @@ function renderLayout({
   body,
   noindex = false,
   prefix = "",
+  extraHead = "",
+  extraScripts = "",
 }) {
   const canonical = `${SITE.baseUrl}${route}`;
   const navItems = [
@@ -127,6 +129,7 @@ function renderLayout({
   </script>
 
   <link rel="stylesheet" href="${prefix}assets/css/styles.css">
+${extraHead}
 ${schemaTags}
 </head>
 <body>
@@ -225,6 +228,7 @@ ${body}
   </div>
 
   <script src="${prefix}assets/js/app.js" defer></script>
+${extraScripts}
 </body>
 </html>
 `;
@@ -346,64 +350,67 @@ function buildHome() {
           </div>
         </div>
 
-        <!-- Interactive Device Stage -->
-        <div class="device-stage">
-          <div class="device-frame">
-            <div class="device-screen">
-              <img
-                src="assets/img/home.jpg"
-                width="1600"
-                height="734"
-                alt="Allulator home carousel on Android showing Elden Ring (Switch 2), Stray (Windows), Control (Mac), and Mobile Legends (Android) side by side"
-                fetchpriority="high"
-                decoding="async"
-                data-stage-img
-                data-lightbox
-              >
+        <!-- Live Playable Allulator Handheld Console -->
+        <div class="playable-stage" id="playable-stage">
+          <div class="playable-bar">
+            <p id="pl-how">Interactive demo: swipe, use the D-pad, arrow keys, or plug in a real controller. Every move has sound.</p>
+            <div class="playable-pad-status">
+              <span class="playable-pad-dot" id="pl-dot" aria-hidden="true"></span>
+              <span id="pl-pad" role="status">Controller: connect &amp; press any button</span>
+              <button class="playable-swap-btn" id="pl-swap" type="button" hidden>Swap A / B</button>
             </div>
           </div>
 
-          <div class="stage-tabs" role="tablist" aria-label="Allulator screenshots on OnePlus 15">
-            <button class="stage-tab is-active" type="button" role="tab" aria-selected="true"
-              data-stage-tab
-              data-src="assets/img/home.jpg"
-              data-alt="Allulator home carousel on Android showing Switch 2, Windows, Mac, and Android games side by side"
-              data-caption="Unified Home Carousel: Switch 2, Windows, Mac, and Android titles in one row.">
-              Home Library
-            </button>
-            <button class="stage-tab" type="button" role="tab" aria-selected="false"
-              data-stage-tab
-              data-src="assets/img/stray.jpg"
-              data-alt="Stray Windows PC game running at 30 fps on Android inside Allulator with live telemetry bar"
-              data-caption="Windows · Stray at 720p, capped to a steady 30 fps on Snapdragon 8 Elite Gen 5."
-              data-video="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/windows-stray.mp4">
-              Windows · Stray
-            </button>
-            <button class="stage-tab" type="button" role="tab" aria-selected="false"
-              data-stage-tab
-              data-src="assets/img/control.jpg"
-              data-alt="Control Ultimate Edition Apple Silicon Mac game running at 1080p 30 fps on Android via Allulator"
-              data-caption="Mac (Apple Silicon) · Control Ultimate Edition at 1080p, 27–31 fps in gameplay."
-              data-video="https://github.com/m4xmya/Allulator/releases/download/v0.2.0/mac-control.mp4">
-              Mac · Control
-            </button>
-            <button class="stage-tab" type="button" role="tab" aria-selected="false"
-              data-stage-tab
-              data-src="assets/img/elden-ring.jpg"
-              data-alt="Elden Ring Tarnished Edition Switch 2 game running at 1080p 30 fps on Android in Allulator"
-              data-caption="Switch 2 · Elden Ring Tarnished Edition at 1080p, 28–31 fps in its first cave.">
-              Switch 2 · Elden Ring
-            </button>
-            <button class="stage-tab" type="button" role="tab" aria-selected="false"
-              data-stage-tab
-              data-src="assets/img/menu.jpg"
-              data-alt="Allulator unified in-game overlay menu showing Picture, Controls, System, and Advanced tabs"
-              data-caption="The exact same overlay menu over every game — pause, picture, speed, controls, and saves.">
-              In-Game Menu
-            </button>
+          <div class="con" id="pl-con" tabindex="0" role="application" aria-label="Playable Allulator console. Arrow keys move, Enter is A, Escape is B, Y opens game options.">
+            <div class="grip">
+              <div class="pad">
+                <i></i>
+                <button type="button" data-k="up" tabindex="-1" aria-label="Up"></button>
+                <button type="button" data-k="left" tabindex="-1" aria-label="Left"></button>
+                <button type="button" data-k="right" tabindex="-1" aria-label="Right"></button>
+                <button type="button" data-k="down" tabindex="-1" aria-label="Down"></button>
+              </div>
+              <p class="key-hint">D-Pad / Arrows</p>
+            </div>
+
+            <div class="scr" id="pl-scr">
+              <div class="lay" id="pl-home">
+                <div id="pl-bans"></div>
+                <div class="veil"></div>
+                <div class="pl-row" id="pl-row"></div>
+                <div class="ttl" id="pl-ttl" aria-live="polite"></div>
+                <div class="fab" id="pl-fab">
+                  <button type="button" data-go="gear" tabindex="-1" aria-label="Open Settings">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+                  </button>
+                  <button type="button" data-go="plus" tabindex="-1" aria-label="Add a game">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="lay set" id="pl-set"></div>
+              <div class="shade" id="pl-shade"></div>
+              <div class="sheet" id="pl-sheet"></div>
+              <div class="msg" id="pl-msg" role="status"></div>
+              <div class="lay run" id="pl-run"></div>
+              <div class="lay boot" id="pl-boot"></div>
+            </div>
+
+            <div class="grip">
+              <button class="pow" id="pl-pow" type="button" aria-label="Replay boot animation">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
+              </button>
+              <div class="abc">
+                <button type="button" data-k="y" tabindex="-1" aria-label="Y, game options">Y</button>
+                <button type="button" data-k="b" tabindex="-1" aria-label="B, back">B</button>
+                <button type="button" data-k="a" tabindex="-1" aria-label="A, select">A</button>
+              </div>
+              <p class="key-hint">A Select · B Back<br>Y Game options</p>
+            </div>
           </div>
-          <p class="stage-caption" data-stage-caption>
-            Unified Home Carousel: Switch 2, Windows, Mac, and Android titles in one row.
+
+          <p class="playable-footnote">
+            Try opening Settings (gear icon) or pressing <strong>Y</strong> on any cover. Demo titles above are invented — <a href="#real-hardware" style="color:var(--primary);text-decoration:underline">see real OnePlus 15 captures below</a> or <a href="#look-and-sound" style="color:var(--primary);text-decoration:underline">customize themes &amp; sounds</a>.
           </p>
         </div>
       </div>
@@ -483,7 +490,7 @@ function buildHome() {
     </section>
 
     <!-- Real Hardware Proof -->
-    <section class="section section-alt">
+    <section class="section section-alt" id="real-hardware">
       <div class="container">
         <div class="section-header">
           <h2>Tested on real hardware: One phone, three modern platforms</h2>
@@ -554,28 +561,46 @@ function buildHome() {
       </div>
     </section>
 
-    <!-- Interactive Six Accents Showcase -->
-    <section class="section">
+    <!-- Interactive Look & Sound Studio -->
+    <section class="section" id="look-and-sound">
       <div class="container">
-        <div class="accent-showcase">
-          <div>
-            <span class="badge" style="margin-bottom:12px">Try It Live</span>
-            <h2>Six colours, three sets of sounds.</h2>
-            <p class="section-lead" style="margin-bottom:8px">
-              In Allulator, picking a colour changes your home screen icon, the app's surfaces, and the in-game overlay together. Click any icon below to preview Allulator's actual accent palettes right on this page.
-            </p>
-            <div class="accent-grid" role="group" aria-label="Choose Allulator accent palette">
-              ${accentButtons}
+        <div class="section-header">
+          <span class="badge" style="margin-bottom:12px">Interactive Look &amp; Sound Studio</span>
+          <h2>Six colours, three tactile sound sets.</h2>
+          <p class="section-lead">
+            In Allulator, choosing a colour updates your home screen icon, the app, and the in-game menu together—and every focus move, toggle, and launch has custom-synthesized console audio. Test every colour and sound live below.
+          </p>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-top">
+            <div>
+              <h3 class="studio-label">Icon &amp; Accent Colour</h3>
+              <div class="studio-icons" id="pl-icons" role="group" aria-label="Choose Allulator accent palette"></div>
+            </div>
+            <div>
+              <h3 class="studio-label">Appearance</h3>
+              <div class="studio-seg" id="pl-modes" role="group" aria-label="Choose Dark or Light mode">
+                <button type="button" data-m="dark" aria-pressed="true">Dark</button>
+                <button type="button" data-m="light" aria-pressed="false">Light</button>
+              </div>
+
+              <h3 class="studio-label" style="margin-top:20px">Sound Pack</h3>
+              <div class="studio-seg" id="pl-packs" role="group" aria-label="Choose UI sound set">
+                <button type="button" data-p="wood" aria-pressed="true">1 · Wood</button>
+                <button type="button" data-p="glass" aria-pressed="false">2 · Glass</button>
+                <button type="button" data-p="pixel" aria-pressed="false">3 · Pixel</button>
+              </div>
+
+              <label class="studio-vol" for="pl-vol">
+                <span>Volume</span>
+                <input type="range" id="pl-vol" min="0" max="100" value="80">
+              </label>
             </div>
           </div>
-          <div>
-            <figure class="proof-card">
-              <img src="assets/img/look.png" width="1400" height="642" alt="Allulator Look and Sound settings screen displaying all six icon colours and sound themes" loading="lazy" decoding="async" data-lightbox>
-              <figcaption>
-                <span class="proof-desc">Settings → Look and sound: choose Icon &amp; colour, Dark/Light theme, and Wood/tactile UI audio.</span>
-              </figcaption>
-            </figure>
-          </div>
+
+          <h3 class="studio-label">Soundboard — Click any cue to hear it</h3>
+          <div class="soundboard-grid" id="pl-snd"></div>
         </div>
       </div>
     </section>
@@ -650,6 +675,8 @@ function buildHome() {
     schemas: [softwareSchema, websiteSchema],
     body,
     prefix: "",
+    extraHead: '  <link rel="stylesheet" href="assets/css/playable.css">',
+    extraScripts: '  <script src="assets/js/playable.js" defer></script>',
   });
 }
 
