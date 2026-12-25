@@ -1032,6 +1032,9 @@ td code,
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
   .nav-links {
     display: none;
     position: absolute;

@@ -261,7 +261,11 @@
       C.mute = true;
       return;
     }
-    if (C.mute) { C.mute = false; named(); }
+    if (C.mute) {
+      C.mute = false;
+      if (C.on) named();
+      else if ($("pl-pad")) $("pl-pad").textContent = "Connect a controller or preview it";
+    }
     var b = BUF[S.pack] && BUF[S.pack][n];
     if (!b) {
       loadPack(S.pack).then(function () {
