@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="bone" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allulator FAQ — Requirements, BIOS Files &amp; Compatibility</title>
+  <meta name="description" content="Answers to common questions about Allulator for Android: supported phones, BIOS files, 700 MB APK install, controllers, thermal controls &amp; GPL-3.0.">
+  <meta name="keywords" content="Allulator FAQ, is Allulator safe, Allulator BIOS files, Allulator APK size, how to install Allulator">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#111216">
+  <link rel="canonical" href="https://m4xmya.github.io/faq/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Allulator">
+  <meta property="og:title" content="Allulator FAQ — Requirements, BIOS Files &amp; Compatibility">
+  <meta property="og:description" content="Answers to common questions about Allulator for Android: supported phones, BIOS files, 700 MB APK install, controllers, thermal controls &amp; GPL-3.0.">
+  <meta property="og:url" content="https://m4xmya.github.io/faq/">
+  <meta property="og:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Allulator — One app, one library for Windows, Switch 2, Mac, PlayStation and Nintendo games on Android">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Allulator FAQ — Requirements, BIOS Files &amp; Compatibility">
+  <meta name="twitter:description" content="Answers to common questions about Allulator for Android: supported phones, BIOS files, 700 MB APK install, controllers, thermal controls &amp; GPL-3.0.">
+  <meta name="twitter:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icon-bone.svg">
+  <link rel="apple-touch-icon" href="../assets/img/icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Restore saved accent & light/dark preference before paint -->
+  <script>
+    try {
+      var a = localStorage.getItem("allulator_accent");
+      if (a) document.documentElement.setAttribute("data-accent", a);
+      var t = localStorage.getItem("allulator_theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Allulator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allulator is a free, open-source (GPL-3.0) multi-system game launcher and emulator frontend for Android 13+. It brings Windows, Switch 2, Apple Silicon Mac, PlayStation, PlayStation 2, PSP, PS Vita, Nintendo 64, GameCube, Nintendo DS, Nintendo 3DS, Game Boy (Color & Advance), and Android games into one library with one controller-first interface and one unified in-game menu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Allulator include games, BIOS files, keys, or firmware?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Allulator ships with zero copyrighted games, BIOS files, firmware, encryption keys, or system software, and does not help users find them. You must supply original copies of games and any required console BIOS/system files (such as PlayStation 2 BIOS or PS Vita retail system files) that you legally own."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What phone do I need to run Allulator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You need a 64-bit ARM phone running Android 13 or newer. The engines are primarily developed and tested on Snapdragon phones with Adreno GPUs (such as the OnePlus 15 with Snapdragon 8 Elite Gen 5 and 16 GB RAM). Non-Snapdragon devices may have limited compatibility, especially for Windows, Switch 2, and Mac titles."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I download and install the Allulator APK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download the latest release APK (~700 MB) from the official GitHub Releases page, open it on your Android phone, and allow installation from your browser or file manager. No account or sign-in is required, and the app notifies you when new versions are released."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the APK around 700 MB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allulator bundles multiple open-source emulation and translation engines (Wine/Box64/FEX/DXVK, native ARM loaders, Vulkan graphics layers, and libretro/standalone console cores) as integrated services inside one self-contained app so you do not need to hunt for separate apps and plugins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which consoles require a BIOS or system files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows, Mac, PSP, Nintendo 64, GameCube, Nintendo 3DS, and Game Boy / Color / Advance require no BIOS files. PlayStation 1 starts immediately with the free OpenBIOS. PlayStation 2 requires your own console's BIOS file. PS Vita needs two system files from your console for retail games (homebrew needs none). Nintendo DS requires no BIOS except for DSi-only or encrypted dumps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a Bluetooth or USB-C controller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A controller is optional—every retro and modern system also supports movable, resizable touch controls—but Allulator is built controller-first. Every screen can be navigated without touching the phone, and a single setup page configures Xbox, PlayStation, Razer Kishi, and standard Android controllers across every engine at once."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Allulator help manage heat and frame pacing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allulator includes a 'Keep the phone cooler' mode for Windows games, per-game and global FPS caps, AMD FidelityFX Super Resolution (FSR), Snapdragon Game Super Resolution (GSR), live on-screen temperature and frame-time telemetry, and frame generation support with your own copy of Lossless Scaling."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do game covers and save backups work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allulator automatically detects what platform a file, folder, or .zip archive belongs to when you add it. You can fetch crisp box art from SteamGridDB using your own free API key. Built-in save management scans your phone for game saves and lets you back up and restore them anytime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Allulator stable for every game?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allulator is an experimental research tool and is still young. Some demanding Windows, Mac, and Switch 2 games run smoothly at locked 30 fps on flagship Snapdragon hardware, some run poorly, and many do not run yet. You can check the live roadmap and report device compatibility on GitHub Issues."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Allulator free and open source?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Allulator is completely free, non-commercial, asks for no account or tracking, and is licensed under GPL-3.0. All upstream engines integrated into Allulator retain their original open-source licenses and are credited in NOTICE.md and inside Settings → About."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I report bugs or request compatibility fixes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open an issue on the official GitHub repository (m4xmya/Allulator) with the game name, your phone model, SoC/GPU, and Android version. Requests for pirated games, cracks, keys, or firmware are closed immediately."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://m4xmya.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "FAQ",
+        "item": "https://m4xmya.github.io/faq/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Allulator Home">
+        <img class="brand-icon" src="../assets/img/icon-bone.svg" width="34" height="34" alt="Allulator handheld console icon" data-brand-icon data-prefix="../">
+        <span>Allulator</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation" data-nav-links>
+        <a href="/systems/">Systems</a>
+        <a href="/windows-on-android/">Windows</a>
+        <a href="/mac-and-switch-2-on-android/">Mac & Switch 2</a>
+        <a href="/retro-consoles/">Retro</a>
+        <a href="/requirements/">Requirements</a>
+        <a href="/faq/" aria-current="page">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span> <span aria-current="page">FAQ</span>
+        </nav>
+        <h1>Frequently Asked Questions</h1>
+        <p class="lead" style="margin-left:0">
+          Answers about Allulator's supported platforms, APK size, BIOS files, hardware compatibility, thermals, and open-source licensing.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="faq-list">
+          
+          <details class="faq-item" open>
+            <summary>What is Allulator?</summary>
+            <div class="faq-body"><p>Allulator is a free, open-source (GPL-3.0) multi-system game launcher and emulator frontend for Android 13+. It brings Windows, Switch 2, Apple Silicon Mac, PlayStation, PlayStation 2, PSP, PS Vita, Nintendo 64, GameCube, Nintendo DS, Nintendo 3DS, Game Boy (Color &amp; Advance), and Android games into one library with one controller-first interface and one unified in-game menu.</p></div>
+          </details>
+          <details class="faq-item" open>
+            <summary>Does Allulator include games, BIOS files, keys, or firmware?</summary>
+            <div class="faq-body"><p>No. Allulator ships with zero copyrighted games, BIOS files, firmware, encryption keys, or system software, and does not help users find them. You must supply original copies of games and any required console BIOS/system files (such as PlayStation 2 BIOS or PS Vita retail system files) that you legally own.</p></div>
+          </details>
+          <details class="faq-item" open>
+            <summary>What phone do I need to run Allulator?</summary>
+            <div class="faq-body"><p>You need a 64-bit ARM phone running Android 13 or newer. The engines are primarily developed and tested on Snapdragon phones with Adreno GPUs (such as the OnePlus 15 with Snapdragon 8 Elite Gen 5 and 16 GB RAM). Non-Snapdragon devices may have limited compatibility, especially for Windows, Switch 2, and Mac titles.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I download and install the Allulator APK?</summary>
+            <div class="faq-body"><p>Download the latest release APK (~700 MB) from the official GitHub Releases page, open it on your Android phone, and allow installation from your browser or file manager. No account or sign-in is required, and the app notifies you when new versions are released.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why is the APK around 700 MB?</summary>
+            <div class="faq-body"><p>Allulator bundles multiple open-source emulation and translation engines (Wine/Box64/FEX/DXVK, native ARM loaders, Vulkan graphics layers, and libretro/standalone console cores) as integrated services inside one self-contained app so you do not need to hunt for separate apps and plugins.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Which consoles require a BIOS or system files?</summary>
+            <div class="faq-body"><p>Windows, Mac, PSP, Nintendo 64, GameCube, Nintendo 3DS, and Game Boy / Color / Advance require no BIOS files. PlayStation 1 starts immediately with the free OpenBIOS. PlayStation 2 requires your own console's BIOS file. PS Vita needs two system files from your console for retail games (homebrew needs none). Nintendo DS requires no BIOS except for DSi-only or encrypted dumps.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need a Bluetooth or USB-C controller?</summary>
+            <div class="faq-body"><p>A controller is optional—every retro and modern system also supports movable, resizable touch controls—but Allulator is built controller-first. Every screen can be navigated without touching the phone, and a single setup page configures Xbox, PlayStation, Razer Kishi, and standard Android controllers across every engine at once.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does Allulator help manage heat and frame pacing?</summary>
+            <div class="faq-body"><p>Allulator includes a 'Keep the phone cooler' mode for Windows games, per-game and global FPS caps, AMD FidelityFX Super Resolution (FSR), Snapdragon Game Super Resolution (GSR), live on-screen temperature and frame-time telemetry, and frame generation support with your own copy of Lossless Scaling.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do game covers and save backups work?</summary>
+            <div class="faq-body"><p>Allulator automatically detects what platform a file, folder, or .zip archive belongs to when you add it. You can fetch crisp box art from SteamGridDB using your own free API key. Built-in save management scans your phone for game saves and lets you back up and restore them anytime.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is Allulator stable for every game?</summary>
+            <div class="faq-body"><p>Allulator is an experimental research tool and is still young. Some demanding Windows, Mac, and Switch 2 games run smoothly at locked 30 fps on flagship Snapdragon hardware, some run poorly, and many do not run yet. You can check the live roadmap and report device compatibility on GitHub Issues.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is Allulator free and open source?</summary>
+            <div class="faq-body"><p>Yes. Allulator is completely free, non-commercial, asks for no account or tracking, and is licensed under GPL-3.0. All upstream engines integrated into Allulator retain their original open-source licenses and are credited in NOTICE.md and inside Settings → About.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Where can I report bugs or request compatibility fixes?</summary>
+            <div class="faq-body"><p>Open an issue on the official GitHub repository (m4xmya/Allulator) with the game name, your phone model, SoC/GPU, and Android version. Requests for pirated games, cracks, keys, or firmware are closed immediately.</p></div>
+          </details>
+        </div>
+
+        <div class="cta-banner" style="margin-top:44px">
+          <h2>Still have a question or compatibility report?</h2>
+          <p>Check the live engineering roadmap or open an issue on GitHub with your phone model and game details.</p>
+          <div class="cta-row" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issue</a>
+            <a class="btn btn-secondary" href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">View Project Plan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-icon" src="../assets/img/icon-bone.svg" width="32" height="32" alt="" aria-hidden="true" data-brand-icon data-prefix="../">
+            <span>Allulator</span>
+          </a>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:12px 0 0;max-width:300px">
+            Experimental, non-commercial, open-source (GPL-3.0) multi-system game launcher &amp; emulator for Android 13+. Only for games you legally own.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Platforms</h3>
+          <ul>
+            <li><a href="/systems/">All 14 Supported Systems</a></li>
+            <li><a href="/windows-on-android/">Windows PC Games on Android</a></li>
+            <li><a href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 on Android</a></li>
+            <li><a href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="/requirements/">Device Requirements &amp; Install</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/terms/">Terms of Use &amp; Disclaimer</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">Project Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Open Source</h3>
+          <ul>
+            <li><a href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Latest APK Release</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Report Compatibility Issue</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Upstream Credits (NOTICE.md)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Allulator · GPL-3.0 Open Source · Contains no games, BIOS, keys, or firmware.</span>
+        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer. All trademarks belong to their respective owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded screenshot">
+    <button class="lightbox-close" type="button" aria-label="Close expanded image">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="">
+      <div class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

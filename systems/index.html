@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="bone" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 Supported Gaming Systems &amp; Engines — Allulator Android</title>
+  <meta name="description" content="Explore all 14 gaming platforms in Allulator for Android: Windows, Switch 2, Mac, PS1, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS, Game Boy &amp; Android.">
+  <meta name="keywords" content="Allulator supported consoles, Android emulator systems list, Winlator Machlator ARMSX2 Vita3K Dolphin Azahar mGBA">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#111216">
+  <link rel="canonical" href="https://m4xmya.github.io/systems/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Allulator">
+  <meta property="og:title" content="14 Supported Gaming Systems &amp; Engines — Allulator Android">
+  <meta property="og:description" content="Explore all 14 gaming platforms in Allulator for Android: Windows, Switch 2, Mac, PS1, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS, Game Boy &amp; Android.">
+  <meta property="og:url" content="https://m4xmya.github.io/systems/">
+  <meta property="og:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Allulator — One app, one library for Windows, Switch 2, Mac, PlayStation and Nintendo games on Android">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="14 Supported Gaming Systems &amp; Engines — Allulator Android">
+  <meta name="twitter:description" content="Explore all 14 gaming platforms in Allulator for Android: Windows, Switch 2, Mac, PS1, PS2, PSP, PS Vita, N64, GameCube, DS, 3DS, Game Boy &amp; Android.">
+  <meta name="twitter:image" content="https://m4xmya.github.io/assets/img/og-image.jpg">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icon-bone.svg">
+  <link rel="apple-touch-icon" href="../assets/img/icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Restore saved accent & light/dark preference before paint -->
+  <script>
+    try {
+      var a = localStorage.getItem("allulator_accent");
+      if (a) document.documentElement.setAttribute("data-accent", a);
+      var t = localStorage.getItem("allulator_theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Supported Gaming Systems in Allulator for Android",
+    "numberOfItems": 14,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Windows",
+        "url": "https://m4xmya.github.io/windows-on-android/",
+        "description": "Wine with Box64 or FEX for x86/x64 translation and DXVK for DirectX-to-Vulkan graphics."
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Switch 2",
+        "url": "https://m4xmya.github.io/mac-and-switch-2-on-android/",
+        "description": "Runs natively on the phone's 64-bit ARM processor with graphics rendered on Vulkan."
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Mac",
+        "url": "https://m4xmya.github.io/mac-and-switch-2-on-android/",
+        "description": "Native Apple Silicon Mach-O loader on ARM64 with Metal translated to Vulkan."
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "PlayStation",
+        "url": "https://m4xmya.github.io/retro-consoles/#sony",
+        "description": "Sony's MIPS processor recompiled for ARM with Vulkan rendering. Starts out of the box with OpenBIOS."
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "PlayStation 2",
+        "url": "https://m4xmya.github.io/retro-consoles/#sony",
+        "description": "ARM64 recompilation and Vulkan graphics powered by ARMSX2, built on PCSX2."
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "PSP",
+        "url": "https://m4xmya.github.io/retro-consoles/#sony",
+        "description": "Fast ARM64 JIT and Vulkan rendering via PPSSPP with unified Allulator controls and save states."
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "PS Vita",
+        "url": "https://m4xmya.github.io/retro-consoles/#sony",
+        "description": "ARM-to-ARM translation and Vulkan graphics via Vita3K. Experimental; homebrew runs with no firmware."
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Nintendo 64",
+        "url": "https://m4xmya.github.io/retro-consoles/#nintendo",
+        "description": "ARM64 recompilation with two renderer choices: sharp & fast GLideN64 or cycle-accurate Vulkan paraLLEl-RDP."
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "GameCube",
+        "url": "https://m4xmya.github.io/retro-consoles/#nintendo",
+        "description": "PowerPC recompiled for ARM64 with Vulkan rendering via Dolphin (libretro core)."
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "Nintendo DS",
+        "url": "https://m4xmya.github.io/retro-consoles/#nintendo",
+        "description": "Dual-CPU ARM recompilation with side-by-side dual screens, direct touch, microphone, and lid support."
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "Nintendo 3DS",
+        "url": "https://m4xmya.github.io/retro-consoles/#nintendo",
+        "description": "Vulkan graphics, dual-screen switching, direct touch and motion controls powered by Azahar."
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "Game Boy & Color",
+        "url": "https://m4xmya.github.io/retro-consoles/#nintendo",
+        "description": "Accurate Game Boy and Game Boy Color emulation via mGBA with save states, cheats, and custom touch controls."
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "Game Boy Advance",
+        "url": "https://m4xmya.github.io/retro-consoles/#nintendo",
+        "description": "Low-latency Game Boy Advance emulation via mGBA inside the exact same library and overlay menu."
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "Android",
+        "url": "https://m4xmya.github.io/systems/",
+        "description": "Your native Android games sit beside your emulated library — Allulator launches them and gets out of the way."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://m4xmya.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Supported Systems",
+        "item": "https://m4xmya.github.io/systems/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Allulator Home">
+        <img class="brand-icon" src="../assets/img/icon-bone.svg" width="34" height="34" alt="Allulator handheld console icon" data-brand-icon data-prefix="../">
+        <span>Allulator</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation" data-nav-links>
+        <a href="/systems/" aria-current="page">Systems</a>
+        <a href="/windows-on-android/">Windows</a>
+        <a href="/mac-and-switch-2-on-android/">Mac & Switch 2</a>
+        <a href="/retro-consoles/">Retro</a>
+        <a href="/requirements/">Requirements</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span> <span aria-current="page">Supported Systems</span>
+        </nav>
+        <h1>All 14 Supported Systems in Allulator</h1>
+        <p class="lead" style="margin-left:0">
+          From modern Windows PC, Apple Silicon Mac, and Switch 2 binaries to classic Sony and Nintendo consoles—every engine shares one library, one controller map, and one overlay menu.
+        </p>
+        <div class="cta-row" style="justify-content:flex-start;margin-bottom:0">
+          <a class="btn btn-primary btn-sm" href="/windows-on-android/">Windows Guide</a>
+          <a class="btn btn-secondary btn-sm" href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 Guide</a>
+          <a class="btn btn-secondary btn-sm" href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#6CB8FF"><path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 8.6h18M12 8.6v11.4M3 14.3h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Windows</h3>
+              </div>
+              <a href="/windows-on-android/" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Wine with Box64 or FEX for x86/x64 translation and DXVK for DirectX-to-Vulkan graphics.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/StevenMXZ/Winlator-Ludashi" target="_blank" rel="noopener noreferrer">Winlator-Ludashi</a>, <a href="https://github.com/brunodev85/winlator" target="_blank" rel="noopener noreferrer">Winlator</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF6B5E"><path d="M3.7 9.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.1 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7.4 5h-1.4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h1.4zM16.6 5h1.4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.4zM10 6h4M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Switch 2</h3>
+              </div>
+              <a href="/mac-and-switch-2-on-android/" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Runs natively on the phone's 64-bit ARM processor with graphics rendered on Vulkan.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/0xm3trix/elden-native" target="_blank" rel="noopener noreferrer">Elden Native</a>, <a href="https://git.eden-emu.dev/Wick3dPhant0m/BananaNative" target="_blank" rel="noopener noreferrer">Banana Native</a>, <a href="https://github.com/seedds/nxnative" target="_blank" rel="noopener noreferrer">nxnative</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> Bring your own legally dumped files</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#CBD0DC"><path d="M6.5 5h11a2 2 0 0 1 2 2v8.2h-15v-8.2a2 2 0 0 1 2-2zM2.5 19h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Mac</h3>
+              </div>
+              <a href="/mac-and-switch-2-on-android/" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Native Apple Silicon Mach-O loader on ARM64 with Metal translated to Vulkan.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/K1rAQu/Machlator" target="_blank" rel="noopener noreferrer">Machlator</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#B9A6FF"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M6.4 12a5.6 5.6 0 0 1 5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">PlayStation</h3>
+              </div>
+              <a href="/retro-consoles/#sony" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Sony's MIPS processor recompiled for ARM with Vulkan rendering. Starts out of the box with OpenBIOS.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/libretro/swanstation" target="_blank" rel="noopener noreferrer">SwanStation</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> Optional (includes free OpenBIOS)</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#5C8DFF"><path d="M9.4 17.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M8.5 3h7a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM7 9h10M7 12.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">PlayStation 2</h3>
+              </div>
+              <a href="/retro-consoles/#sony" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">ARM64 recompilation and Vulkan graphics powered by ARMSX2, built on PCSX2.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/ARMSX2/ARMSX2" target="_blank" rel="noopener noreferrer">ARMSX2</a>, <a href="https://github.com/PCSX2/pcsx2" target="_blank" rel="noopener noreferrer">PCSX2</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> Your own PS2 console BIOS required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#F2B84B"><path d="M3.6 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18.4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M6 6.5h12a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4zM7 6.5v11M17 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">PSP</h3>
+              </div>
+              <a href="/retro-consoles/#sony" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Fast ARM64 JIT and Vulkan rendering via PPSSPP with unified Allulator controls and save states.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/hrydgard/ppsspp" target="_blank" rel="noopener noreferrer">PPSSPP</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#45CBD6"><path d="M3.6 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M18.2 14.2a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M7 6h10a5.5 5.5 0 0 1 0 12h-10a5.5 5.5 0 0 1 0-12zM7.6 8.8h8.8v6.4h-8.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">PS Vita</h3>
+              </div>
+              <a href="/retro-consoles/#sony" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">ARM-to-ARM translation and Vulkan graphics via Vita3K. Experimental; homebrew runs with no firmware.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/Vita3K/Vita3K" target="_blank" rel="noopener noreferrer">Vita3K</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> Two PS Vita system files for retail games; none for homebrew (unencrypted games only)</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#C9DB55"><path d="M4.5 7h15a2 2 0 0 1 2 2v7.5a1.7 1.7 0 0 1-3.4 0v-3.5h-4.2v5.5a1.9 1.9 0 0 1-3.8 0v-5.5h-4.2v3.5a1.7 1.7 0 0 1-3.4 0v-7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Nintendo 64</h3>
+              </div>
+              <a href="/retro-consoles/#nintendo" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">ARM64 recompilation with two renderer choices: sharp &amp; fast GLideN64 or cycle-accurate Vulkan paraLLEl-RDP.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/libretro/mupen64plus-libretro-nx" target="_blank" rel="noopener noreferrer">Mupen64Plus-Next</a>, <a href="https://github.com/gonetz/GLideN64" target="_blank" rel="noopener noreferrer">GLideN64</a>, <a href="https://github.com/Themaister/parallel-rdp-standalone" target="_blank" rel="noopener noreferrer">paraLLEl-RDP</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#9A6BFF"><path d="M12 3l8 4.4v9.2l-8 4.4l-8-4.4v-9.2zM4 7.4l8 4.4l8-4.4M12 11.8v9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">GameCube</h3>
+              </div>
+              <a href="/retro-consoles/#nintendo" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">PowerPC recompiled for ARM64 with Vulkan rendering via Dolphin (libretro core).</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/dolphin-emu/dolphin" target="_blank" rel="noopener noreferrer">Dolphin</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#E3A587"><path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v6.5h-14v-6.5a1.5 1.5 0 0 1 1.5-1.5zM5 13.5h14v6a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Nintendo DS</h3>
+              </div>
+              <a href="/retro-consoles/#nintendo" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Dual-CPU ARM recompilation with side-by-side dual screens, direct touch, microphone, and lid support.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/JesseTG/melonds-ds" target="_blank" rel="noopener noreferrer">melonDS DS</a>, <a href="https://github.com/melonDS-emu/melonDS" target="_blank" rel="noopener noreferrer">melonDS</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required (DSi-only or encrypted titles need console files)</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF8F3F"><path d="M2.2 17a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="currentColor" /><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v6h-19v-6a1.5 1.5 0 0 1 1.5-1.5zM6.5 14h11v5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Nintendo 3DS</h3>
+              </div>
+              <a href="/retro-consoles/#nintendo" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Vulkan graphics, dual-screen switching, direct touch and motion controls powered by Azahar.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/azahar-emu/azahar" target="_blank" rel="noopener noreferrer">Azahar</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required (unencrypted games only)</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#FF7AC6"><path d="M8.2 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0M13.8 15.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M7.5 3h9a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-8a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5zM9.2 6.2h5.6v5h-5.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Game Boy &amp; Color</h3>
+              </div>
+              <a href="/retro-consoles/#nintendo" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Accurate Game Boy and Game Boy Color emulation via mGBA with save states, cheats, and custom touch controls.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/mgba-emu/mgba" target="_blank" rel="noopener noreferrer">mGBA</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#2FD0A5"><path d="M4.2 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.8 11.6a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="currentColor" /><path d="M5 6.5h14a3 3 0 0 1 3 3v3.5a4.5 4.5 0 0 1-4.5 4.5h-11a4.5 4.5 0 0 1-4.5-4.5v-3.5a3 3 0 0 1 3-3zM8.3 9.4h7.4v5h-7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Game Boy Advance</h3>
+              </div>
+              <a href="/retro-consoles/#nintendo" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Low-latency Game Boy Advance emulation via mGBA inside the exact same library and overlay menu.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> <a href="https://github.com/mgba-emu/mgba" target="_blank" rel="noopener noreferrer">mGBA</a></div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> None required</div>
+            </div>
+          </article>
+          <article class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+              <div style="display:inline-flex;align-items:center;gap:10px">
+                <svg class="platform-glyph" viewBox="0 0 24 24" aria-hidden="true" style="--plat-color:#7ADB95"><path d="M8.5 3h7a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5v-13a2.5 2.5 0 0 1 2.5-2.5zM10.8 17.8h2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <h3 style="margin:0">Android</h3>
+              </div>
+              <a href="/systems/" class="proof-link">Guide →</a>
+            </div>
+            <p style="margin-bottom:12px">Your native Android games sit beside your emulated library — Allulator launches them and gets out of the way.</p>
+            <div style="font-size:0.84rem;color:var(--text-subtle);display:grid;gap:4px">
+              <div><strong style="color:var(--text-muted)">Engine:</strong> Native Android launcher</div>
+              <div><strong style="color:var(--text-muted)">BIOS / Files:</strong> Native installed apps</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-2" style="align-items:center">
+          <div>
+            <h2>Automatic Game Detection &amp; Grid View</h2>
+            <p class="section-lead" style="margin-bottom:16px">
+              Pick a game file, a folder, or even a single game inside a <code>.zip</code> archive—Allulator inspects the binary header to determine which platform it belongs to automatically.
+            </p>
+            <p style="color:var(--text-muted)">
+              Also integrated under the hood: Ryujinx's shader translator, SPIRV-Cross, AMD FidelityFX Super Resolution (FSR), Snapdragon Game Super Resolution (GSR), libadrenotools, dav1d, and libvpx.
+            </p>
+            <div style="margin-top:20px">
+              <a class="btn btn-primary" href="/requirements/">Check Requirements &amp; BIOS Matrix</a>
+            </div>
+          </div>
+          <figure class="proof-card">
+            <img src="../assets/img/grid.png" width="1371" height="616" alt="Allulator home screen displayed as a clean grid of game covers" loading="lazy" decoding="async" data-lightbox>
+            <figcaption><span class="proof-desc">Switch between the couch-friendly carousel and a dense cover grid anytime.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-icon" src="../assets/img/icon-bone.svg" width="32" height="32" alt="" aria-hidden="true" data-brand-icon data-prefix="../">
+            <span>Allulator</span>
+          </a>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:12px 0 0;max-width:300px">
+            Experimental, non-commercial, open-source (GPL-3.0) multi-system game launcher &amp; emulator for Android 13+. Only for games you legally own.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Platforms</h3>
+          <ul>
+            <li><a href="/systems/">All 14 Supported Systems</a></li>
+            <li><a href="/windows-on-android/">Windows PC Games on Android</a></li>
+            <li><a href="/mac-and-switch-2-on-android/">Mac &amp; Switch 2 on Android</a></li>
+            <li><a href="/retro-consoles/">PlayStation &amp; Nintendo Retro</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="/requirements/">Device Requirements &amp; Install</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/terms/">Terms of Use &amp; Disclaimer</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/docs/ALLULATOR_PLAN.md" target="_blank" rel="noopener noreferrer">Project Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Open Source</h3>
+          <ul>
+            <li><a href="https://github.com/m4xmya/Allulator/releases/latest" target="_blank" rel="noopener noreferrer">Latest APK Release</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/issues" target="_blank" rel="noopener noreferrer">Report Compatibility Issue</a></li>
+            <li><a href="https://github.com/m4xmya/Allulator/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Upstream Credits (NOTICE.md)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Allulator · GPL-3.0 Open Source · Contains no games, BIOS, keys, or firmware.</span>
+        <span>Not affiliated with Sony, Nintendo, Apple, Microsoft, Valve, or Razer. All trademarks belong to their respective owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded screenshot">
+    <button class="lightbox-close" type="button" aria-label="Close expanded image">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="">
+      <div class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>
